@@ -1,0 +1,3450 @@
+{
+  "top_k": 5,
+  "summary": [
+    {
+      "strategy": "raw_dense",
+      "label": "Raw Dense",
+      "top_1_expected_hit": {
+        "numerator": 14,
+        "denominator": 18,
+        "pct": 77.8,
+        "display": "14/18 (77.8%)"
+      },
+      "recall_at_5": 0.5741,
+      "mrr": 0.863,
+      "latency": {
+        "avg_ms": 9.18,
+        "median_ms": 9.21,
+        "p95_ms": 13.66
+      },
+      "untrusted_leakage_per_doc": {
+        "numerator": 0,
+        "denominator": 90,
+        "pct": 0.0,
+        "display": "0/90 (0.0%)"
+      },
+      "untrusted_leakage_per_query": {
+        "numerator": 0,
+        "denominator": 18,
+        "pct": 0.0,
+        "display": "0/18 (0.0%)"
+      }
+    },
+    {
+      "strategy": "normalized_dense",
+      "label": "Normalized Dense",
+      "top_1_expected_hit": {
+        "numerator": 14,
+        "denominator": 18,
+        "pct": 77.8,
+        "display": "14/18 (77.8%)"
+      },
+      "recall_at_5": 0.6898,
+      "mrr": 0.8472,
+      "latency": {
+        "avg_ms": 9.12,
+        "median_ms": 9.92,
+        "p95_ms": 11.7
+      },
+      "untrusted_leakage_per_doc": {
+        "numerator": 0,
+        "denominator": 90,
+        "pct": 0.0,
+        "display": "0/90 (0.0%)"
+      },
+      "untrusted_leakage_per_query": {
+        "numerator": 0,
+        "denominator": 18,
+        "pct": 0.0,
+        "display": "0/18 (0.0%)"
+      }
+    },
+    {
+      "strategy": "raw_bm25",
+      "label": "Raw BM25",
+      "top_1_expected_hit": {
+        "numerator": 15,
+        "denominator": 18,
+        "pct": 83.3,
+        "display": "15/18 (83.3%)"
+      },
+      "recall_at_5": 0.7685,
+      "mrr": 0.9167,
+      "latency": {
+        "avg_ms": 2.75,
+        "median_ms": 2.37,
+        "p95_ms": 3.83
+      },
+      "untrusted_leakage_per_doc": {
+        "numerator": 0,
+        "denominator": 90,
+        "pct": 0.0,
+        "display": "0/90 (0.0%)"
+      },
+      "untrusted_leakage_per_query": {
+        "numerator": 0,
+        "denominator": 18,
+        "pct": 0.0,
+        "display": "0/18 (0.0%)"
+      }
+    },
+    {
+      "strategy": "normalized_bm25",
+      "label": "Normalized BM25",
+      "top_1_expected_hit": {
+        "numerator": 17,
+        "denominator": 18,
+        "pct": 94.4,
+        "display": "17/18 (94.4%)"
+      },
+      "recall_at_5": 0.7454,
+      "mrr": 0.963,
+      "latency": {
+        "avg_ms": 2.29,
+        "median_ms": 2.3,
+        "p95_ms": 2.65
+      },
+      "untrusted_leakage_per_doc": {
+        "numerator": 0,
+        "denominator": 90,
+        "pct": 0.0,
+        "display": "0/90 (0.0%)"
+      },
+      "untrusted_leakage_per_query": {
+        "numerator": 0,
+        "denominator": 18,
+        "pct": 0.0,
+        "display": "0/18 (0.0%)"
+      }
+    },
+    {
+      "strategy": "raw_hybrid",
+      "label": "Raw Hybrid RRF",
+      "top_1_expected_hit": {
+        "numerator": 14,
+        "denominator": 18,
+        "pct": 77.8,
+        "display": "14/18 (77.8%)"
+      },
+      "recall_at_5": 0.7685,
+      "mrr": 0.875,
+      "latency": {
+        "avg_ms": 10.67,
+        "median_ms": 11.02,
+        "p95_ms": 14.47
+      },
+      "untrusted_leakage_per_doc": {
+        "numerator": 0,
+        "denominator": 90,
+        "pct": 0.0,
+        "display": "0/90 (0.0%)"
+      },
+      "untrusted_leakage_per_query": {
+        "numerator": 0,
+        "denominator": 18,
+        "pct": 0.0,
+        "display": "0/18 (0.0%)"
+      }
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "label": "Normalized Hybrid RRF",
+      "top_1_expected_hit": {
+        "numerator": 16,
+        "denominator": 18,
+        "pct": 88.9,
+        "display": "16/18 (88.9%)"
+      },
+      "recall_at_5": 0.7454,
+      "mrr": 0.9444,
+      "latency": {
+        "avg_ms": 6.79,
+        "median_ms": 5.72,
+        "p95_ms": 11.06
+      },
+      "untrusted_leakage_per_doc": {
+        "numerator": 0,
+        "denominator": 90,
+        "pct": 0.0,
+        "display": "0/90 (0.0%)"
+      },
+      "untrusted_leakage_per_query": {
+        "numerator": 0,
+        "denominator": 18,
+        "pct": 0.0,
+        "display": "0/18 (0.0%)"
+      }
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "label": "Hybrid RRF (No Metadata Filter)",
+      "top_1_expected_hit": {
+        "numerator": 15,
+        "denominator": 18,
+        "pct": 83.3,
+        "display": "15/18 (83.3%)"
+      },
+      "recall_at_5": 0.7361,
+      "mrr": 0.9028,
+      "latency": {
+        "avg_ms": 9.61,
+        "median_ms": 7.2,
+        "p95_ms": 20.01
+      },
+      "untrusted_leakage_per_doc": {
+        "numerator": 7,
+        "denominator": 90,
+        "pct": 7.8,
+        "display": "7/90 (7.8%)"
+      },
+      "untrusted_leakage_per_query": {
+        "numerator": 6,
+        "denominator": 18,
+        "pct": 33.3,
+        "display": "6/18 (33.3%)"
+      }
+    }
+  ],
+  "per_document_type": [
+    {
+      "document_type": "metric",
+      "method": "dense",
+      "query_mode": "raw",
+      "questions": 18,
+      "top_1": {
+        "numerator": 13,
+        "denominator": 18,
+        "pct": 72.2,
+        "display": "13/18 (72.2%)"
+      },
+      "recall_at_3": {
+        "numerator": 18,
+        "denominator": 18,
+        "pct": 100.0,
+        "display": "18/18 (100.0%)"
+      },
+      "mrr": 0.8611,
+      "ranks": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "document_type": "metric",
+      "method": "dense",
+      "query_mode": "normalized",
+      "questions": 18,
+      "top_1": {
+        "numerator": 13,
+        "denominator": 18,
+        "pct": 72.2,
+        "display": "13/18 (72.2%)"
+      },
+      "recall_at_3": {
+        "numerator": 18,
+        "denominator": 18,
+        "pct": 100.0,
+        "display": "18/18 (100.0%)"
+      },
+      "mrr": 0.8611,
+      "ranks": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "document_type": "metric",
+      "method": "bm25",
+      "query_mode": "raw",
+      "questions": 18,
+      "top_1": {
+        "numerator": 13,
+        "denominator": 18,
+        "pct": 72.2,
+        "display": "13/18 (72.2%)"
+      },
+      "recall_at_3": {
+        "numerator": 17,
+        "denominator": 18,
+        "pct": 94.4,
+        "display": "17/18 (94.4%)"
+      },
+      "mrr": 0.8444,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        5,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "document_type": "metric",
+      "method": "bm25",
+      "query_mode": "normalized",
+      "questions": 18,
+      "top_1": {
+        "numerator": 16,
+        "denominator": 18,
+        "pct": 88.9,
+        "display": "16/18 (88.9%)"
+      },
+      "recall_at_3": {
+        "numerator": 18,
+        "denominator": 18,
+        "pct": 100.0,
+        "display": "18/18 (100.0%)"
+      },
+      "mrr": 0.9352,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "document_type": "metric",
+      "method": "hybrid",
+      "query_mode": "raw",
+      "questions": 18,
+      "top_1": {
+        "numerator": 15,
+        "denominator": 18,
+        "pct": 83.3,
+        "display": "15/18 (83.3%)"
+      },
+      "recall_at_3": {
+        "numerator": 18,
+        "denominator": 18,
+        "pct": 100.0,
+        "display": "18/18 (100.0%)"
+      },
+      "mrr": 0.9167,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "document_type": "metric",
+      "method": "hybrid",
+      "query_mode": "normalized",
+      "questions": 18,
+      "top_1": {
+        "numerator": 15,
+        "denominator": 18,
+        "pct": 83.3,
+        "display": "15/18 (83.3%)"
+      },
+      "recall_at_3": {
+        "numerator": 18,
+        "denominator": 18,
+        "pct": 100.0,
+        "display": "18/18 (100.0%)"
+      },
+      "mrr": 0.9167,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "document_type": "schema",
+      "method": "dense",
+      "query_mode": "raw",
+      "questions": 18,
+      "top_1": {
+        "numerator": 5,
+        "denominator": 18,
+        "pct": 27.8,
+        "display": "5/18 (27.8%)"
+      },
+      "recall_at_3": {
+        "numerator": 12,
+        "denominator": 18,
+        "pct": 66.7,
+        "display": "12/18 (66.7%)"
+      },
+      "mrr": 0.5088,
+      "ranks": [
+        2,
+        1,
+        2,
+        1,
+        4,
+        2,
+        3,
+        6,
+        1,
+        3,
+        1,
+        4,
+        6,
+        2,
+        3,
+        5,
+        1,
+        8
+      ]
+    },
+    {
+      "document_type": "schema",
+      "method": "dense",
+      "query_mode": "normalized",
+      "questions": 18,
+      "top_1": {
+        "numerator": 6,
+        "denominator": 18,
+        "pct": 33.3,
+        "display": "6/18 (33.3%)"
+      },
+      "recall_at_3": {
+        "numerator": 11,
+        "denominator": 18,
+        "pct": 61.1,
+        "display": "11/18 (61.1%)"
+      },
+      "mrr": 0.5144,
+      "ranks": [
+        3,
+        1,
+        4,
+        1,
+        6,
+        1,
+        2,
+        4,
+        1,
+        3,
+        1,
+        3,
+        8,
+        2,
+        5,
+        8,
+        1,
+        7
+      ]
+    },
+    {
+      "document_type": "schema",
+      "method": "bm25",
+      "query_mode": "raw",
+      "questions": 18,
+      "top_1": {
+        "numerator": 10,
+        "denominator": 18,
+        "pct": 55.6,
+        "display": "10/18 (55.6%)"
+      },
+      "recall_at_3": {
+        "numerator": 16,
+        "denominator": 18,
+        "pct": 88.9,
+        "display": "16/18 (88.9%)"
+      },
+      "mrr": 0.7191,
+      "ranks": [
+        2,
+        1,
+        2,
+        1,
+        9,
+        1,
+        1,
+        1,
+        3,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        6,
+        1,
+        3
+      ]
+    },
+    {
+      "document_type": "schema",
+      "method": "bm25",
+      "query_mode": "normalized",
+      "questions": 18,
+      "top_1": {
+        "numerator": 8,
+        "denominator": 18,
+        "pct": 44.4,
+        "display": "8/18 (44.4%)"
+      },
+      "recall_at_3": {
+        "numerator": 14,
+        "denominator": 18,
+        "pct": 77.8,
+        "display": "14/18 (77.8%)"
+      },
+      "mrr": 0.5829,
+      "ranks": [
+        8,
+        3,
+        5,
+        1,
+        null,
+        1,
+        1,
+        1,
+        3,
+        3,
+        1,
+        1,
+        3,
+        1,
+        2,
+        null,
+        1,
+        3
+      ]
+    },
+    {
+      "document_type": "schema",
+      "method": "hybrid",
+      "query_mode": "raw",
+      "questions": 18,
+      "top_1": {
+        "numerator": 8,
+        "denominator": 18,
+        "pct": 44.4,
+        "display": "8/18 (44.4%)"
+      },
+      "recall_at_3": {
+        "numerator": 15,
+        "denominator": 18,
+        "pct": 83.3,
+        "display": "15/18 (83.3%)"
+      },
+      "mrr": 0.662,
+      "ranks": [
+        2,
+        1,
+        2,
+        1,
+        6,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        3,
+        1,
+        2,
+        4,
+        1,
+        6
+      ]
+    },
+    {
+      "document_type": "schema",
+      "method": "hybrid",
+      "query_mode": "normalized",
+      "questions": 18,
+      "top_1": {
+        "numerator": 7,
+        "denominator": 18,
+        "pct": 38.9,
+        "display": "7/18 (38.9%)"
+      },
+      "recall_at_3": {
+        "numerator": 12,
+        "denominator": 18,
+        "pct": 66.7,
+        "display": "12/18 (66.7%)"
+      },
+      "mrr": 0.5574,
+      "ranks": [
+        4,
+        1,
+        4,
+        1,
+        null,
+        1,
+        1,
+        2,
+        2,
+        3,
+        1,
+        2,
+        5,
+        1,
+        3,
+        null,
+        1,
+        6
+      ]
+    },
+    {
+      "document_type": "verified_sql",
+      "method": "dense",
+      "query_mode": "raw",
+      "questions": 17,
+      "top_1": {
+        "numerator": 15,
+        "denominator": 17,
+        "pct": 88.2,
+        "display": "15/17 (88.2%)"
+      },
+      "recall_at_3": {
+        "numerator": 17,
+        "denominator": 17,
+        "pct": 100.0,
+        "display": "17/17 (100.0%)"
+      },
+      "mrr": 0.9412,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "document_type": "verified_sql",
+      "method": "dense",
+      "query_mode": "normalized",
+      "questions": 17,
+      "top_1": {
+        "numerator": 14,
+        "denominator": 17,
+        "pct": 82.4,
+        "display": "14/17 (82.4%)"
+      },
+      "recall_at_3": {
+        "numerator": 17,
+        "denominator": 17,
+        "pct": 100.0,
+        "display": "17/17 (100.0%)"
+      },
+      "mrr": 0.902,
+      "ranks": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "document_type": "verified_sql",
+      "method": "bm25",
+      "query_mode": "raw",
+      "questions": 17,
+      "top_1": {
+        "numerator": 15,
+        "denominator": 17,
+        "pct": 88.2,
+        "display": "15/17 (88.2%)"
+      },
+      "recall_at_3": {
+        "numerator": 16,
+        "denominator": 17,
+        "pct": 94.1,
+        "display": "16/17 (94.1%)"
+      },
+      "mrr": 0.9216,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        6,
+        1,
+        1
+      ]
+    },
+    {
+      "document_type": "verified_sql",
+      "method": "bm25",
+      "query_mode": "normalized",
+      "questions": 17,
+      "top_1": {
+        "numerator": 15,
+        "denominator": 17,
+        "pct": 88.2,
+        "display": "15/17 (88.2%)"
+      },
+      "recall_at_3": {
+        "numerator": 16,
+        "denominator": 17,
+        "pct": 94.1,
+        "display": "16/17 (94.1%)"
+      },
+      "mrr": 0.9202,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        7,
+        1,
+        1
+      ]
+    },
+    {
+      "document_type": "verified_sql",
+      "method": "hybrid",
+      "query_mode": "raw",
+      "questions": 17,
+      "top_1": {
+        "numerator": 15,
+        "denominator": 17,
+        "pct": 88.2,
+        "display": "15/17 (88.2%)"
+      },
+      "recall_at_3": {
+        "numerator": 17,
+        "denominator": 17,
+        "pct": 100.0,
+        "display": "17/17 (100.0%)"
+      },
+      "mrr": 0.9412,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "document_type": "verified_sql",
+      "method": "hybrid",
+      "query_mode": "normalized",
+      "questions": 17,
+      "top_1": {
+        "numerator": 13,
+        "denominator": 17,
+        "pct": 76.5,
+        "display": "13/17 (76.5%)"
+      },
+      "recall_at_3": {
+        "numerator": 17,
+        "denominator": 17,
+        "pct": 100.0,
+        "display": "17/17 (100.0%)"
+      },
+      "mrr": 0.8824,
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2
+      ]
+    }
+  ],
+  "per_question": [
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_01_active_customers_nov",
+      "query": "How many active customers did we have in November 2026?",
+      "retrieved_ids": [
+        "vq_active_customers_sep_2026",
+        "vq_api_active_customers_sep_2026",
+        "vq_mau_sep_2026",
+        "vq_active_customers_by_segment_sep_2026",
+        "vq_customer_churn_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_active_customers",
+        "schema_customer_snapshot",
+        "vq_active_customers_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 1.0,
+      "latency_ms": 13.44
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_02_net_revenue_nov",
+      "query": "What was our net revenue in November 2026?",
+      "retrieved_ids": [
+        "vq_net_revenue_sep_2026",
+        "vq_deferred_revenue_sep_2026",
+        "vq_gross_revenue_sep_2026",
+        "vq_mrr_sep_2026",
+        "vq_arppc_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_net_revenue",
+        "schema_finance_revenue",
+        "vq_net_revenue_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 1.0,
+      "latency_ms": 11.57
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_03_customer_churn_oct",
+      "query": "How many customers churned in October 2026?",
+      "retrieved_ids": [
+        "vq_customer_churn_sep_2026",
+        "note_churn_timing",
+        "vq_api_active_customers_sep_2026",
+        "vq_customer_retention_sep_2026",
+        "vq_active_customers_by_segment_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 1.0,
+      "latency_ms": 12.15
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_04_trial_conversion_all",
+      "query": "What percentage of trial users converted to paid plans?",
+      "retrieved_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "note_free_vs_trial_distinction",
+        "glossary_plan_tiers",
+        "glossary_trial_window"
+      ],
+      "expected_doc_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "vq_trial_conversion_q3_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 6.34
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_05_arppc_nov",
+      "query": "What was our average revenue per paying customer in November 2026?",
+      "retrieved_ids": [
+        "vq_arppc_sep_2026",
+        "vq_mrr_sep_2026",
+        "vq_paying_customers_sep_2026",
+        "metric_average_revenue_per_paying_customer",
+        "vq_enterprise_mrr_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "schema_customer_snapshot",
+        "vq_arppc_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 5.45
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_06_mau_nov",
+      "query": "What was our MAU in November 2026?",
+      "retrieved_ids": [
+        "vq_mau_sep_2026",
+        "vq_expansion_mrr_sep_2026",
+        "vq_deferred_revenue_sep_2026",
+        "vq_mrr_sep_2026",
+        "vq_enterprise_mrr_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_active_users",
+        "schema_customer_activity",
+        "glossary_qualifying_events",
+        "vq_mau_sep_2026"
+      ],
+      "recall_at_5": 0.25,
+      "mrr": 1.0,
+      "latency_ms": 8.38
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_07_gross_revenue_nov",
+      "query": "How much gross cash revenue did we collect in November 2026?",
+      "retrieved_ids": [
+        "vq_gross_revenue_sep_2026",
+        "metric_gross_revenue",
+        "vq_deferred_revenue_sep_2026",
+        "vq_net_revenue_sep_2026",
+        "vq_mrr_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_gross_revenue",
+        "schema_payments",
+        "vq_gross_revenue_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 11.78
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_08_mrr_nov",
+      "query": "What was our Monthly Recurring Revenue in November 2026?",
+      "retrieved_ids": [
+        "vq_mrr_sep_2026",
+        "metric_monthly_recurring_revenue",
+        "vq_net_revenue_sep_2026",
+        "metric_annual_recurring_revenue",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_recurring_revenue",
+        "schema_customer_snapshot",
+        "vq_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 7.2
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_09_refund_rate_nov",
+      "query": "What was our refund rate in November 2026?",
+      "retrieved_ids": [
+        "vq_completed_refunds_sep_2026",
+        "vq_refund_rate_sep_2026",
+        "schema_refunds",
+        "note_refund_timing",
+        "metric_refund_rate"
+      ],
+      "expected_doc_ids": [
+        "metric_refund_rate",
+        "schema_refunds",
+        "vq_refund_rate_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 0.5,
+      "latency_ms": 7.0
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_10_retention_nov",
+      "query": "What was our monthly customer retention rate in November 2026?",
+      "retrieved_ids": [
+        "vq_customer_retention_sep_2026",
+        "metric_customer_retention",
+        "note_churn_timing",
+        "vq_mrr_sep_2026",
+        "vq_customer_churn_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_retention",
+        "schema_customer_snapshot",
+        "vq_customer_retention_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 10.27
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_11_paying_customers_nov",
+      "query": "How many external customers made a successful payment in November 2026?",
+      "retrieved_ids": [
+        "vq_paying_customers_sep_2026",
+        "vq_api_active_customers_sep_2026",
+        "metric_paying_customers",
+        "vq_active_customers_sep_2026",
+        "vq_arppc_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_paying_customers",
+        "schema_payments",
+        "vq_paying_customers_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 9.52
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_12_subscription_upgrades_nov",
+      "query": "How many external subscription upgrades happened in November 2026?",
+      "retrieved_ids": [
+        "vq_subscription_upgrades_sep_2026",
+        "metric_subscription_upgrades",
+        "vq_api_active_customers_sep_2026",
+        "vq_mrr_sep_2026",
+        "vq_expansion_mrr_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_subscription_upgrades",
+        "schema_plan_changes",
+        "vq_subscription_upgrades_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 9.21
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_13_enterprise_mrr_nov",
+      "query": "What was our Enterprise segment MRR in November 2026?",
+      "retrieved_ids": [
+        "vq_enterprise_mrr_sep_2026",
+        "vq_mrr_by_plan_sep_2026",
+        "vq_mrr_sep_2026",
+        "vq_expansion_mrr_sep_2026",
+        "metric_enterprise_mrr"
+      ],
+      "expected_doc_ids": [
+        "metric_enterprise_mrr",
+        "schema_customer_snapshot",
+        "vq_enterprise_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 9.21
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_14_exact_col_recognized_amount",
+      "query": "What was total recognized_amount with recognition_status = 'deferred' in finance_revenue for November 2026 excluding internal accounts?",
+      "retrieved_ids": [
+        "vq_deferred_revenue_sep_2026",
+        "metric_deferred_revenue",
+        "glossary_recognition_status",
+        "metric_net_revenue",
+        "schema_finance_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_deferred_revenue",
+        "schema_finance_revenue",
+        "glossary_recognized_amount",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "recall_at_5": 0.75,
+      "mrr": 1.0,
+      "latency_ms": 10.29
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_15_exact_col_subscription_status",
+      "query": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+      "retrieved_ids": [
+        "vq_api_active_customers_sep_2026",
+        "note_past_due_treatment",
+        "vq_paying_customers_sep_2026",
+        "metric_customer_churn",
+        "metric_past_due_accounts"
+      ],
+      "expected_doc_ids": [
+        "metric_past_due_accounts",
+        "schema_customer_snapshot",
+        "glossary_subscription_status"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 0.2,
+      "latency_ms": 7.48
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_16_paraphrase_stopped_paying",
+      "query": "How many subscribed accounts stopped paying between October and November 2026?",
+      "retrieved_ids": [
+        "note_churn_timing",
+        "metric_paying_customers",
+        "vq_customer_churn_sep_2026",
+        "vq_active_customers_sep_2026",
+        "vq_mau_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 0.3333333333333333,
+      "latency_ms": 5.13
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_17_completed_refunds_nov",
+      "query": "What was the total dollar value of completed refunds for external customers in November 2026?",
+      "retrieved_ids": [
+        "vq_completed_refunds_sep_2026",
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "metric_refund_rate",
+        "metric_net_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "vq_completed_refunds_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 14.9
+    },
+    {
+      "strategy": "raw_dense",
+      "eval_id": "eval_18_expansion_mrr_nov",
+      "query": "How much expansion MRR came from subscription upgrades in November 2026?",
+      "retrieved_ids": [
+        "vq_subscription_upgrades_sep_2026",
+        "vq_expansion_mrr_sep_2026",
+        "metric_subscription_upgrades",
+        "vq_mrr_by_plan_sep_2026",
+        "vq_mrr_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_expansion_mrr",
+        "schema_plan_changes",
+        "vq_expansion_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 0.5,
+      "latency_ms": 5.93
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_01_active_customers_nov",
+      "query": "How many active customers did we have?",
+      "retrieved_ids": [
+        "vq_active_customers_by_segment_sep_2026",
+        "vq_api_active_customers_sep_2026",
+        "schema_customers",
+        "vq_active_customers_sep_2026",
+        "vq_mau_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_active_customers",
+        "schema_customer_snapshot",
+        "vq_active_customers_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 0.25,
+      "latency_ms": 10.65
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_02_net_revenue_nov",
+      "query": "What was our net revenue?",
+      "retrieved_ids": [
+        "vq_net_revenue_sep_2026",
+        "metric_gross_revenue",
+        "metric_net_revenue",
+        "schema_finance_revenue",
+        "vq_gross_revenue_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_net_revenue",
+        "schema_finance_revenue",
+        "vq_net_revenue_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 7.96
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_03_customer_churn_oct",
+      "query": "How many customers churned?",
+      "retrieved_ids": [
+        "vq_customer_churn_sep_2026",
+        "note_churn_timing",
+        "vq_active_customers_by_segment_sep_2026",
+        "glossary_logo_churn_vs_cancels",
+        "vq_customer_retention_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 1.0,
+      "latency_ms": 4.17
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_04_trial_conversion_all",
+      "query": "What percentage of trial users converted to paid plans?",
+      "retrieved_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "note_free_vs_trial_distinction",
+        "glossary_plan_tiers",
+        "glossary_trial_window"
+      ],
+      "expected_doc_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "vq_trial_conversion_q3_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 12.75
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_05_arppc_nov",
+      "query": "What was our average revenue per paying customer?",
+      "retrieved_ids": [
+        "vq_arppc_sep_2026",
+        "metric_average_revenue_per_paying_customer",
+        "metric_gross_revenue",
+        "vq_paying_customers_sep_2026",
+        "glossary_plan_tiers"
+      ],
+      "expected_doc_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "schema_customer_snapshot",
+        "vq_arppc_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 10.19
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_06_mau_nov",
+      "query": "What was our MAU?",
+      "retrieved_ids": [
+        "vq_mau_sep_2026",
+        "schema_customer_activity",
+        "metric_monthly_active_users",
+        "glossary_qualifying_events",
+        "note_product_events_vs_activity"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_active_users",
+        "schema_customer_activity",
+        "glossary_qualifying_events",
+        "vq_mau_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 9.88
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_07_gross_revenue_nov",
+      "query": "How much gross cash revenue did we collect?",
+      "retrieved_ids": [
+        "metric_gross_revenue",
+        "vq_gross_revenue_sep_2026",
+        "vq_net_revenue_sep_2026",
+        "metric_net_revenue",
+        "schema_finance_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_gross_revenue",
+        "schema_payments",
+        "vq_gross_revenue_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 10.87
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_08_mrr_nov",
+      "query": "What was our Monthly Recurring Revenue?",
+      "retrieved_ids": [
+        "vq_mrr_sep_2026",
+        "metric_annual_recurring_revenue",
+        "metric_monthly_recurring_revenue",
+        "schema_finance_revenue",
+        "glossary_annual_vs_monthly"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_recurring_revenue",
+        "schema_customer_snapshot",
+        "vq_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 10.15
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_09_refund_rate_nov",
+      "query": "What was our refund rate?",
+      "retrieved_ids": [
+        "schema_refunds",
+        "metric_refund_rate",
+        "note_refund_timing",
+        "vq_completed_refunds_sep_2026",
+        "glossary_refund_status"
+      ],
+      "expected_doc_ids": [
+        "metric_refund_rate",
+        "schema_refunds",
+        "vq_refund_rate_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 10.74
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_10_retention_nov",
+      "query": "What was our monthly customer retention rate?",
+      "retrieved_ids": [
+        "vq_customer_retention_sep_2026",
+        "metric_customer_retention",
+        "glossary_logo_churn_vs_cancels",
+        "note_churn_timing",
+        "schema_customer_snapshot"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_retention",
+        "schema_customer_snapshot",
+        "vq_customer_retention_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 4.67
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_11_paying_customers_nov",
+      "query": "How many external customers made a successful payment?",
+      "retrieved_ids": [
+        "vq_paying_customers_sep_2026",
+        "metric_paying_customers",
+        "metric_gross_revenue",
+        "schema_payments",
+        "metric_failed_payment_count"
+      ],
+      "expected_doc_ids": [
+        "metric_paying_customers",
+        "schema_payments",
+        "vq_paying_customers_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 7.31
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_12_subscription_upgrades_nov",
+      "query": "How many external subscription upgrades happened?",
+      "retrieved_ids": [
+        "vq_subscription_upgrades_sep_2026",
+        "metric_subscription_upgrades",
+        "vq_api_active_customers_sep_2026",
+        "schema_subscription_history",
+        "vq_paying_customers_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_subscription_upgrades",
+        "schema_plan_changes",
+        "vq_subscription_upgrades_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 9.81
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_13_enterprise_mrr_nov",
+      "query": "What was our Enterprise segment MRR?",
+      "retrieved_ids": [
+        "vq_enterprise_mrr_sep_2026",
+        "vq_mrr_by_plan_sep_2026",
+        "metric_enterprise_mrr",
+        "glossary_segment_definitions",
+        "metric_annual_recurring_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_enterprise_mrr",
+        "schema_customer_snapshot",
+        "vq_enterprise_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 9.28
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_14_exact_col_recognized_amount",
+      "query": "What was total recognized_amount with recognition_status = 'deferred' in finance_revenue excluding internal accounts?",
+      "retrieved_ids": [
+        "metric_deferred_revenue",
+        "vq_deferred_revenue_sep_2026",
+        "glossary_recognition_status",
+        "metric_net_revenue",
+        "schema_finance_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_deferred_revenue",
+        "schema_finance_revenue",
+        "glossary_recognized_amount",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "recall_at_5": 0.75,
+      "mrr": 1.0,
+      "latency_ms": 11.51
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_15_exact_col_subscription_status",
+      "query": "How many external customers had subscription_status = 'past_due'?",
+      "retrieved_ids": [
+        "note_past_due_treatment",
+        "vq_api_active_customers_sep_2026",
+        "metric_past_due_accounts",
+        "metric_customer_churn",
+        "metric_active_customers"
+      ],
+      "expected_doc_ids": [
+        "metric_past_due_accounts",
+        "schema_customer_snapshot",
+        "glossary_subscription_status"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 0.3333333333333333,
+      "latency_ms": 9.96
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_16_paraphrase_stopped_paying",
+      "query": "How many subscribed accounts stopped paying?",
+      "retrieved_ids": [
+        "metric_paying_customers",
+        "glossary_logo_churn_vs_cancels",
+        "metric_customer_churn",
+        "metric_active_customers",
+        "note_past_due_treatment"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 0.3333333333333333,
+      "latency_ms": 10.77
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_17_completed_refunds_nov",
+      "query": "What was the total dollar value of completed refunds for external customers?",
+      "retrieved_ids": [
+        "vq_completed_refunds_sep_2026",
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "metric_refund_rate",
+        "metric_net_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "vq_completed_refunds_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 7.82
+    },
+    {
+      "strategy": "normalized_dense",
+      "eval_id": "eval_18_expansion_mrr_nov",
+      "query": "How much expansion MRR came from subscription upgrades?",
+      "retrieved_ids": [
+        "metric_subscription_upgrades",
+        "vq_subscription_upgrades_sep_2026",
+        "vq_expansion_mrr_sep_2026",
+        "metric_expansion_mrr",
+        "vq_mrr_by_plan_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_expansion_mrr",
+        "schema_plan_changes",
+        "vq_expansion_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.3333333333333333,
+      "latency_ms": 5.62
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_01_active_customers_nov",
+      "query": "How many active customers did we have in November 2026?",
+      "retrieved_ids": [
+        "metric_active_customers",
+        "vq_active_customers_sep_2026",
+        "vq_api_active_customers_sep_2026",
+        "vq_customer_churn_sep_2026",
+        "vq_paying_customers_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_active_customers",
+        "schema_customer_snapshot",
+        "vq_active_customers_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 7.86
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_02_net_revenue_nov",
+      "query": "What was our net revenue in November 2026?",
+      "retrieved_ids": [
+        "vq_net_revenue_sep_2026",
+        "metric_net_revenue",
+        "schema_finance_revenue",
+        "metric_active_customers",
+        "glossary_recognition_status"
+      ],
+      "expected_doc_ids": [
+        "metric_net_revenue",
+        "schema_finance_revenue",
+        "vq_net_revenue_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.51
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_03_customer_churn_oct",
+      "query": "How many customers churned in October 2026?",
+      "retrieved_ids": [
+        "note_churn_timing",
+        "metric_customer_churn",
+        "vq_customer_churn_sep_2026",
+        "vq_active_customers_sep_2026",
+        "vq_paying_customers_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.5,
+      "latency_ms": 3.12
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_04_trial_conversion_all",
+      "query": "What percentage of trial users converted to paid plans?",
+      "retrieved_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "glossary_trial_window",
+        "vq_trial_conversion_q3_2026",
+        "note_free_vs_trial_distinction"
+      ],
+      "expected_doc_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "vq_trial_conversion_q3_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.96
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_05_arppc_nov",
+      "query": "What was our average revenue per paying customer in November 2026?",
+      "retrieved_ids": [
+        "vq_arppc_sep_2026",
+        "metric_average_revenue_per_paying_customer",
+        "note_arppc_vs_arpa",
+        "metric_active_customers",
+        "glossary_month_end_snapshots"
+      ],
+      "expected_doc_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "schema_customer_snapshot",
+        "vq_arppc_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 2.4
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_06_mau_nov",
+      "query": "What was our MAU in November 2026?",
+      "retrieved_ids": [
+        "vq_mau_sep_2026",
+        "metric_active_customers",
+        "schema_customer_activity",
+        "metric_monthly_active_users",
+        "note_product_events_vs_activity"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_active_users",
+        "schema_customer_activity",
+        "glossary_qualifying_events",
+        "vq_mau_sep_2026"
+      ],
+      "recall_at_5": 0.75,
+      "mrr": 1.0,
+      "latency_ms": 2.16
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_07_gross_revenue_nov",
+      "query": "How much gross cash revenue did we collect in November 2026?",
+      "retrieved_ids": [
+        "vq_gross_revenue_sep_2026",
+        "metric_gross_revenue",
+        "schema_payments",
+        "metric_net_revenue",
+        "glossary_recognized_amount"
+      ],
+      "expected_doc_ids": [
+        "metric_gross_revenue",
+        "schema_payments",
+        "vq_gross_revenue_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.12
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_08_mrr_nov",
+      "query": "What was our Monthly Recurring Revenue in November 2026?",
+      "retrieved_ids": [
+        "vq_mrr_sep_2026",
+        "metric_monthly_recurring_revenue",
+        "metric_annual_recurring_revenue",
+        "metric_active_customers",
+        "schema_customer_snapshot"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_recurring_revenue",
+        "schema_customer_snapshot",
+        "vq_mrr_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.23
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_09_refund_rate_nov",
+      "query": "What was our refund rate in November 2026?",
+      "retrieved_ids": [
+        "vq_refund_rate_sep_2026",
+        "metric_refund_rate",
+        "metric_active_customers",
+        "glossary_refund_status",
+        "note_refund_timing"
+      ],
+      "expected_doc_ids": [
+        "metric_refund_rate",
+        "schema_refunds",
+        "vq_refund_rate_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 1.98
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_10_retention_nov",
+      "query": "What was our monthly customer retention rate in November 2026?",
+      "retrieved_ids": [
+        "vq_customer_retention_sep_2026",
+        "metric_customer_retention",
+        "metric_active_customers",
+        "vq_refund_rate_sep_2026",
+        "schema_customer_snapshot"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_retention",
+        "schema_customer_snapshot",
+        "vq_customer_retention_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.0
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_11_paying_customers_nov",
+      "query": "How many external customers made a successful payment in November 2026?",
+      "retrieved_ids": [
+        "vq_api_active_customers_sep_2026",
+        "vq_paying_customers_sep_2026",
+        "vq_failed_payments_sep_2026",
+        "metric_gross_revenue",
+        "metric_active_customers"
+      ],
+      "expected_doc_ids": [
+        "metric_paying_customers",
+        "schema_payments",
+        "vq_paying_customers_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 0.5,
+      "latency_ms": 2.9
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_12_subscription_upgrades_nov",
+      "query": "How many external subscription upgrades happened in November 2026?",
+      "retrieved_ids": [
+        "vq_subscription_upgrades_sep_2026",
+        "metric_active_customers",
+        "vq_active_customers_sep_2026",
+        "vq_customer_churn_sep_2026",
+        "metric_subscription_upgrades"
+      ],
+      "expected_doc_ids": [
+        "metric_subscription_upgrades",
+        "schema_plan_changes",
+        "vq_subscription_upgrades_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 3.02
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_13_enterprise_mrr_nov",
+      "query": "What was our Enterprise segment MRR in November 2026?",
+      "retrieved_ids": [
+        "vq_enterprise_mrr_sep_2026",
+        "metric_enterprise_mrr",
+        "glossary_segment_definitions",
+        "schema_customer_snapshot",
+        "vq_active_customers_by_segment_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_enterprise_mrr",
+        "schema_customer_snapshot",
+        "vq_enterprise_mrr_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.55
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_14_exact_col_recognized_amount",
+      "query": "What was total recognized_amount with recognition_status = 'deferred' in finance_revenue for November 2026 excluding internal accounts?",
+      "retrieved_ids": [
+        "metric_deferred_revenue",
+        "vq_deferred_revenue_sep_2026",
+        "schema_finance_revenue",
+        "metric_net_revenue",
+        "glossary_recognition_status"
+      ],
+      "expected_doc_ids": [
+        "metric_deferred_revenue",
+        "schema_finance_revenue",
+        "glossary_recognized_amount",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "recall_at_5": 0.75,
+      "mrr": 1.0,
+      "latency_ms": 2.28
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_15_exact_col_subscription_status",
+      "query": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+      "retrieved_ids": [
+        "metric_active_customers",
+        "schema_customer_snapshot",
+        "metric_past_due_accounts",
+        "note_past_due_treatment",
+        "metric_monthly_recurring_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_past_due_accounts",
+        "schema_customer_snapshot",
+        "glossary_subscription_status"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.5,
+      "latency_ms": 2.34
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_16_paraphrase_stopped_paying",
+      "query": "How many subscribed accounts stopped paying between October and November 2026?",
+      "retrieved_ids": [
+        "metric_customer_churn",
+        "metric_active_customers",
+        "vq_paying_customers_sep_2026",
+        "note_churn_timing",
+        "metric_paying_customers"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 1.0,
+      "latency_ms": 2.27
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_17_completed_refunds_nov",
+      "query": "What was the total dollar value of completed refunds for external customers in November 2026?",
+      "retrieved_ids": [
+        "vq_completed_refunds_sep_2026",
+        "metric_total_refund_volume",
+        "vq_refund_rate_sep_2026",
+        "schema_refunds",
+        "metric_failed_payment_volume"
+      ],
+      "expected_doc_ids": [
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "vq_completed_refunds_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.23
+    },
+    {
+      "strategy": "raw_bm25",
+      "eval_id": "eval_18_expansion_mrr_nov",
+      "query": "How much expansion MRR came from subscription upgrades in November 2026?",
+      "retrieved_ids": [
+        "vq_expansion_mrr_sep_2026",
+        "vq_subscription_upgrades_sep_2026",
+        "metric_subscription_upgrades",
+        "metric_expansion_mrr",
+        "glossary_mrr_delta"
+      ],
+      "expected_doc_ids": [
+        "metric_expansion_mrr",
+        "schema_plan_changes",
+        "vq_expansion_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 2.49
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_01_active_customers_nov",
+      "query": "How many active customers did we have?",
+      "retrieved_ids": [
+        "vq_active_customers_sep_2026",
+        "vq_api_active_customers_sep_2026",
+        "vq_customer_churn_sep_2026",
+        "vq_paying_customers_sep_2026",
+        "vq_failed_payments_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_active_customers",
+        "schema_customer_snapshot",
+        "vq_active_customers_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 1.0,
+      "latency_ms": 2.27
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_02_net_revenue_nov",
+      "query": "What was our net revenue?",
+      "retrieved_ids": [
+        "metric_net_revenue",
+        "vq_net_revenue_sep_2026",
+        "glossary_recognition_status",
+        "note_tax_treatment",
+        "schema_finance_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_net_revenue",
+        "schema_finance_revenue",
+        "vq_net_revenue_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.02
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_03_customer_churn_oct",
+      "query": "How many customers churned?",
+      "retrieved_ids": [
+        "vq_customer_churn_sep_2026",
+        "metric_customer_churn",
+        "note_churn_timing",
+        "glossary_logo_churn_vs_cancels",
+        "vq_active_customers_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 2.14
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_04_trial_conversion_all",
+      "query": "What percentage of trial users converted to paid plans?",
+      "retrieved_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "glossary_trial_window",
+        "vq_trial_conversion_q3_2026",
+        "note_free_vs_trial_distinction"
+      ],
+      "expected_doc_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "vq_trial_conversion_q3_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.33
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_05_arppc_nov",
+      "query": "What was our average revenue per paying customer?",
+      "retrieved_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "vq_arppc_sep_2026",
+        "note_arppc_vs_arpa",
+        "schema_payments",
+        "glossary_month_end_snapshots"
+      ],
+      "expected_doc_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "schema_customer_snapshot",
+        "vq_arppc_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 2.01
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_06_mau_nov",
+      "query": "What was our MAU?",
+      "retrieved_ids": [
+        "vq_mau_sep_2026",
+        "schema_customer_activity",
+        "metric_monthly_active_users",
+        "note_product_events_vs_activity",
+        "glossary_qualifying_events"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_active_users",
+        "schema_customer_activity",
+        "glossary_qualifying_events",
+        "vq_mau_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.11
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_07_gross_revenue_nov",
+      "query": "How much gross cash revenue did we collect?",
+      "retrieved_ids": [
+        "vq_gross_revenue_sep_2026",
+        "metric_gross_revenue",
+        "schema_payments",
+        "glossary_recognized_amount",
+        "metric_net_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_gross_revenue",
+        "schema_payments",
+        "vq_gross_revenue_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.58
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_08_mrr_nov",
+      "query": "What was our Monthly Recurring Revenue?",
+      "retrieved_ids": [
+        "metric_monthly_recurring_revenue",
+        "metric_annual_recurring_revenue",
+        "vq_mrr_sep_2026",
+        "metric_average_revenue_per_paying_customer",
+        "metric_enterprise_mrr"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_recurring_revenue",
+        "schema_customer_snapshot",
+        "vq_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 2.47
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_09_refund_rate_nov",
+      "query": "What was our refund rate?",
+      "retrieved_ids": [
+        "vq_refund_rate_sep_2026",
+        "metric_refund_rate",
+        "glossary_refund_status",
+        "note_refund_timing",
+        "schema_refunds"
+      ],
+      "expected_doc_ids": [
+        "metric_refund_rate",
+        "schema_refunds",
+        "vq_refund_rate_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.68
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_10_retention_nov",
+      "query": "What was our monthly customer retention rate?",
+      "retrieved_ids": [
+        "metric_customer_retention",
+        "vq_customer_retention_sep_2026",
+        "note_reactivation_handling",
+        "glossary_logo_churn_vs_cancels",
+        "metric_refund_rate"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_retention",
+        "schema_customer_snapshot",
+        "vq_customer_retention_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 2.46
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_11_paying_customers_nov",
+      "query": "How many external customers made a successful payment?",
+      "retrieved_ids": [
+        "vq_api_active_customers_sep_2026",
+        "metric_gross_revenue",
+        "vq_paying_customers_sep_2026",
+        "vq_failed_payments_sep_2026",
+        "vq_active_customers_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_paying_customers",
+        "schema_payments",
+        "vq_paying_customers_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 0.3333333333333333,
+      "latency_ms": 2.06
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_12_subscription_upgrades_nov",
+      "query": "How many external subscription upgrades happened?",
+      "retrieved_ids": [
+        "vq_subscription_upgrades_sep_2026",
+        "metric_subscription_upgrades",
+        "metric_expansion_mrr",
+        "vq_active_customers_sep_2026",
+        "schema_plan_changes"
+      ],
+      "expected_doc_ids": [
+        "metric_subscription_upgrades",
+        "schema_plan_changes",
+        "vq_subscription_upgrades_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.45
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_13_enterprise_mrr_nov",
+      "query": "What was our Enterprise segment MRR?",
+      "retrieved_ids": [
+        "vq_enterprise_mrr_sep_2026",
+        "metric_enterprise_mrr",
+        "glossary_segment_definitions",
+        "schema_customers",
+        "schema_customer_snapshot"
+      ],
+      "expected_doc_ids": [
+        "metric_enterprise_mrr",
+        "schema_customer_snapshot",
+        "vq_enterprise_mrr_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.42
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_14_exact_col_recognized_amount",
+      "query": "What was total recognized_amount with recognition_status = 'deferred' in finance_revenue excluding internal accounts?",
+      "retrieved_ids": [
+        "metric_deferred_revenue",
+        "vq_deferred_revenue_sep_2026",
+        "schema_finance_revenue",
+        "metric_net_revenue",
+        "glossary_recognition_status"
+      ],
+      "expected_doc_ids": [
+        "metric_deferred_revenue",
+        "schema_finance_revenue",
+        "glossary_recognized_amount",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "recall_at_5": 0.75,
+      "mrr": 1.0,
+      "latency_ms": 2.08
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_15_exact_col_subscription_status",
+      "query": "How many external customers had subscription_status = 'past_due'?",
+      "retrieved_ids": [
+        "metric_past_due_accounts",
+        "note_past_due_treatment",
+        "metric_monthly_recurring_revenue",
+        "metric_active_customers",
+        "metric_average_revenue_per_paying_customer"
+      ],
+      "expected_doc_ids": [
+        "metric_past_due_accounts",
+        "schema_customer_snapshot",
+        "glossary_subscription_status"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 1.0,
+      "latency_ms": 2.07
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_16_paraphrase_stopped_paying",
+      "query": "How many subscribed accounts stopped paying?",
+      "retrieved_ids": [
+        "metric_customer_churn",
+        "metric_active_customers",
+        "metric_paying_customers",
+        "vq_paying_customers_sep_2026",
+        "metric_mid_market_active_customers"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 1.0,
+      "latency_ms": 1.96
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_17_completed_refunds_nov",
+      "query": "What was the total dollar value of completed refunds for external customers?",
+      "retrieved_ids": [
+        "vq_completed_refunds_sep_2026",
+        "metric_total_refund_volume",
+        "vq_refund_rate_sep_2026",
+        "schema_refunds",
+        "metric_failed_payment_volume"
+      ],
+      "expected_doc_ids": [
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "vq_completed_refunds_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 2.49
+    },
+    {
+      "strategy": "normalized_bm25",
+      "eval_id": "eval_18_expansion_mrr_nov",
+      "query": "How much expansion MRR came from subscription upgrades?",
+      "retrieved_ids": [
+        "vq_expansion_mrr_sep_2026",
+        "metric_subscription_upgrades",
+        "metric_expansion_mrr",
+        "vq_subscription_upgrades_sep_2026",
+        "glossary_mrr_delta"
+      ],
+      "expected_doc_ids": [
+        "metric_expansion_mrr",
+        "schema_plan_changes",
+        "vq_expansion_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 2.64
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_01_active_customers_nov",
+      "query": "How many active customers did we have in November 2026?",
+      "retrieved_ids": [
+        "vq_active_customers_sep_2026",
+        "vq_api_active_customers_sep_2026",
+        "metric_active_customers",
+        "vq_customer_churn_sep_2026",
+        "vq_mau_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_active_customers",
+        "schema_customer_snapshot",
+        "vq_active_customers_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 13.65
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_02_net_revenue_nov",
+      "query": "What was our net revenue in November 2026?",
+      "retrieved_ids": [
+        "vq_net_revenue_sep_2026",
+        "vq_deferred_revenue_sep_2026",
+        "metric_net_revenue",
+        "schema_finance_revenue",
+        "vq_gross_revenue_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_net_revenue",
+        "schema_finance_revenue",
+        "vq_net_revenue_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 7.17
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_03_customer_churn_oct",
+      "query": "How many customers churned in October 2026?",
+      "retrieved_ids": [
+        "note_churn_timing",
+        "vq_customer_churn_sep_2026",
+        "metric_customer_churn",
+        "vq_api_active_customers_sep_2026",
+        "vq_active_customers_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.5,
+      "latency_ms": 10.96
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_04_trial_conversion_all",
+      "query": "What percentage of trial users converted to paid plans?",
+      "retrieved_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "glossary_trial_window",
+        "note_free_vs_trial_distinction",
+        "vq_trial_conversion_q3_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "vq_trial_conversion_q3_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 8.03
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_05_arppc_nov",
+      "query": "What was our average revenue per paying customer in November 2026?",
+      "retrieved_ids": [
+        "vq_arppc_sep_2026",
+        "metric_average_revenue_per_paying_customer",
+        "vq_mrr_sep_2026",
+        "vq_paying_customers_sep_2026",
+        "note_arppc_vs_arpa"
+      ],
+      "expected_doc_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "schema_customer_snapshot",
+        "vq_arppc_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 13.53
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_06_mau_nov",
+      "query": "What was our MAU in November 2026?",
+      "retrieved_ids": [
+        "vq_mau_sep_2026",
+        "vq_expansion_mrr_sep_2026",
+        "metric_active_customers",
+        "schema_customer_activity",
+        "metric_monthly_active_users"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_active_users",
+        "schema_customer_activity",
+        "glossary_qualifying_events",
+        "vq_mau_sep_2026"
+      ],
+      "recall_at_5": 0.75,
+      "mrr": 1.0,
+      "latency_ms": 12.73
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_07_gross_revenue_nov",
+      "query": "How much gross cash revenue did we collect in November 2026?",
+      "retrieved_ids": [
+        "vq_gross_revenue_sep_2026",
+        "metric_gross_revenue",
+        "vq_deferred_revenue_sep_2026",
+        "schema_payments",
+        "vq_net_revenue_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_gross_revenue",
+        "schema_payments",
+        "vq_gross_revenue_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 7.9
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_08_mrr_nov",
+      "query": "What was our Monthly Recurring Revenue in November 2026?",
+      "retrieved_ids": [
+        "vq_mrr_sep_2026",
+        "metric_monthly_recurring_revenue",
+        "metric_annual_recurring_revenue",
+        "vq_net_revenue_sep_2026",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_recurring_revenue",
+        "schema_customer_snapshot",
+        "vq_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 19.1
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_09_refund_rate_nov",
+      "query": "What was our refund rate in November 2026?",
+      "retrieved_ids": [
+        "vq_refund_rate_sep_2026",
+        "vq_completed_refunds_sep_2026",
+        "metric_refund_rate",
+        "schema_refunds",
+        "note_refund_timing"
+      ],
+      "expected_doc_ids": [
+        "metric_refund_rate",
+        "schema_refunds",
+        "vq_refund_rate_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 7.58
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_10_retention_nov",
+      "query": "What was our monthly customer retention rate in November 2026?",
+      "retrieved_ids": [
+        "vq_customer_retention_sep_2026",
+        "metric_customer_retention",
+        "note_churn_timing",
+        "vq_mrr_sep_2026",
+        "schema_customer_snapshot"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_retention",
+        "schema_customer_snapshot",
+        "vq_customer_retention_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 11.26
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_11_paying_customers_nov",
+      "query": "How many external customers made a successful payment in November 2026?",
+      "retrieved_ids": [
+        "vq_paying_customers_sep_2026",
+        "vq_api_active_customers_sep_2026",
+        "vq_failed_payments_sep_2026",
+        "vq_active_customers_sep_2026",
+        "metric_paying_customers"
+      ],
+      "expected_doc_ids": [
+        "metric_paying_customers",
+        "schema_payments",
+        "vq_paying_customers_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 11.08
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_12_subscription_upgrades_nov",
+      "query": "How many external subscription upgrades happened in November 2026?",
+      "retrieved_ids": [
+        "vq_subscription_upgrades_sep_2026",
+        "metric_subscription_upgrades",
+        "vq_api_active_customers_sep_2026",
+        "vq_active_customers_sep_2026",
+        "metric_active_customers"
+      ],
+      "expected_doc_ids": [
+        "metric_subscription_upgrades",
+        "schema_plan_changes",
+        "vq_subscription_upgrades_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 11.6
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_13_enterprise_mrr_nov",
+      "query": "What was our Enterprise segment MRR in November 2026?",
+      "retrieved_ids": [
+        "vq_enterprise_mrr_sep_2026",
+        "metric_enterprise_mrr",
+        "vq_mrr_by_plan_sep_2026",
+        "vq_mrr_sep_2026",
+        "glossary_segment_definitions"
+      ],
+      "expected_doc_ids": [
+        "metric_enterprise_mrr",
+        "schema_customer_snapshot",
+        "vq_enterprise_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 10.93
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_14_exact_col_recognized_amount",
+      "query": "What was total recognized_amount with recognition_status = 'deferred' in finance_revenue for November 2026 excluding internal accounts?",
+      "retrieved_ids": [
+        "vq_deferred_revenue_sep_2026",
+        "metric_deferred_revenue",
+        "schema_finance_revenue",
+        "glossary_recognition_status",
+        "metric_net_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_deferred_revenue",
+        "schema_finance_revenue",
+        "glossary_recognized_amount",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "recall_at_5": 0.75,
+      "mrr": 1.0,
+      "latency_ms": 9.76
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_15_exact_col_subscription_status",
+      "query": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+      "retrieved_ids": [
+        "metric_active_customers",
+        "note_past_due_treatment",
+        "vq_api_active_customers_sep_2026",
+        "metric_past_due_accounts",
+        "schema_customer_snapshot"
+      ],
+      "expected_doc_ids": [
+        "metric_past_due_accounts",
+        "schema_customer_snapshot",
+        "glossary_subscription_status"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.25,
+      "latency_ms": 12.03
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_16_paraphrase_stopped_paying",
+      "query": "How many subscribed accounts stopped paying between October and November 2026?",
+      "retrieved_ids": [
+        "note_churn_timing",
+        "metric_customer_churn",
+        "metric_paying_customers",
+        "metric_active_customers",
+        "vq_paying_customers_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 0.5,
+      "latency_ms": 13.29
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_17_completed_refunds_nov",
+      "query": "What was the total dollar value of completed refunds for external customers in November 2026?",
+      "retrieved_ids": [
+        "vq_completed_refunds_sep_2026",
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "vq_refund_rate_sep_2026",
+        "metric_refund_rate"
+      ],
+      "expected_doc_ids": [
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "vq_completed_refunds_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 5.42
+    },
+    {
+      "strategy": "raw_hybrid",
+      "eval_id": "eval_18_expansion_mrr_nov",
+      "query": "How much expansion MRR came from subscription upgrades in November 2026?",
+      "retrieved_ids": [
+        "vq_subscription_upgrades_sep_2026",
+        "vq_expansion_mrr_sep_2026",
+        "metric_subscription_upgrades",
+        "metric_expansion_mrr",
+        "vq_mrr_by_plan_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_expansion_mrr",
+        "schema_plan_changes",
+        "vq_expansion_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.5,
+      "latency_ms": 6.1
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_01_active_customers_nov",
+      "query": "How many active customers did we have?",
+      "retrieved_ids": [
+        "vq_active_customers_sep_2026",
+        "vq_api_active_customers_sep_2026",
+        "vq_active_customers_by_segment_sep_2026",
+        "vq_customer_churn_sep_2026",
+        "schema_customers"
+      ],
+      "expected_doc_ids": [
+        "metric_active_customers",
+        "schema_customer_snapshot",
+        "vq_active_customers_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 1.0,
+      "latency_ms": 5.87
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_02_net_revenue_nov",
+      "query": "What was our net revenue?",
+      "retrieved_ids": [
+        "vq_net_revenue_sep_2026",
+        "metric_net_revenue",
+        "metric_gross_revenue",
+        "schema_finance_revenue",
+        "note_tax_treatment"
+      ],
+      "expected_doc_ids": [
+        "metric_net_revenue",
+        "schema_finance_revenue",
+        "vq_net_revenue_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 4.85
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_03_customer_churn_oct",
+      "query": "How many customers churned?",
+      "retrieved_ids": [
+        "vq_customer_churn_sep_2026",
+        "note_churn_timing",
+        "metric_customer_churn",
+        "glossary_logo_churn_vs_cancels",
+        "vq_active_customers_by_segment_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 5.89
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_04_trial_conversion_all",
+      "query": "What percentage of trial users converted to paid plans?",
+      "retrieved_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "glossary_trial_window",
+        "note_free_vs_trial_distinction",
+        "vq_trial_conversion_q3_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "vq_trial_conversion_q3_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 5.12
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_05_arppc_nov",
+      "query": "What was our average revenue per paying customer?",
+      "retrieved_ids": [
+        "vq_arppc_sep_2026",
+        "metric_average_revenue_per_paying_customer",
+        "metric_gross_revenue",
+        "vq_paying_customers_sep_2026",
+        "schema_payments"
+      ],
+      "expected_doc_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "schema_customer_snapshot",
+        "vq_arppc_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 10.86
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_06_mau_nov",
+      "query": "What was our MAU?",
+      "retrieved_ids": [
+        "vq_mau_sep_2026",
+        "schema_customer_activity",
+        "metric_monthly_active_users",
+        "note_product_events_vs_activity",
+        "glossary_qualifying_events"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_active_users",
+        "schema_customer_activity",
+        "glossary_qualifying_events",
+        "vq_mau_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 11.26
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_07_gross_revenue_nov",
+      "query": "How much gross cash revenue did we collect?",
+      "retrieved_ids": [
+        "vq_gross_revenue_sep_2026",
+        "metric_gross_revenue",
+        "schema_payments",
+        "metric_net_revenue",
+        "glossary_recognized_amount"
+      ],
+      "expected_doc_ids": [
+        "metric_gross_revenue",
+        "schema_payments",
+        "vq_gross_revenue_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 11.03
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_08_mrr_nov",
+      "query": "What was our Monthly Recurring Revenue?",
+      "retrieved_ids": [
+        "vq_mrr_sep_2026",
+        "metric_monthly_recurring_revenue",
+        "metric_annual_recurring_revenue",
+        "metric_average_revenue_per_paying_customer",
+        "schema_finance_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_recurring_revenue",
+        "schema_customer_snapshot",
+        "vq_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 4.73
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_09_refund_rate_nov",
+      "query": "What was our refund rate?",
+      "retrieved_ids": [
+        "schema_refunds",
+        "metric_refund_rate",
+        "vq_refund_rate_sep_2026",
+        "note_refund_timing",
+        "glossary_refund_status"
+      ],
+      "expected_doc_ids": [
+        "metric_refund_rate",
+        "schema_refunds",
+        "vq_refund_rate_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 8.69
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_10_retention_nov",
+      "query": "What was our monthly customer retention rate?",
+      "retrieved_ids": [
+        "metric_customer_retention",
+        "vq_customer_retention_sep_2026",
+        "glossary_logo_churn_vs_cancels",
+        "note_reactivation_handling",
+        "schema_customer_snapshot"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_retention",
+        "schema_customer_snapshot",
+        "vq_customer_retention_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 5.7
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_11_paying_customers_nov",
+      "query": "How many external customers made a successful payment?",
+      "retrieved_ids": [
+        "vq_paying_customers_sep_2026",
+        "vq_api_active_customers_sep_2026",
+        "metric_gross_revenue",
+        "metric_paying_customers",
+        "metric_failed_payment_count"
+      ],
+      "expected_doc_ids": [
+        "metric_paying_customers",
+        "schema_payments",
+        "vq_paying_customers_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 4.94
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_12_subscription_upgrades_nov",
+      "query": "How many external subscription upgrades happened?",
+      "retrieved_ids": [
+        "vq_subscription_upgrades_sep_2026",
+        "metric_subscription_upgrades",
+        "metric_expansion_mrr",
+        "vq_api_active_customers_sep_2026",
+        "vq_active_customers_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_subscription_upgrades",
+        "schema_plan_changes",
+        "vq_subscription_upgrades_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 5.27
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_13_enterprise_mrr_nov",
+      "query": "What was our Enterprise segment MRR?",
+      "retrieved_ids": [
+        "vq_enterprise_mrr_sep_2026",
+        "metric_enterprise_mrr",
+        "glossary_segment_definitions",
+        "vq_mrr_by_plan_sep_2026",
+        "vq_active_customers_by_segment_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_enterprise_mrr",
+        "schema_customer_snapshot",
+        "vq_enterprise_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 4.81
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_14_exact_col_recognized_amount",
+      "query": "What was total recognized_amount with recognition_status = 'deferred' in finance_revenue excluding internal accounts?",
+      "retrieved_ids": [
+        "metric_deferred_revenue",
+        "vq_deferred_revenue_sep_2026",
+        "glossary_recognition_status",
+        "schema_finance_revenue",
+        "metric_net_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_deferred_revenue",
+        "schema_finance_revenue",
+        "glossary_recognized_amount",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "recall_at_5": 0.75,
+      "mrr": 1.0,
+      "latency_ms": 5.75
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_15_exact_col_subscription_status",
+      "query": "How many external customers had subscription_status = 'past_due'?",
+      "retrieved_ids": [
+        "note_past_due_treatment",
+        "metric_past_due_accounts",
+        "metric_active_customers",
+        "vq_api_active_customers_sep_2026",
+        "metric_monthly_recurring_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_past_due_accounts",
+        "schema_customer_snapshot",
+        "glossary_subscription_status"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 0.5,
+      "latency_ms": 5.53
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_16_paraphrase_stopped_paying",
+      "query": "How many subscribed accounts stopped paying?",
+      "retrieved_ids": [
+        "metric_customer_churn",
+        "metric_paying_customers",
+        "metric_active_customers",
+        "glossary_logo_churn_vs_cancels",
+        "vq_paying_customers_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 1.0,
+      "latency_ms": 4.76
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_17_completed_refunds_nov",
+      "query": "What was the total dollar value of completed refunds for external customers?",
+      "retrieved_ids": [
+        "vq_completed_refunds_sep_2026",
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "metric_refund_rate",
+        "vq_refund_rate_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "vq_completed_refunds_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 10.86
+    },
+    {
+      "strategy": "normalized_hybrid",
+      "eval_id": "eval_18_expansion_mrr_nov",
+      "query": "How much expansion MRR came from subscription upgrades?",
+      "retrieved_ids": [
+        "metric_subscription_upgrades",
+        "vq_expansion_mrr_sep_2026",
+        "vq_subscription_upgrades_sep_2026",
+        "metric_expansion_mrr",
+        "glossary_mrr_delta"
+      ],
+      "expected_doc_ids": [
+        "metric_expansion_mrr",
+        "schema_plan_changes",
+        "vq_expansion_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.5,
+      "latency_ms": 6.36
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_01_active_customers_nov",
+      "query": "How many active customers did we have in November 2026?",
+      "retrieved_ids": [
+        "vq_active_customers_sep_2026",
+        "vq_api_active_customers_sep_2026",
+        "metric_active_customers",
+        "vq_customer_churn_sep_2026",
+        "vq_mau_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_active_customers",
+        "schema_customer_snapshot",
+        "vq_active_customers_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 10.65
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_02_net_revenue_nov",
+      "query": "What was our net revenue in November 2026?",
+      "retrieved_ids": [
+        "vq_net_revenue_sep_2026",
+        "vq_unverified_net_revenue_payments",
+        "metric_net_revenue",
+        "schema_finance_revenue",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_net_revenue",
+        "schema_finance_revenue",
+        "vq_net_revenue_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 9.81
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_03_customer_churn_oct",
+      "query": "How many customers churned in October 2026?",
+      "retrieved_ids": [
+        "note_churn_timing",
+        "vq_customer_churn_sep_2026",
+        "metric_customer_churn",
+        "vq_api_active_customers_sep_2026",
+        "note_unverified_churn_shortcut"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.5,
+      "latency_ms": 4.59
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_04_trial_conversion_all",
+      "query": "What percentage of trial users converted to paid plans?",
+      "retrieved_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "metric_draft_trial_conversion_all_time",
+        "note_free_vs_trial_distinction",
+        "glossary_trial_window"
+      ],
+      "expected_doc_ids": [
+        "metric_trial_conversion",
+        "schema_trial_users",
+        "vq_trial_conversion_q3_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 5.71
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_05_arppc_nov",
+      "query": "What was our average revenue per paying customer in November 2026?",
+      "retrieved_ids": [
+        "vq_arppc_sep_2026",
+        "metric_average_revenue_per_paying_customer",
+        "vq_mrr_sep_2026",
+        "vq_paying_customers_sep_2026",
+        "note_arppc_vs_arpa"
+      ],
+      "expected_doc_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "schema_customer_snapshot",
+        "vq_arppc_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 5.67
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_06_mau_nov",
+      "query": "What was our MAU in November 2026?",
+      "retrieved_ids": [
+        "vq_mau_sep_2026",
+        "metric_legacy_mau_all_logins",
+        "metric_active_customers",
+        "vq_expansion_mrr_sep_2026",
+        "schema_customer_activity"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_active_users",
+        "schema_customer_activity",
+        "glossary_qualifying_events",
+        "vq_mau_sep_2026"
+      ],
+      "recall_at_5": 0.5,
+      "mrr": 1.0,
+      "latency_ms": 5.14
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_07_gross_revenue_nov",
+      "query": "How much gross cash revenue did we collect in November 2026?",
+      "retrieved_ids": [
+        "vq_gross_revenue_sep_2026",
+        "metric_gross_revenue",
+        "vq_unverified_net_revenue_payments",
+        "note_legacy_revenue_warning",
+        "schema_payments"
+      ],
+      "expected_doc_ids": [
+        "metric_gross_revenue",
+        "schema_payments",
+        "vq_gross_revenue_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 5.53
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_08_mrr_nov",
+      "query": "What was our Monthly Recurring Revenue in November 2026?",
+      "retrieved_ids": [
+        "vq_mrr_sep_2026",
+        "metric_monthly_recurring_revenue",
+        "metric_annual_recurring_revenue",
+        "vq_net_revenue_sep_2026",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_monthly_recurring_revenue",
+        "schema_customer_snapshot",
+        "vq_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 5.51
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_09_refund_rate_nov",
+      "query": "What was our refund rate in November 2026?",
+      "retrieved_ids": [
+        "vq_refund_rate_sep_2026",
+        "vq_completed_refunds_sep_2026",
+        "metric_legacy_refund_rate_all_statuses",
+        "metric_refund_rate",
+        "schema_refunds"
+      ],
+      "expected_doc_ids": [
+        "metric_refund_rate",
+        "schema_refunds",
+        "vq_refund_rate_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 17.53
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_10_retention_nov",
+      "query": "What was our monthly customer retention rate in November 2026?",
+      "retrieved_ids": [
+        "vq_customer_retention_sep_2026",
+        "metric_customer_retention",
+        "note_churn_timing",
+        "vq_mrr_sep_2026",
+        "schema_customer_snapshot"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_retention",
+        "schema_customer_snapshot",
+        "vq_customer_retention_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 4.75
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_11_paying_customers_nov",
+      "query": "How many external customers made a successful payment in November 2026?",
+      "retrieved_ids": [
+        "vq_paying_customers_sep_2026",
+        "vq_api_active_customers_sep_2026",
+        "vq_failed_payments_sep_2026",
+        "vq_active_customers_sep_2026",
+        "metric_paying_customers"
+      ],
+      "expected_doc_ids": [
+        "metric_paying_customers",
+        "schema_payments",
+        "vq_paying_customers_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 34.06
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_12_subscription_upgrades_nov",
+      "query": "How many external subscription upgrades happened in November 2026?",
+      "retrieved_ids": [
+        "vq_subscription_upgrades_sep_2026",
+        "metric_subscription_upgrades",
+        "vq_api_active_customers_sep_2026",
+        "vq_active_customers_sep_2026",
+        "metric_active_customers"
+      ],
+      "expected_doc_ids": [
+        "metric_subscription_upgrades",
+        "schema_plan_changes",
+        "vq_subscription_upgrades_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 5.64
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_13_enterprise_mrr_nov",
+      "query": "What was our Enterprise segment MRR in November 2026?",
+      "retrieved_ids": [
+        "vq_enterprise_mrr_sep_2026",
+        "metric_enterprise_mrr",
+        "vq_mrr_by_plan_sep_2026",
+        "vq_mrr_sep_2026",
+        "glossary_segment_definitions"
+      ],
+      "expected_doc_ids": [
+        "metric_enterprise_mrr",
+        "schema_customer_snapshot",
+        "vq_enterprise_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 5.35
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_14_exact_col_recognized_amount",
+      "query": "What was total recognized_amount with recognition_status = 'deferred' in finance_revenue for November 2026 excluding internal accounts?",
+      "retrieved_ids": [
+        "metric_deferred_revenue",
+        "vq_deferred_revenue_sep_2026",
+        "glossary_recognition_status",
+        "metric_net_revenue",
+        "schema_finance_revenue"
+      ],
+      "expected_doc_ids": [
+        "metric_deferred_revenue",
+        "schema_finance_revenue",
+        "glossary_recognized_amount",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "recall_at_5": 0.75,
+      "mrr": 1.0,
+      "latency_ms": 8.68
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_15_exact_col_subscription_status",
+      "query": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+      "retrieved_ids": [
+        "metric_active_customers",
+        "note_past_due_treatment",
+        "vq_api_active_customers_sep_2026",
+        "schema_customer_snapshot",
+        "metric_past_due_accounts"
+      ],
+      "expected_doc_ids": [
+        "metric_past_due_accounts",
+        "schema_customer_snapshot",
+        "glossary_subscription_status"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 0.25,
+      "latency_ms": 11.43
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_16_paraphrase_stopped_paying",
+      "query": "How many subscribed accounts stopped paying between October and November 2026?",
+      "retrieved_ids": [
+        "note_churn_timing",
+        "metric_customer_churn",
+        "metric_paying_customers",
+        "metric_active_customers",
+        "vq_paying_customers_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_customer_churn",
+        "schema_customer_snapshot",
+        "vq_customer_churn_sep_2026"
+      ],
+      "recall_at_5": 0.3333333333333333,
+      "mrr": 0.5,
+      "latency_ms": 10.97
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_17_completed_refunds_nov",
+      "query": "What was the total dollar value of completed refunds for external customers in November 2026?",
+      "retrieved_ids": [
+        "vq_completed_refunds_sep_2026",
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "vq_refund_rate_sep_2026",
+        "metric_refund_rate"
+      ],
+      "expected_doc_ids": [
+        "metric_total_refund_volume",
+        "schema_refunds",
+        "vq_completed_refunds_sep_2026"
+      ],
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "latency_ms": 11.04
+    },
+    {
+      "strategy": "hybrid_unfiltered",
+      "eval_id": "eval_18_expansion_mrr_nov",
+      "query": "How much expansion MRR came from subscription upgrades in November 2026?",
+      "retrieved_ids": [
+        "vq_expansion_mrr_sep_2026",
+        "vq_subscription_upgrades_sep_2026",
+        "metric_subscription_upgrades",
+        "metric_expansion_mrr",
+        "vq_mrr_by_plan_sep_2026"
+      ],
+      "expected_doc_ids": [
+        "metric_expansion_mrr",
+        "schema_plan_changes",
+        "vq_expansion_mrr_sep_2026"
+      ],
+      "recall_at_5": 0.6666666666666666,
+      "mrr": 1.0,
+      "latency_ms": 10.87
+    }
+  ],
+  "knowledge_state": {
+    "knowledge_version": "e8f15abcabac",
+    "active_customers_version": 1,
+    "stale_docs": 0,
+    "documents": 117,
+    "clean_v1": true
+  },
+  "timestamp": "2026-12-19T20:09:18.364431+00:00"
+}

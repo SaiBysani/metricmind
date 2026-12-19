@@ -13,6 +13,9 @@ export interface HealthStatus {
   knowledge_version: string;
   active_verified_docs: number;
   stale_docs: number;
+  admin_protection_enabled?: boolean;
+  read_only_public?: boolean;
+  query_normalization_enabled?: boolean;
 }
 
 export interface RetrievalHit {
@@ -74,6 +77,12 @@ export interface AnalystArmResult {
   ground_truth_match?: boolean | null;
   ground_truth_value?: string | number | null;
   error?: string | null;
+  outcome?: Outcome | null;
+  formatted_answer?: string | null;
+  value_unit?: string | null;
+  cited_documents?: { document_id: string; title: string; document_type: string; source_file: string }[];
+  invalid_cited_document_ids?: string[];
+  business_rules?: BusinessRulesResult | null;
 }
 
 export interface CompareResponse {
@@ -90,6 +99,18 @@ export interface CompareResponse {
   ground_truth_available: boolean;
   ground_truth_value?: string | number | null;
   ground_truth_explanation?: string | null;
+  query_understanding?: QueryUnderstanding | null;
+  retrieval_queries?: {
+    normalization_enabled: boolean;
+    scope: string;
+    metric_query: string;
+    schema_query: string;
+    sql_query: string;
+    applied: boolean;
+  } | null;
+  temporal_coverage?: { start_date: string; end_date: string; reference_date: string } | null;
+  why_answers_differ?: WhyAnswersDifferData | null;
+  replay_recorded_at?: string | null;
 }
 
 export interface RetrievalCompareResponse {
@@ -102,6 +123,11 @@ export interface RetrievalCompareResponse {
   sparse_results: RetrievalHit[];
   hybrid_results: RetrievalHit[];
   overlap_doc_ids: string[];
+  query_understanding?: QueryUnderstanding | null;
+  normalization_applied?: boolean;
+  retrieval_query?: string | null;
+  raw_results?: { dense: RetrievalHit[]; sparse: RetrievalHit[]; hybrid: RetrievalHit[] } | null;
+  rank_changes?: { dense: RankChange[]; sparse: RankChange[]; hybrid: RankChange[] } | null;
 }
 
 export interface KnowledgeDocSummary {
@@ -141,4 +167,105 @@ export interface ReplaySummary {
   model: string;
   knowledge_version: string;
   version_matches_current: boolean;
+}
+
+// ---- V2 additions ----
+export type OutcomeStatus =
+  | "CORRECT"
+  | "INCORRECT"
+  | "CLARIFICATION_REQUESTED"
+  | "GENERATION_ERROR"
+  | "VALIDATION_ERROR"
+  | "EXECUTION_ERROR"
+  | "EXECUTED_UNVERIFIED"
+  | "RETRIEVAL_ERROR"
+  | "LLM_NOT_CONFIGURED";
+
+export interface Outcome {
+  status: OutcomeStatus;
+  sql_generated: boolean;
+  validation_attempted: boolean;
+  execution_attempted: boolean;
+  execution_success: boolean;
+  ground_truth_available: boolean;
+  answer_correct: boolean | null;
+  clarification: boolean;
+  clarification_question?: string | null;
+  error?: string | null;
+  failure_reason?: string | null;
+  reason?: string | null;
+  actual_value?: unknown;
+}
+
+export type RuleStatus = "satisfied" | "missing" | "conflicting" | "unknown" | "not_applicable";
+
+export interface BusinessRule {
+  rule_id: string;
+  label: string;
+  status: RuleStatus;
+  evidence?: string | null;
+  table?: string | null;
+  column?: string | null;
+  source_file: string;
+  metric_version: number;
+}
+
+export interface BusinessRulesResult {
+  metric_id: string | null;
+  version: number | null;
+  rules: BusinessRule[];
+  note?: string | null;
+}
+
+export interface QueryUnderstanding {
+  original_question: string;
+  normalized_query: string;
+  reporting_period: string | null;
+  start_date: string | null;
+  end_date_exclusive: string | null;
+  month_end: string | null;
+  was_normalized: boolean;
+  preserved_temporal_terms: string[];
+  reason?: string;
+}
+
+export interface WhyAnswersDifferData {
+  case: string;
+  headline: string;
+  summary?: string | null;
+  unit: string;
+  standard_answer: string | null;
+  metricmind_answer: string | null;
+  difference: {
+    absolute: number | null;
+    absolute_formatted: string;
+    relative_pct: number | null;
+    relative_formatted: string;
+    unit: string;
+    reference?: string;
+  } | null;
+  ground_truth_formatted: string | null;
+  metric: { metric_id: string; version: number } | null;
+  official_definition: string | null;
+  definition_source: string | null;
+  checklist: {
+    rule_id: string;
+    label: string;
+    source_file: string;
+    metric_version: number;
+    standard: { status: RuleStatus; evidence?: string | null };
+    metricmind: { status: RuleStatus; evidence?: string | null };
+  }[];
+  checklist_note?: string | null;
+  retrieved_candidate_ids: string[];
+  cited_document_ids: string[];
+  invalid_cited_document_ids: string[];
+  support_note?: string | null;
+}
+
+export interface RankChange {
+  document_id: string;
+  raw_rank: number | null;
+  normalized_rank: number | null;
+  change: "improved" | "degraded" | "unchanged" | "entered" | "dropped";
 }

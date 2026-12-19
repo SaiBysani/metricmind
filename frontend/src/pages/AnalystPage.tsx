@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -15,6 +15,7 @@ import {
 import { api } from "../services/api";
 import type { AnalystArmResult, CompareResponse, ReplaySummary } from "../types/api";
 import { SqlCodeBlock } from "../components/SqlCodeBlock";
+import { WhyAnswersDiffer } from "../components/WhyAnswersDiffer";
 
 const EXAMPLE_QUESTIONS = [
   "How many active customers did we have in November 2026?",
@@ -31,6 +32,30 @@ const LOADING_STAGES = [
   "Executing read-only queries against DuckDB...",
 ];
 
+
+const OUTCOME_LABEL: Record<string, string> = {
+  CORRECT: "Matches ground truth",
+  INCORRECT: "Differs from ground truth",
+  CLARIFICATION_REQUESTED: "Clarification requested",
+  GENERATION_ERROR: "Generation error",
+  VALIDATION_ERROR: "Validation error",
+  EXECUTION_ERROR: "Execution error",
+  EXECUTED_UNVERIFIED: "Executed (no ground truth)",
+  RETRIEVAL_ERROR: "Retrieval error",
+  LLM_NOT_CONFIGURED: "LLM not configured",
+};
+
+export function formatLatency(ms: number | null | undefined): string {
+  if (ms === null || ms === undefined) return "N/A";
+  if (ms >= 1000) return `{(ms / 1000).toFixed(2)} s`;
+  return `{ms.toFixed(2)} ms`;
+}
+
+export function formatTokens(n: number | null | undefined): string {
+  if (n === null || n === undefined) return "N/A";
+  return Math.round(n).toLocaleString("en-US");
+}
+
 export function AnalystPage({ initialQuestion }: { initialQuestion?: string }) {
   const [question, setQuestion] = useState(
     initialQuestion || EXAMPLE_QUESTIONS[0]
@@ -42,6 +67,7 @@ export function AnalystPage({ initialQuestion }: { initialQuestion?: string }) {
   const [error, setError] = useState<string | null>(null);
   const [showRetrieval, setShowRetrieval] = useState(false);
   const [replays, setReplays] = useState<ReplaySummary[]>([]);
+  const requestSeq = useRef(0);
 
   useEffect(() => {
     if (initialQuestion) {
@@ -65,46 +91,75 @@ export function AnalystPage({ initialQuestion }: { initialQuestion?: string }) {
   const handleRun = async (qOverride?: string) => {
     const q = (qOverride ?? question).trim();
     if (!q) return;
+    const seq = ++requestSeq.current;
     setQuestion(q);
     setLoading(true);
     setError(null);
     try {
       const res = await api.compareAnalysts(q, 6, saveReplay);
+      if (seq !== requestSeq.current) return; // stale response: a newer question was submitted
       setResult(res);
     } catch (e: any) {
+      if (seq !== requestSeq.current) return;
       setError(e?.message || "Failed to run comparison.");
     } finally {
-      setLoading(false);
+      if (seq === requestSeq.current) setLoading(false);
     }
   };
 
   const handleLoadReplay = async (filename: string) => {
     if (!filename) return;
+    const seq = ++requestSeq.current;
     setLoading(true);
     setError(null);
     try {
       const res = await api.getReplay(filename);
+      if (seq !== requestSeq.current) return;
       setQuestion(res.question);
       setResult(res);
     } catch (e: any) {
+      if (seq !== requestSeq.current) return;
       setError(e?.message || "Failed to load replay.");
     } finally {
-      setLoading(false);
+      if (seq === requestSeq.current) setLoading(false);
     }
   };
 
   const renderArm = (arm: AnalystArmResult, isMetricMind: boolean) => {
+    const status = arm.outcome?.status;
     const answerText = !arm.llm_available
       ? "LLM Not Configured"
-      : arm.needs_clarification
+      : status === "CLARIFICATION_REQUESTED" || arm.needs_clarification
       ? "Clarification Requested"
       : arm.execution?.success
-      ? arm.execution.formatted_answer
-      : arm.safety_error
+      ? arm.formatted_answer ?? arm.execution.formatted_answer
+      : status === "VALIDATION_ERROR" || arm.safety_error
       ? "Blocked by SQL Safety"
+      : status === "GENERATION_ERROR"
+      ? "Generation Error"
+      : status === "RETRIEVAL_ERROR"
+      ? "Retrieval Error"
       : "Execution Error";
 
-    const verifiedBadge =
+    const outcomeBadge = status ? (
+      <span
+        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${(
+          status === "CORRECT"
+            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+            : status === "INCORRECT"
+            ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
+            : status === "CLARIFICATION_REQUESTED" || status === "EXECUTED_UNVERIFIED"
+            ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
+            : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+        )}`}
+        title={arm.outcome?.failure_reason || arm.outcome?.reason || status}
+      >
+        {status === "CORRECT" ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertTriangle className="h-3.5 w-3.5" />}
+        {OUTCOME_LABEL[status] || status}
+      </span>
+    ) : null;
+
+    const verifiedBadge = outcomeBadge ?? (
       arm.ground_truth_match === true ? (
         <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
           <CheckCircle2 className="h-3.5 w-3.5" /> Matches Ground Truth
@@ -113,7 +168,8 @@ export function AnalystPage({ initialQuestion }: { initialQuestion?: string }) {
         <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-300">
           <AlertTriangle className="h-3.5 w-3.5" /> Diverges from Official Metric
         </span>
-      ) : null;
+      ) : null
+    );
 
     return (
       <div
@@ -152,26 +208,36 @@ export function AnalystPage({ initialQuestion }: { initialQuestion?: string }) {
           <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-400">
             {arm.execution && (
               <span className="inline-flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5" /> SQL: {arm.execution.execution_time_ms}ms
+                <Clock className="h-3.5 w-3.5" /> SQL: {formatLatency(arm.execution.execution_time_ms)}
               </span>
             )}
             {arm.generation_latency_ms > 0 && (
-              <span>LLM: {arm.generation_latency_ms}ms</span>
+              <span>LLM: {formatLatency(arm.generation_latency_ms)}</span>
             )}
             {isMetricMind && (
               <span className="text-qdrant-light">
-                Qdrant: {arm.retrieval_latency_ms}ms
+                Qdrant: {formatLatency(arm.retrieval_latency_ms)}
               </span>
             )}
             {arm.input_tokens != null && (
               <span className="font-mono text-[11px] text-slate-500">
-                {arm.input_tokens} in / {arm.output_tokens} out tok
+                {formatTokens(arm.input_tokens)} in / {formatTokens(arm.output_tokens)} out tok
               </span>
             )}
           </div>
         </div>
 
         {/* Error or Clarification */}
+        {arm.outcome && arm.outcome.status !== "CORRECT" && arm.outcome.status !== "CLARIFICATION_REQUESTED" && arm.outcome.failure_reason && !arm.error && !arm.safety_error && (
+          <div className={`mb-3 rounded-lg border p-3 text-xs ${(arm.outcome.status === "INCORRECT" ? "border-amber-500/30 bg-amber-500/10 text-amber-200" : "border-rose-500/30 bg-rose-500/10 text-rose-300")}`}>
+            <span className="font-mono">{arm.outcome.status}</span>: {arm.outcome.failure_reason}
+          </div>
+        )}
+        {arm.outcome?.status === "EXECUTED_UNVERIFIED" && (
+          <div className="mb-3 rounded-lg border border-sky-500/30 bg-sky-500/10 p-3 text-xs text-sky-200">
+            Executed successfully. No independent ground truth exists for this question, so the answer is not labeled correct or incorrect.
+          </div>
+        )}
         {arm.error && (
           <div className="mb-3 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
             {arm.error}
@@ -203,7 +269,7 @@ export function AnalystPage({ initialQuestion }: { initialQuestion?: string }) {
               <div className="flex items-center gap-2 text-slate-200 font-medium">
                 <BookOpen className="h-3.5 w-3.5 text-qdrant-light" />
                 <span>
-                  Retrieved {arm.retrieved_documents.length} docs ({arm.verified_sql_count} verified SQL)
+                  Retrieved candidates: {arm.retrieved_documents.length} ({arm.verified_sql_count} verified SQL) · Cited by LLM: {arm.validated_citations.length}
                 </span>
               </div>
               <button
@@ -367,14 +433,32 @@ export function AnalystPage({ initialQuestion }: { initialQuestion?: string }) {
         </div>
       )}
 
-      {/* Replay Notice Banner */}
-      {result?.is_replay && (
-        <div className="flex items-center justify-between rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
-          <span>
-            <strong>Recorded Replay Execution</strong> — captured {new Date(result.timestamp).toLocaleString()} using {result.model}.
-            {result.replay_warning && ` Warning: ${result.replay_warning}`}
-          </span>
-        </div>
+      {/* Mode banner: live vs recorded replay */}
+      {result && !loading && (
+        result.is_replay ? (
+          <div className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-xs ${(result.replay_warning ? "border-rose-500/40 bg-rose-500/10 text-rose-200" : "border-amber-500/40 bg-amber-500/10 text-amber-200")}`}>
+            <span className="flex items-center gap-2">
+              <History className="h-3.5 w-3.5" />
+              <strong className="rounded bg-canvas/50 px-1.5 py-0.5 uppercase tracking-wider">Recorded Replay</strong>
+              Recorded {new Date(result.replay_recorded_at || result.timestamp).toLocaleString()} · {result.model} · knowledge version {result.knowledge_version}.
+              No LLM call was made for this view.
+            </span>
+            {result.replay_warning && (
+              <span className="font-semibold">Stale replay: {result.replay_warning}</span>
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-200">
+            <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
+            <strong className="rounded bg-canvas/50 px-1.5 py-0.5 uppercase tracking-wider">Live Run</strong>
+            Executed {new Date(result.timestamp).toLocaleString()} · {result.model} · knowledge version {result.knowledge_version}
+            {result.retrieval_queries && (
+              <span className="text-emerald-100/80">
+                · metric retrieval query: {result.retrieval_queries.applied ? "normalized (reporting period separated)" : "raw"}
+              </span>
+            )}
+          </div>
+        )
       )}
 
       {/* Side-by-Side Comparison Panels */}
@@ -385,33 +469,8 @@ export function AnalystPage({ initialQuestion }: { initialQuestion?: string }) {
             {renderArm(result.metricmind, true)}
           </div>
 
-          {/* Observed Difference Insight Card */}
-          {(result.difference_summary || result.ground_truth_available) && (
-            <div className="rounded-xl border border-border bg-surface p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                  Observed Comparison Insight
-                </h4>
-                {result.numeric_difference !== null && result.numeric_difference !== undefined && Math.abs(result.numeric_difference) >= 0.01 && (
-                  <span className="rounded-md border border-qdrant/40 bg-qdrant/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-qdrant-light">
-                    Difference: {Math.abs(result.numeric_difference).toLocaleString(undefined, { maximumFractionDigits: 2 })}
-                  </span>
-                )}
-              </div>
-              {result.difference_summary && (
-                <p className="mt-2 text-sm text-slate-200">{result.difference_summary}</p>
-              )}
-              {result.ground_truth_available && (
-                <p className="mt-2 text-xs text-slate-400">
-                  Independent Ground Truth:{" "}
-                  <strong className="font-mono text-emerald-400">
-                    {String(result.ground_truth_value)}
-                  </strong>{" "}
-                  — {result.ground_truth_explanation}
-                </p>
-              )}
-            </div>
-          )}
+          {/* Why the Answers Differ (V2) */}
+          <WhyAnswersDiffer result={result} />
 
           {/* Expandable Retrieved Context Inspector */}
           {showRetrieval && result.metricmind.retrieved_documents.length > 0 && (

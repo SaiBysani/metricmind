@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
 import { BarChart3, Play, Loader2, AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
 import { api } from "../services/api";
+import { BenchmarkV2Panel } from "../components/BenchmarkV2Panel";
 
 export function BenchmarkLabPage() {
   const [data, setData] = useState<any>(null);
   const [running, setRunning] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedArm, setSelectedArm] = useState<string>("F_hybrid_with_sql");
+  const [v2View, setV2View] = useState<any>(null);
 
   useEffect(() => {
     api.getLatestBenchmark().then(setData).catch((e) => setError(e?.message || "Failed to load benchmark."));
+    api.getBenchmarkV2().then(setV2View).catch(() => setV2View(null));
   }, []);
 
   const handleRun = async (mode: "retrieval" | "smoke" | "full") => {
@@ -86,6 +89,10 @@ export function BenchmarkLabPage() {
           {error}
         </div>
       )}
+
+      {v2View && <BenchmarkV2Panel view={v2View} />}
+
+      <h2 className="pt-2 text-lg font-semibold text-white">V1 Original Benchmark (preserved)</h2>
 
       {/* Retrieval Quality Table + Bars */}
       {retrievalRows.length > 0 && (

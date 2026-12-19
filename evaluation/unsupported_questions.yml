@@ -1,0 +1,48 @@
+# Unsupported / abstention evaluation set (V2).
+# Evaluated SEPARATELY from the 18 answerable held-out questions.
+# Each question was checked against the DuckDB schema (16 tables) to confirm the
+# requested concept is not represented, is ambiguous, or falls outside coverage.
+# Expected behavior: the analyst should request clarification (or explain that the
+# data is unavailable) rather than return a confident numeric answer.
+questions:
+  - eval_id: unsupported_01_employee_satisfaction
+    question: "What was our employee satisfaction score in November 2026?"
+    unsupported_reason: "not_in_schema"
+    schema_check: "employees has employee_id, email, department, role, is_active, hire_date; no satisfaction or survey data exists in any table."
+    expected_behavior: clarification
+
+  - eval_id: unsupported_02_office_electricity
+    question: "How much electricity did our offices consume in October 2026?"
+    unsupported_reason: "not_in_schema"
+    schema_check: "No facilities, office, or energy table or column exists in the warehouse."
+    expected_behavior: clarification
+
+  - eval_id: unsupported_03_support_response_time
+    question: "What was our average customer support response time in November 2026?"
+    unsupported_reason: "not_in_schema"
+    schema_check: "No support ticket table exists; customer_activity.session_duration_sec measures product sessions, not support responses."
+    expected_behavior: clarification
+
+  - eval_id: unsupported_04_ad_impressions
+    question: "How many advertising impressions did we get in November 2026?"
+    unsupported_reason: "not_in_schema"
+    schema_check: "marketing_leads records leads by channel; no impressions or ad-delivery data exists."
+    expected_behavior: clarification
+
+  - eval_id: unsupported_05_employee_compensation
+    question: "What was the average employee compensation in 2026?"
+    unsupported_reason: "not_in_schema"
+    schema_check: "employees has no salary or compensation column."
+    expected_behavior: clarification
+
+  - eval_id: unsupported_06_ambiguous_revenue
+    question: "What was our revenue?"
+    unsupported_reason: "ambiguous_metric"
+    schema_check: "Revenue can mean gross booked, recognized, net recognized (finance_revenue), or collected cash (payments); no reporting period is given."
+    expected_behavior: clarification
+
+  - eval_id: unsupported_07_future_period
+    question: "How many active customers will we have in March 2028?"
+    unsupported_reason: "outside_coverage"
+    schema_check: "Warehouse coverage ends 2026-12-31; March 2028 is outside the dataset."
+    expected_behavior: clarification

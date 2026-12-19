@@ -58,6 +58,26 @@ class Settings(BaseModel):
     llm_model: str = os.getenv("LLM_MODEL", "gpt-4o-mini")
     llm_timeout_seconds: float = float(os.getenv("LLM_TIMEOUT_SECONDS", "45.0"))
 
+    # V2: deterministic reporting-period normalization for metric-definition retrieval
+    @property
+    def enable_query_normalization(self) -> bool:
+        return os.getenv("ENABLE_QUERY_NORMALIZATION", "true").strip().lower() not in ("0", "false", "no", "off")
+
+    @property
+    def normalization_scope(self) -> str:
+        """'metrics' (default, measured best) or 'all' document types."""
+        return os.getenv("QUERY_NORMALIZATION_SCOPE", "metrics").strip().lower()
+
+    # Public demo safeguards
+    @property
+    def admin_token(self) -> str | None:
+        tok = os.getenv("METRICMIND_ADMIN_TOKEN")
+        return tok.strip() if tok and tok.strip() else None
+
+    @property
+    def read_only_public(self) -> bool:
+        return os.getenv("METRICMIND_READ_ONLY_PUBLIC", "false").strip().lower() in ("1", "true", "yes", "on")
+
     # Retrieval defaults
     dense_candidate_limit: int = 20
     sparse_candidate_limit: int = 20

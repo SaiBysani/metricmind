@@ -1,0 +1,645 @@
+{
+  "question": "How many customers churned in October 2026?",
+  "timestamp": "2026-12-19T20:29:46.627258+00:00",
+  "model": "gpt-4o-mini",
+  "knowledge_version": "e8f15abcabac",
+  "is_replay": false,
+  "replay_warning": null,
+  "standard": {
+    "arm": "standard",
+    "label": "Standard AI Analyst (Schema-Only)",
+    "llm_available": true,
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS churned_customers FROM customer_snapshot WHERE snapshot_date = '2026-10-31' AND subscription_status = 'canceled'",
+    "explanation": "This query counts the distinct customers who had their subscription status marked as 'canceled' in the customer_snapshot table on the last day of October 2026.",
+    "assumptions": [
+      "Churn is defined as customers whose subscription status is 'canceled'.",
+      "The snapshot date for October 2026 is considered to be the last day of the month, which is October 31, 2026."
+    ],
+    "referenced_tables": [
+      "customer_snapshot"
+    ],
+    "cited_document_ids": [],
+    "validated_citations": [],
+    "needs_clarification": false,
+    "clarification_question": null,
+    "safety_passed": true,
+    "safety_error": null,
+    "execution": {
+      "success": true,
+      "columns": [
+        "churned_customers"
+      ],
+      "rows": [
+        [
+          3575
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "primary_value": 3575,
+      "formatted_answer": "3,575",
+      "execution_time_ms": 2.91,
+      "error": null
+    },
+    "retrieval_method": null,
+    "retrieval_latency_ms": 0.0,
+    "generation_latency_ms": 2556.49,
+    "total_latency_ms": 2602.65,
+    "input_tokens": 1623,
+    "output_tokens": 173,
+    "retrieved_documents": [],
+    "verified_sql_count": 0,
+    "ground_truth_match": false,
+    "ground_truth_value": 215,
+    "error": null,
+    "outcome": {
+      "status": "INCORRECT",
+      "sql_generated": true,
+      "validation_attempted": true,
+      "execution_attempted": true,
+      "execution_success": true,
+      "ground_truth_available": true,
+      "answer_correct": false,
+      "clarification": false,
+      "clarification_question": null,
+      "error": null,
+      "failure_reason": "Executed successfully but returned 3575; ground truth is 215.",
+      "reason": "Executed successfully but returned 3575; ground truth is 215.",
+      "actual_value": 3575
+    },
+    "formatted_answer": "3,575",
+    "value_unit": "count",
+    "cited_documents": [],
+    "invalid_cited_document_ids": [],
+    "business_rules": {
+      "metric_id": "customer_churn",
+      "version": 1,
+      "rules": [
+        {
+          "rule_id": "source_table",
+          "label": "Compares month-end cohorts in customer_snapshot",
+          "status": "satisfied",
+          "evidence": "uses customer_snapshot",
+          "table": "customer_snapshot",
+          "column": null,
+          "predicate": "uses customer_snapshot",
+          "source_file": "knowledge/metrics/customer_churn.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "two_snapshots",
+          "label": "Uses prior and target month-end snapshots",
+          "status": "missing",
+          "evidence": "snapshot dates found: 2026-10-31",
+          "table": "customer_snapshot",
+          "column": "snapshot_date",
+          "predicate": "snapshot dates found: 2026-10-31",
+          "source_file": "knowledge/metrics/customer_churn.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "active_status",
+          "label": "subscription_status = 'active'",
+          "status": "conflicting",
+          "evidence": "subscription_status = 'canceled'",
+          "table": "customer_snapshot",
+          "column": "subscription_status",
+          "predicate": "subscription_status = 'canceled'",
+          "source_file": "knowledge/metrics/customer_churn.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "paid_plan",
+          "label": "Paid plans only (is_paid_plan = TRUE; excludes free plans and trials)",
+          "status": "missing",
+          "evidence": "no is_paid_plan = TRUE filter found",
+          "table": "customer_snapshot",
+          "column": "is_paid_plan",
+          "predicate": "no is_paid_plan = TRUE filter found",
+          "source_file": "knowledge/metrics/customer_churn.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "exclude_internal",
+          "label": "Excludes internal accounts (is_internal = FALSE)",
+          "status": "missing",
+          "evidence": "no is_internal = FALSE filter found",
+          "table": "customer_snapshot",
+          "column": "is_internal",
+          "predicate": "no is_internal = FALSE filter found",
+          "source_file": "knowledge/metrics/customer_churn.yml",
+          "metric_version": 1
+        }
+      ],
+      "summary": {
+        "satisfied": 1,
+        "missing": 3,
+        "conflicting": 1,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "tables_used": [
+        "customer_snapshot"
+      ],
+      "note": null
+    }
+  },
+  "metricmind": {
+    "arm": "metricmind",
+    "label": "MetricMind (Qdrant Hybrid RRF)",
+    "llm_available": true,
+    "sql": "WITH prior_month AS (  SELECT DISTINCT customer_id  FROM customer_snapshot  WHERE snapshot_date = DATE '2026-09-30'    AND subscription_status = 'active'    AND is_paid_plan = TRUE    AND is_internal = FALSE), current_month AS (  SELECT DISTINCT customer_id  FROM customer_snapshot  WHERE snapshot_date = DATE '2026-10-31'    AND subscription_status = 'active'    AND is_paid_plan = TRUE    AND is_internal = FALSE) SELECT COUNT(*) AS churned_customers FROM prior_month WHERE customer_id NOT IN (SELECT customer_id FROM current_month);",
+    "explanation": "This query calculates the number of customers who were active paid subscribers at the end of September 2026 but are no longer active paid subscribers by the end of October 2026, thus counting them as churned customers.",
+    "assumptions": [
+      "The customer churn definition is based on the snapshot dates provided.",
+      "Only external customers who are active paid subscribers are considered."
+    ],
+    "referenced_tables": [
+      "customer_snapshot"
+    ],
+    "cited_document_ids": [
+      "metric_customer_churn",
+      "note_churn_timing",
+      "schema_customer_snapshot",
+      "vq_customer_churn_sep_2026"
+    ],
+    "validated_citations": [
+      "metric_customer_churn",
+      "note_churn_timing",
+      "schema_customer_snapshot",
+      "vq_customer_churn_sep_2026"
+    ],
+    "needs_clarification": false,
+    "clarification_question": null,
+    "safety_passed": true,
+    "safety_error": null,
+    "execution": {
+      "success": true,
+      "columns": [
+        "churned_customers"
+      ],
+      "rows": [
+        [
+          215
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "primary_value": 215,
+      "formatted_answer": "215",
+      "execution_time_ms": 4.91,
+      "error": null
+    },
+    "retrieval_method": "qdrant_hybrid_rrf_type_balanced_normalized_metrics",
+    "retrieval_latency_ms": 45.18,
+    "generation_latency_ms": 3538.86,
+    "total_latency_ms": 3635.79,
+    "input_tokens": 2613,
+    "output_tokens": 279,
+    "retrieved_documents": [
+      {
+        "rank": 1,
+        "document_id": "metric_customer_churn",
+        "document_type": "metric",
+        "title": "Customer Churn (Logo Churn)",
+        "source_file": "knowledge/metrics/customer_churn.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "retention",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Metric: Customer Churn (Logo Churn) (id: customer_churn, version: 1)\nOwner: Finance | Source table: customer_snapshot | Date column: snapshot_date\nDescription: Number of external customers who were active paid subscribers at the prior month-end snapshot and are no longer active paid subscribers at the target month-end snapshot.\nAliases: churned customers, lo...",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 2,
+        "document_id": "metric_customer_retention",
+        "document_type": "metric",
+        "title": "Customer Retention Rate",
+        "source_file": "knowledge/metrics/customer_retention.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "retention",
+        "version": 1,
+        "score": 0.444444,
+        "score_type": "rrf",
+        "excerpt": "Metric: Customer Retention Rate (id: customer_retention, version: 1)\nOwner: Finance | Source table: customer_snapshot | Date column: snapshot_date\nDescription: Percentage of prior month-end active paid external customers who remain active paid external customers at the current month-end snapshot.\nAliases: logo retention rate, monthly retention, paid customer...",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 3,
+        "document_id": "note_churn_timing",
+        "document_type": "schema",
+        "title": "Retention Rule: Churn Timing Attribution",
+        "source_file": "knowledge/schemas/note_churn_timing.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "retention",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Retention Rule: Churn Timing Attribution\nTables: customer_snapshot\nDescription: A customer who cancels on October 12, 2026 is active in the 2026-09-30 snapshot and canceled in the 2026-10-31 snapshot, so they count as October 2026 Customer Churn.",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 4,
+        "document_id": "schema_customer_snapshot",
+        "document_type": "schema",
+        "title": "Table Schema: customer_snapshot",
+        "source_file": "knowledge/schemas/customer_snapshot.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "subscriptions",
+        "version": 1,
+        "score": 0.666667,
+        "score_type": "rrf",
+        "excerpt": "Table Schema: customer_snapshot\nTables: customer_snapshot\nDescription: Authoritative monthly month-end snapshot of every customer's subscription state from 2025-01-31 through 2026-12-31. Primary source of truth for Active Customers, MRR, ARR, ARPPC, Customer Churn, and Customer Retention.\nColumns:\n- snapshot_date (DATE): Month-end date (e.g. 2026-11-30)\n- cu...",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 5,
+        "document_id": "vq_customer_churn_sep_2026",
+        "document_type": "verified_sql",
+        "title": "Customer Logo Churn for September 2026",
+        "source_file": "knowledge/queries/customer_churn_sep_2026.sql",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "retention",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Verified SQL Example: Customer Logo Churn for September 2026\nQuestion: How many paid customers churned in September 2026?\nDescription: External active paid customers in August 2026 snapshot who were no longer active paid in September 2026 snapshot.\nReferenced Metrics: customer_churn | Tables: customer_snapshot\nSQL:\nWITH prior_month AS (\n    SELECT DISTINCT c...",
+        "sql": "WITH prior_month AS (\n    SELECT DISTINCT customer_id\n    FROM customer_snapshot\n    WHERE snapshot_date = DATE '2026-08-31'\n      AND subscription_status = 'active'\n      AND is_paid_plan = TRUE\n      AND is_internal = FALSE\n),\ncurrent_month AS (\n    SELECT DISTINCT customer_id\n    FROM customer_snapshot\n    WHERE snapshot_date = DATE '2026-09-30'\n      AND subscription_status = 'active'\n      AND is_paid_plan = TRUE\n      AND is_internal = FALSE\n)\nSELECT COUNT(*) AS churned_customers\nFROM prior_month\nWHERE customer_id NOT IN (SELECT customer_id FROM current_month);",
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 6,
+        "document_id": "vq_api_active_customers_sep_2026",
+        "document_type": "verified_sql",
+        "title": "API Active Customers (September 2026)",
+        "source_file": "knowledge/queries/api_active_customers_sep_2026.sql",
+        "verified": true,
+        "status": "active",
+        "team": "product",
+        "domain": "engagement",
+        "version": 1,
+        "score": 0.533333,
+        "score_type": "rrf",
+        "excerpt": "Verified SQL Example: API Active Customers (September 2026)\nQuestion: How many external customers made API calls in September 2026?\nDescription: Distinct external customers with event_type = 'api_call' in customer_activity.\nReferenced Metrics: api_active_customers | Tables: customer_activity, customers\nSQL:\nSELECT COUNT(DISTINCT ca.customer_id) AS api_active...",
+        "sql": "SELECT COUNT(DISTINCT ca.customer_id) AS api_active_customers\nFROM customer_activity ca\nJOIN customers c ON ca.customer_id = c.customer_id\nWHERE c.is_internal = FALSE\n  AND ca.event_type = 'api_call'\n  AND ca.event_date BETWEEN DATE '2026-09-01' AND DATE '2026-09-30';",
+        "referenced_tables": [
+          "customer_activity",
+          "customers"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      }
+    ],
+    "verified_sql_count": 2,
+    "ground_truth_match": true,
+    "ground_truth_value": 215,
+    "error": null,
+    "outcome": {
+      "status": "CORRECT",
+      "sql_generated": true,
+      "validation_attempted": true,
+      "execution_attempted": true,
+      "execution_success": true,
+      "ground_truth_available": true,
+      "answer_correct": true,
+      "clarification": false,
+      "clarification_question": null,
+      "error": null,
+      "failure_reason": null,
+      "reason": "Executed result matches independent ground truth.",
+      "actual_value": 215
+    },
+    "formatted_answer": "215",
+    "value_unit": "count",
+    "cited_documents": [
+      {
+        "document_id": "metric_customer_churn",
+        "title": "Customer Churn (Logo Churn)",
+        "document_type": "metric",
+        "source_file": "knowledge/metrics/customer_churn.yml"
+      },
+      {
+        "document_id": "note_churn_timing",
+        "title": "Retention Rule: Churn Timing Attribution",
+        "document_type": "schema",
+        "source_file": "knowledge/schemas/note_churn_timing.yml"
+      },
+      {
+        "document_id": "schema_customer_snapshot",
+        "title": "Table Schema: customer_snapshot",
+        "document_type": "schema",
+        "source_file": "knowledge/schemas/customer_snapshot.yml"
+      },
+      {
+        "document_id": "vq_customer_churn_sep_2026",
+        "title": "Customer Logo Churn for September 2026",
+        "document_type": "verified_sql",
+        "source_file": "knowledge/queries/customer_churn_sep_2026.sql"
+      }
+    ],
+    "invalid_cited_document_ids": [],
+    "business_rules": {
+      "metric_id": "customer_churn",
+      "version": 1,
+      "rules": [
+        {
+          "rule_id": "source_table",
+          "label": "Compares month-end cohorts in customer_snapshot",
+          "status": "satisfied",
+          "evidence": "uses customer_snapshot",
+          "table": "customer_snapshot",
+          "column": null,
+          "predicate": "uses customer_snapshot",
+          "source_file": "knowledge/metrics/customer_churn.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "two_snapshots",
+          "label": "Uses prior and target month-end snapshots",
+          "status": "satisfied",
+          "evidence": "snapshot dates: 2026-09-30, 2026-10-31; CTEs: current_month, prior_month",
+          "table": "customer_snapshot",
+          "column": "snapshot_date",
+          "predicate": "snapshot dates: 2026-09-30, 2026-10-31; CTEs: current_month, prior_month",
+          "source_file": "knowledge/metrics/customer_churn.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "active_status",
+          "label": "subscription_status = 'active'",
+          "status": "satisfied",
+          "evidence": "subscription_status = 'active'",
+          "table": "customer_snapshot",
+          "column": "subscription_status",
+          "predicate": "subscription_status = 'active'",
+          "source_file": "knowledge/metrics/customer_churn.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "paid_plan",
+          "label": "Paid plans only (is_paid_plan = TRUE; excludes free plans and trials)",
+          "status": "satisfied",
+          "evidence": "is_paid_plan = TRUE",
+          "table": "customer_snapshot",
+          "column": "is_paid_plan",
+          "predicate": "is_paid_plan = TRUE",
+          "source_file": "knowledge/metrics/customer_churn.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "exclude_internal",
+          "label": "Excludes internal accounts (is_internal = FALSE)",
+          "status": "satisfied",
+          "evidence": "is_internal = FALSE",
+          "table": "customer_snapshot",
+          "column": "is_internal",
+          "predicate": "is_internal = FALSE",
+          "source_file": "knowledge/metrics/customer_churn.yml",
+          "metric_version": 1
+        }
+      ],
+      "summary": {
+        "satisfied": 5,
+        "missing": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "tables_used": [
+        "customer_snapshot"
+      ],
+      "note": null
+    }
+  },
+  "numeric_difference": 3360.0,
+  "difference_summary": "Both queries executed cleanly against DuckDB, but returned different answers. Standard schema-only SQL queried [customer_snapshot], whereas MetricMind queried [customer_snapshot] using retrieved definitions (metric_customer_churn, note_churn_timing, schema_customer_snapshot).",
+  "ground_truth_available": true,
+  "ground_truth_value": 215,
+  "ground_truth_explanation": "Official Customer Churn compares consecutive month-end active paid external cohorts in customer_snapshot.",
+  "query_understanding": {
+    "original_question": "How many customers churned in October 2026?",
+    "normalized_query": "How many customers churned?",
+    "reporting_period": "October 2026",
+    "start_date": "2026-10-01",
+    "end_date_exclusive": "2026-11-01",
+    "month_end": "2026-10-31",
+    "was_normalized": true,
+    "preserved_temporal_terms": [],
+    "reason": "Reporting period separated from business intent."
+  },
+  "retrieval_queries": {
+    "normalization_enabled": true,
+    "scope": "metrics",
+    "metric_query": "How many customers churned?",
+    "schema_query": "How many customers churned in October 2026?",
+    "sql_query": "How many customers churned in October 2026?",
+    "applied": true
+  },
+  "temporal_coverage": {
+    "start_date": "2023-06-04",
+    "end_date": "2026-12-31",
+    "reference_date": "2026-12-31",
+    "tables": {
+      "customers": {
+        "date_column": "signup_date",
+        "min": "2023-06-04",
+        "max": "2026-12-14"
+      },
+      "customer_snapshot": {
+        "date_column": "snapshot_date",
+        "min": "2025-01-31",
+        "max": "2026-12-31"
+      },
+      "customer_activity": {
+        "date_column": "event_date",
+        "min": "2025-07-01",
+        "max": "2026-12-31"
+      },
+      "payments": {
+        "date_column": "payment_date",
+        "min": "2025-07-01",
+        "max": "2026-12-24"
+      },
+      "refunds": {
+        "date_column": "refund_date",
+        "min": "2025-07-04",
+        "max": "2026-12-27"
+      },
+      "invoices": {
+        "date_column": "invoice_date",
+        "min": "2025-07-01",
+        "max": "2026-12-24"
+      },
+      "finance_revenue": {
+        "date_column": "revenue_month",
+        "min": "2025-07-01",
+        "max": "2026-12-01"
+      },
+      "trial_users": {
+        "date_column": "trial_start_date",
+        "min": "2023-06-05",
+        "max": "2026-12-14"
+      },
+      "plan_changes": {
+        "date_column": "change_date",
+        "min": "2025-01-15",
+        "max": "2026-12-19"
+      }
+    }
+  },
+  "why_answers_differ": {
+    "case": "A",
+    "headline": "MetricMind matched the official definition; the schema-only analyst did not.",
+    "summary": "Both queries executed cleanly against DuckDB, but returned different answers. Standard schema-only SQL queried [customer_snapshot], whereas MetricMind queried [customer_snapshot] using retrieved definitions (metric_customer_churn, note_churn_timing, schema_customer_snapshot).",
+    "unit": "count",
+    "standard_answer": "3,575",
+    "metricmind_answer": "215",
+    "difference": {
+      "absolute": 3360.0,
+      "absolute_formatted": "3,360",
+      "relative_pct": 1562.79,
+      "relative_formatted": "1562.8%",
+      "unit": "count",
+      "reference": "relative to the MetricMind answer"
+    },
+    "ground_truth_formatted": "215",
+    "metric": {
+      "metric_id": "customer_churn",
+      "version": 1
+    },
+    "official_definition": "External customers who were active paid subscribers at the prior month-end snapshot and are no longer active paid subscribers at the target month-end snapshot.",
+    "definition_source": "knowledge/metrics/customer_churn.yml",
+    "checklist": [
+      {
+        "rule_id": "source_table",
+        "label": "Compares month-end cohorts in customer_snapshot",
+        "source_file": "knowledge/metrics/customer_churn.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "satisfied",
+          "evidence": "uses customer_snapshot"
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "uses customer_snapshot"
+        }
+      },
+      {
+        "rule_id": "two_snapshots",
+        "label": "Uses prior and target month-end snapshots",
+        "source_file": "knowledge/metrics/customer_churn.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "missing",
+          "evidence": "snapshot dates found: 2026-10-31"
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "snapshot dates: 2026-09-30, 2026-10-31; CTEs: current_month, prior_month"
+        }
+      },
+      {
+        "rule_id": "active_status",
+        "label": "subscription_status = 'active'",
+        "source_file": "knowledge/metrics/customer_churn.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "conflicting",
+          "evidence": "subscription_status = 'canceled'"
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "subscription_status = 'active'"
+        }
+      },
+      {
+        "rule_id": "paid_plan",
+        "label": "Paid plans only (is_paid_plan = TRUE; excludes free plans and trials)",
+        "source_file": "knowledge/metrics/customer_churn.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "missing",
+          "evidence": "no is_paid_plan = TRUE filter found"
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "is_paid_plan = TRUE"
+        }
+      },
+      {
+        "rule_id": "exclude_internal",
+        "label": "Excludes internal accounts (is_internal = FALSE)",
+        "source_file": "knowledge/metrics/customer_churn.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "missing",
+          "evidence": "no is_internal = FALSE filter found"
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "is_internal = FALSE"
+        }
+      }
+    ],
+    "checklist_note": null,
+    "retrieved_candidate_ids": [
+      "metric_customer_churn",
+      "metric_customer_retention",
+      "note_churn_timing",
+      "schema_customer_snapshot",
+      "vq_customer_churn_sep_2026",
+      "vq_api_active_customers_sep_2026"
+    ],
+    "cited_document_ids": [
+      "metric_customer_churn",
+      "note_churn_timing",
+      "schema_customer_snapshot",
+      "vq_customer_churn_sep_2026"
+    ],
+    "invalid_cited_document_ids": [],
+    "support_note": null,
+    "method_note": "Business-rule checks are deterministic sqlglot AST inspection of the generated SQL, performed after generation; they are never sent to the LLM."
+  },
+  "replay_recorded_at": null
+}

@@ -1,0 +1,22 @@
+{
+  "label": "V1 original benchmark artifacts (immutable)",
+  "git_commit": "d91d2b01177f5a2d95dd66ef3a711a3f28977898",
+  "git_commit_note": "Benchmark was produced before the deployment commit; retrieval/prompt/evaluation code unchanged since 86e7616.",
+  "model": "gpt-4o-mini",
+  "dataset_seed": 42,
+  "knowledge_version": "e8f15abcabac",
+  "retrieval_parameters": {
+    "dense_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "sparse_model": "Qdrant/bm25",
+    "dense_candidate_limit": 20,
+    "sparse_candidate_limit": 20,
+    "top_k": 5,
+    "fusion": "Qdrant native RRF",
+    "filters": "verified=true AND status=active (except hybrid_unfiltered)"
+  },
+  "benchmark_timestamp_utc": "2026-12-19T17:15:06.940028+00:00",
+  "files": {
+    "benchmark_full_20261219_171506.csv": "9fd7b90b4cf0bc2f6c09daacade823d79da19cf1f08044350348841ad7e87713",
+    "benchmark_full_20261219_171506.json": "eb2e874bf2e605de005fefabbe3065699b33150aa5002aae264339001ee41547"
+  }
+}

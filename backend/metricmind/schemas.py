@@ -69,6 +69,7 @@ class RetrievalCompareRequest(BaseModel):
     active_only: bool = True
     team: str | None = None
     document_type: str | None = None
+    normalize_query: bool = False
 
 
 class RetrievalCompareResponse(BaseModel):
@@ -81,6 +82,12 @@ class RetrievalCompareResponse(BaseModel):
     sparse_results: list[RetrievalHit]
     hybrid_results: list[RetrievalHit]
     overlap_doc_ids: list[str]
+    # V2: raw vs normalized comparison
+    query_understanding: dict[str, Any] | None = None
+    normalization_applied: bool = False
+    retrieval_query: str | None = None
+    raw_results: dict[str, list[RetrievalHit]] | None = None
+    rank_changes: dict[str, list[dict[str, Any]]] | None = None
 
 
 class GeneratedSQLOutput(BaseModel):
@@ -131,12 +138,20 @@ class AnalystArmResult(BaseModel):
     ground_truth_match: bool | None = None
     ground_truth_value: Any = None
     error: str | None = None
+    # V2 structured outcome (explicit enum; see outcomes.py)
+    outcome: dict[str, Any] | None = None
+    formatted_answer: str | None = None
+    value_unit: str | None = None
+    cited_documents: list[dict[str, Any]] = Field(default_factory=list)
+    invalid_cited_document_ids: list[str] = Field(default_factory=list)
+    business_rules: dict[str, Any] | None = None
 
 
 class CompareRequest(BaseModel):
     question: str
     top_k: int = Field(default=6, ge=1, le=15)
     save_replay: bool = False
+    normalize_query: bool | None = None
 
 
 class CompareResponse(BaseModel):
@@ -153,6 +168,12 @@ class CompareResponse(BaseModel):
     ground_truth_available: bool = False
     ground_truth_value: Any = None
     ground_truth_explanation: str | None = None
+    # V2 additions
+    query_understanding: dict[str, Any] | None = None
+    retrieval_queries: dict[str, Any] | None = None
+    temporal_coverage: dict[str, Any] | None = None
+    why_answers_differ: dict[str, Any] | None = None
+    replay_recorded_at: str | None = None
 
 
 class SyncReport(BaseModel):

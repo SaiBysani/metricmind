@@ -1,0 +1,2557 @@
+{
+ "A_schema_only|eval_01_active_customers_nov": {
+  "condition": "A_schema_only",
+  "question": "How many active customers did we have in November 2026?",
+  "reporting_period": "November 2026",
+  "metric_retrieval_query": null,
+  "retrieved_ids": [],
+  "retrieved_documents": [],
+  "retrieval_latency_ms": 0.0,
+  "outcome": {
+   "status": "INCORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": false,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": "Executed successfully but returned 9931; ground truth is 6684.",
+   "reason": "Executed successfully but returned 9931; ground truth is 6684.",
+   "actual_value": 9931
+  },
+  "sql": "SELECT COUNT(DISTINCT cs.customer_id) AS active_customers FROM customer_snapshot cs WHERE cs.snapshot_date = '2026-11-30' AND cs.subscription_status = 'active' AND cs.is_internal = FALSE;",
+  "explanation": "This query counts the distinct active customers from the customer_snapshot table as of the end of November 2026, filtering out internal customers.",
+  "assumptions": [
+   "Active customers are defined as those with a subscription_status of 'active'.",
+   "Internal customers are excluded from the count."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [],
+  "validated_citations": [],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "active_customers"
+   ],
+   "rows": [
+    [
+     9931
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 9931,
+   "formatted_answer": "9,931",
+   "execution_time_ms": 3.33,
+   "error": null
+  },
+  "input_tokens": 1625,
+  "output_tokens": 156,
+  "generation_latency_ms": 2557.92,
+  "sql_execution_latency_ms": 43.52,
+  "total_latency_ms": 2601.44,
+  "attempts": 1,
+  "eval_id": "eval_01_active_customers_nov",
+  "category": "ambiguous_terminology",
+  "difficulty": "medium",
+  "ground_truth_value": 6684,
+  "expected_doc_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE"
+ },
+ "A_schema_only|eval_04_trial_conversion_all": {
+  "condition": "A_schema_only",
+  "question": "What percentage of trial users converted to paid plans?",
+  "reporting_period": null,
+  "metric_retrieval_query": null,
+  "retrieved_ids": [],
+  "retrieved_documents": [],
+  "retrieval_latency_ms": 0.0,
+  "outcome": {
+   "status": "INCORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": false,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": "Executed successfully but returned 63.44615384615384; ground truth is 54.18.",
+   "reason": "Executed successfully but returned 63.44615384615384; ground truth is 54.18.",
+   "actual_value": 63.44615384615384
+  },
+  "sql": "WITH trial_data AS (SELECT COUNT(*) AS total_trials FROM trial_users WHERE trial_end_date IS NOT NULL), conversion_data AS (SELECT COUNT(*) AS converted_trials FROM trial_users WHERE converted_to_paid = TRUE AND trial_end_date IS NOT NULL) SELECT (CAST(converted_trials AS DOUBLE) / total_trials) * 100 AS conversion_percentage FROM trial_data, conversion_data;",
+  "explanation": "This query calculates the percentage of trial users who converted to paid plans by counting the total number of completed trials and the number of those that converted, then dividing the two counts and multiplying by 100.",
+  "assumptions": [
+   "All trial users have a defined trial_end_date.",
+   "Only trials that have ended are considered for conversion."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [],
+  "validated_citations": [],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "conversion_percentage"
+   ],
+   "rows": [
+    [
+     63.44615384615384
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 63.44615384615384,
+   "formatted_answer": "63.45%",
+   "execution_time_ms": 2.69,
+   "error": null
+  },
+  "input_tokens": 1613,
+  "output_tokens": 196,
+  "generation_latency_ms": 2943.38,
+  "sql_execution_latency_ms": 54.07,
+  "total_latency_ms": 2997.45,
+  "attempts": 1,
+  "eval_id": "eval_04_trial_conversion_all",
+  "category": "exclusions",
+  "difficulty": "hard",
+  "ground_truth_value": 54.18,
+  "expected_doc_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users",
+   "vq_trial_conversion_q3_2026"
+  ],
+  "ground_truth_sql": "SELECT ROUND(\n  100.0 * SUM(\n    CASE\n      WHEN converted_to_paid = TRUE\n       AND conversion_date IS NOT NULL\n       AND conversion_date <= trial_start_date + INTERVAL 30 DAY\n      THEN 1 ELSE 0\n    END\n  ) / COUNT(*),\n  2\n) AS trial_conversion_rate_pct\nFROM trial_users\nWHERE is_internal = FALSE\n  AND trial_end_date <= DATE '2026-12-15'"
+ },
+ "A_schema_only|eval_15_exact_col_subscription_status": {
+  "condition": "A_schema_only",
+  "question": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "reporting_period": "2026-11-30",
+  "metric_retrieval_query": null,
+  "retrieved_ids": [],
+  "retrieved_documents": [],
+  "retrieval_latency_ms": 0.0,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 708
+  },
+  "sql": "SELECT COUNT(DISTINCT cs.customer_id) AS past_due_customers FROM customer_snapshot cs WHERE cs.snapshot_date = '2026-11-30' AND cs.subscription_status = 'past_due' AND cs.is_internal = FALSE;",
+  "explanation": "This query counts the distinct external customers who had a subscription status of 'past_due' on the specified date of 2026-11-30, ensuring that only non-internal customers are included.",
+  "assumptions": [
+   "The subscription_status 'past_due' is correctly defined in the customer_snapshot table.",
+   "Only external customers are considered, as indicated by is_internal = FALSE."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [],
+  "validated_citations": [],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "past_due_customers"
+   ],
+   "rows": [
+    [
+     708
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 708,
+   "formatted_answer": "708",
+   "execution_time_ms": 3.45,
+   "error": null
+  },
+  "input_tokens": 1636,
+  "output_tokens": 178,
+  "generation_latency_ms": 2768.13,
+  "sql_execution_latency_ms": 46.79,
+  "total_latency_ms": 2814.92,
+  "attempts": 1,
+  "eval_id": "eval_15_exact_col_subscription_status",
+  "category": "exact_identifier",
+  "difficulty": "easy",
+  "ground_truth_value": 708,
+  "expected_doc_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot",
+   "glossary_subscription_status"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_accounts\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'past_due'\n  AND is_internal = FALSE"
+ },
+ "B_full_context|eval_01_active_customers_nov": {
+  "condition": "B_full_context",
+  "question": "How many active customers did we have in November 2026?",
+  "reporting_period": "November 2026",
+  "metric_retrieval_query": null,
+  "retrieved_ids": [],
+  "retrieved_documents": [],
+  "retrieval_latency_ms": 0.0,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 6684
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers FROM customer_snapshot WHERE snapshot_date = DATE '2026-11-30' AND subscription_status = 'active' AND is_paid_plan = TRUE AND is_internal = FALSE",
+  "explanation": "This query counts the distinct external customers with an active paid subscription on the last day of November 2026, excluding free plan users and internal accounts.",
+  "assumptions": [
+   "The snapshot date for November 2026 is correctly set to 2026-11-30.",
+   "Only external customers with active paid subscriptions are counted."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_active_customers"
+  ],
+  "validated_citations": [
+   "metric_active_customers"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "active_customers"
+   ],
+   "rows": [
+    [
+     6684
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 6684,
+   "formatted_answer": "6,684",
+   "execution_time_ms": 2.59,
+   "error": null
+  },
+  "input_tokens": 10460,
+  "output_tokens": 173,
+  "generation_latency_ms": 2713.68,
+  "sql_execution_latency_ms": 39.65,
+  "total_latency_ms": 2753.33,
+  "attempts": 1,
+  "eval_id": "eval_01_active_customers_nov",
+  "category": "ambiguous_terminology",
+  "difficulty": "medium",
+  "ground_truth_value": 6684,
+  "expected_doc_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE"
+ },
+ "B_full_context|eval_04_trial_conversion_all": {
+  "condition": "B_full_context",
+  "question": "What percentage of trial users converted to paid plans?",
+  "reporting_period": null,
+  "metric_retrieval_query": null,
+  "retrieved_ids": [],
+  "retrieved_documents": [],
+  "retrieval_latency_ms": 0.0,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 54.18
+  },
+  "sql": "WITH eligible_trials AS (SELECT COUNT(*) AS total_trials FROM trial_users WHERE is_internal = FALSE AND trial_end_date <= DATE '2026-12-15'), converted_trials AS (SELECT COUNT(*) AS converted_trials FROM trial_users WHERE is_internal = FALSE AND trial_end_date <= DATE '2026-12-15' AND converted_to_paid = TRUE AND conversion_date IS NOT NULL AND conversion_date <= trial_start_date + INTERVAL '30 days') SELECT ROUND(100.0 * converted_trials / total_trials, 2) AS trial_conversion_percentage FROM eligible_trials, converted_trials;",
+  "explanation": "This query calculates the percentage of trial users who converted to paid plans within 30 days of their trial end date, excluding internal accounts and ensuring trials have completed by the reporting cutoff date.",
+  "assumptions": [
+   "All trial users are external (is_internal = FALSE).",
+   "Only trials that have ended by the reporting cutoff date are considered."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "document_id: metric_trial_conversion"
+  ],
+  "validated_citations": [],
+  "invalid_citations": [
+   "document_id: metric_trial_conversion"
+  ],
+  "execution": {
+   "success": true,
+   "columns": [
+    "trial_conversion_percentage"
+   ],
+   "rows": [
+    [
+     54.18
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 54.18,
+   "formatted_answer": "54.18%",
+   "execution_time_ms": 2.69,
+   "error": null
+  },
+  "input_tokens": 10448,
+  "output_tokens": 248,
+  "generation_latency_ms": 4106.65,
+  "sql_execution_latency_ms": 42.8,
+  "total_latency_ms": 4149.45,
+  "attempts": 1,
+  "eval_id": "eval_04_trial_conversion_all",
+  "category": "exclusions",
+  "difficulty": "hard",
+  "ground_truth_value": 54.18,
+  "expected_doc_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users",
+   "vq_trial_conversion_q3_2026"
+  ],
+  "ground_truth_sql": "SELECT ROUND(\n  100.0 * SUM(\n    CASE\n      WHEN converted_to_paid = TRUE\n       AND conversion_date IS NOT NULL\n       AND conversion_date <= trial_start_date + INTERVAL 30 DAY\n      THEN 1 ELSE 0\n    END\n  ) / COUNT(*),\n  2\n) AS trial_conversion_rate_pct\nFROM trial_users\nWHERE is_internal = FALSE\n  AND trial_end_date <= DATE '2026-12-15'"
+ },
+ "B_full_context|eval_15_exact_col_subscription_status": {
+  "condition": "B_full_context",
+  "question": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "reporting_period": "2026-11-30",
+  "metric_retrieval_query": null,
+  "retrieved_ids": [],
+  "retrieved_documents": [],
+  "retrieval_latency_ms": 0.0,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 708
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_customers FROM customer_snapshot WHERE snapshot_date = DATE '2026-11-30' AND subscription_status = 'past_due' AND is_internal = FALSE;",
+  "explanation": "This query counts the distinct external customers with a subscription status of 'past_due' on the specified date, filtering out internal accounts.",
+  "assumptions": [
+   "The snapshot_date is correctly set to the last day of the month.",
+   "Only external customers (is_internal = FALSE) are considered."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_past_due_accounts"
+  ],
+  "validated_citations": [
+   "metric_past_due_accounts"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "past_due_customers"
+   ],
+   "rows": [
+    [
+     708
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 708,
+   "formatted_answer": "708",
+   "execution_time_ms": 2.86,
+   "error": null
+  },
+  "input_tokens": 10471,
+  "output_tokens": 162,
+  "generation_latency_ms": 2930.45,
+  "sql_execution_latency_ms": 44.92,
+  "total_latency_ms": 2975.37,
+  "attempts": 1,
+  "eval_id": "eval_15_exact_col_subscription_status",
+  "category": "exact_identifier",
+  "difficulty": "easy",
+  "ground_truth_value": 708,
+  "expected_doc_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot",
+   "glossary_subscription_status"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_accounts\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'past_due'\n  AND is_internal = FALSE"
+ },
+ "C_bm25|eval_01_active_customers_nov": {
+  "condition": "C_bm25",
+  "question": "How many active customers did we have in November 2026?",
+  "reporting_period": "November 2026",
+  "metric_retrieval_query": "How many active customers did we have in November 2026?",
+  "retrieved_ids": [
+   "metric_active_customers",
+   "metric_customer_churn",
+   "metric_smb_active_customers",
+   "note_churn_timing",
+   "schema_customer_snapshot"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_customer_churn",
+    "document_type": "metric",
+    "title": "Customer Churn (Logo Churn)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_smb_active_customers",
+    "document_type": "metric",
+    "title": "SMB Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_churn_timing",
+    "document_type": "schema",
+    "title": "Retention Rule: Churn Timing Attribution",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_customer_snapshot",
+    "document_type": "schema",
+    "title": "Table Schema: customer_snapshot",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 12.78,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 6684
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers FROM customer_snapshot WHERE snapshot_date = '2026-11-30' AND is_internal = FALSE AND subscription_status = 'active' AND is_paid_plan = TRUE;",
+  "explanation": "This query counts distinct external customers with an active paid subscription on the last day of November 2026, excluding internal users.",
+  "assumptions": [
+   "The snapshot date for November 2026 is the last day of the month, which is 2026-11-30.",
+   "Only customers with an active paid subscription are considered active customers."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "validated_citations": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "active_customers"
+   ],
+   "rows": [
+    [
+     6684
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 6684,
+   "formatted_answer": "6,684",
+   "execution_time_ms": 2.8,
+   "error": null
+  },
+  "input_tokens": 2251,
+  "output_tokens": 180,
+  "generation_latency_ms": 2451.29,
+  "sql_execution_latency_ms": 44.24,
+  "total_latency_ms": 2508.31,
+  "attempts": 1,
+  "eval_id": "eval_01_active_customers_nov",
+  "category": "ambiguous_terminology",
+  "difficulty": "medium",
+  "ground_truth_value": 6684,
+  "expected_doc_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE"
+ },
+ "C_bm25|eval_04_trial_conversion_all": {
+  "condition": "C_bm25",
+  "question": "What percentage of trial users converted to paid plans?",
+  "reporting_period": null,
+  "metric_retrieval_query": "What percentage of trial users converted to paid plans?",
+  "retrieved_ids": [
+   "metric_trial_conversion",
+   "metric_active_customers",
+   "metric_marketing_lead_conversion_rate",
+   "schema_trial_users",
+   "glossary_trial_window"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_trial_conversion",
+    "document_type": "metric",
+    "title": "Trial Conversion Rate (30-Day Window)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_marketing_lead_conversion_rate",
+    "document_type": "metric",
+    "title": "Marketing Lead Conversion Rate",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_trial_users",
+    "document_type": "schema",
+    "title": "Table Schema: trial_users",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "glossary_trial_window",
+    "document_type": "schema",
+    "title": "Growth Guide: 30-Day Trial Conversion Attribution Window",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 7.04,
+  "outcome": {
+   "status": "INCORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": false,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": "Executed successfully but returned 84.57513082481934; ground truth is 54.18.",
+   "reason": "Executed successfully but returned 84.57513082481934; ground truth is 54.18.",
+   "actual_value": 84.57513082481934
+  },
+  "sql": "WITH completed_trials AS (SELECT COUNT(*) AS total_trials FROM trial_users WHERE converted_to_paid = TRUE AND trial_end_date <= '2026-12-31' AND is_internal = FALSE), converted_trials AS (SELECT COUNT(*) AS converted_trials FROM trial_users WHERE converted_to_paid = TRUE AND conversion_date IS NOT NULL AND conversion_date <= trial_start_date + INTERVAL '30 days' AND trial_end_date <= '2026-12-31' AND is_internal = FALSE) SELECT (CAST(converted_trials AS DOUBLE) / NULLIF(total_trials, 0)) * 100 AS conversion_percentage FROM completed_trials, converted_trials;",
+  "explanation": "This query calculates the percentage of trial users who converted to paid plans within 30 days of their trial start date, excluding internal accounts and ensuring trials have completed by the reporting cutoff.",
+  "assumptions": [
+   "All trial users are tracked in the trial_users table.",
+   "Only external trial users are considered for conversion.",
+   "The conversion is valid if it occurs within 30 days of the trial start date."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users",
+   "glossary_trial_window"
+  ],
+  "validated_citations": [
+   "metric_trial_conversion",
+   "schema_trial_users",
+   "glossary_trial_window"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "conversion_percentage"
+   ],
+   "rows": [
+    [
+     84.57513082481934
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 84.57513082481934,
+   "formatted_answer": "84.58%",
+   "execution_time_ms": 2.7,
+   "error": null
+  },
+  "input_tokens": 2232,
+  "output_tokens": 280,
+  "generation_latency_ms": 3831.33,
+  "sql_execution_latency_ms": 43.85,
+  "total_latency_ms": 3882.22,
+  "attempts": 1,
+  "eval_id": "eval_04_trial_conversion_all",
+  "category": "exclusions",
+  "difficulty": "hard",
+  "ground_truth_value": 54.18,
+  "expected_doc_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users",
+   "vq_trial_conversion_q3_2026"
+  ],
+  "ground_truth_sql": "SELECT ROUND(\n  100.0 * SUM(\n    CASE\n      WHEN converted_to_paid = TRUE\n       AND conversion_date IS NOT NULL\n       AND conversion_date <= trial_start_date + INTERVAL 30 DAY\n      THEN 1 ELSE 0\n    END\n  ) / COUNT(*),\n  2\n) AS trial_conversion_rate_pct\nFROM trial_users\nWHERE is_internal = FALSE\n  AND trial_end_date <= DATE '2026-12-15'"
+ },
+ "C_bm25|eval_15_exact_col_subscription_status": {
+  "condition": "C_bm25",
+  "question": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "reporting_period": "2026-11-30",
+  "metric_retrieval_query": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "retrieved_ids": [
+   "metric_active_customers",
+   "metric_past_due_accounts",
+   "metric_monthly_recurring_revenue",
+   "schema_customer_snapshot",
+   "note_past_due_treatment"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_past_due_accounts",
+    "document_type": "metric",
+    "title": "Past Due Accounts",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_monthly_recurring_revenue",
+    "document_type": "metric",
+    "title": "Monthly Recurring Revenue (MRR)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_customer_snapshot",
+    "document_type": "schema",
+    "title": "Table Schema: customer_snapshot",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_past_due_treatment",
+    "document_type": "schema",
+    "title": "Business Rule: Past Due Subscriptions Excluded from Active Customers",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 7.41,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 708
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_customers_count FROM customer_snapshot WHERE snapshot_date = '2026-11-30' AND subscription_status = 'past_due' AND is_internal = FALSE;",
+  "explanation": "The query counts distinct external customers with a subscription status of 'past_due' on the specified date, ensuring that internal customers are excluded.",
+  "assumptions": [
+   "The snapshot_date is correctly filtered to the last day of the month.",
+   "Only external customers are counted by filtering out internal customers."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot"
+  ],
+  "validated_citations": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "past_due_customers_count"
+   ],
+   "rows": [
+    [
+     708
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 708,
+   "formatted_answer": "708",
+   "execution_time_ms": 2.6,
+   "error": null
+  },
+  "input_tokens": 2261,
+  "output_tokens": 167,
+  "generation_latency_ms": 2505.13,
+  "sql_execution_latency_ms": 45.69,
+  "total_latency_ms": 2558.23,
+  "attempts": 1,
+  "eval_id": "eval_15_exact_col_subscription_status",
+  "category": "exact_identifier",
+  "difficulty": "easy",
+  "ground_truth_value": 708,
+  "expected_doc_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot",
+   "glossary_subscription_status"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_accounts\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'past_due'\n  AND is_internal = FALSE"
+ },
+ "D_dense|eval_01_active_customers_nov": {
+  "condition": "D_dense",
+  "question": "How many active customers did we have in November 2026?",
+  "reporting_period": "November 2026",
+  "metric_retrieval_query": "How many active customers did we have in November 2026?",
+  "retrieved_ids": [
+   "metric_monthly_active_users",
+   "metric_active_customers",
+   "metric_customer_retention",
+   "note_churn_timing",
+   "schema_customer_snapshot"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_monthly_active_users",
+    "document_type": "metric",
+    "title": "Monthly Active Users (MAU)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_customer_retention",
+    "document_type": "metric",
+    "title": "Customer Retention Rate",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_churn_timing",
+    "document_type": "schema",
+    "title": "Retention Rule: Churn Timing Attribution",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_customer_snapshot",
+    "document_type": "schema",
+    "title": "Table Schema: customer_snapshot",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 17.52,
+  "outcome": {
+   "status": "INCORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": false,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": "Executed successfully but returned 6831; ground truth is 6684.",
+   "reason": "Executed successfully but returned 6831; ground truth is 6684.",
+   "actual_value": 6831
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers FROM customer_snapshot WHERE snapshot_date = '2026-11-30' AND is_paid_plan = TRUE AND subscription_status = 'active'",
+  "explanation": "This query counts distinct active customers with a paid subscription on the last day of November 2026, excluding free plan users and those with past due subscriptions.",
+  "assumptions": [
+   "The snapshot date for November 2026 is the last day of the month, which is 2026-11-30.",
+   "Only customers with an active paid subscription are considered active customers."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "validated_citations": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "active_customers"
+   ],
+   "rows": [
+    [
+     6831
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 6831,
+   "formatted_answer": "6,831",
+   "execution_time_ms": 3.17,
+   "error": null
+  },
+  "input_tokens": 2243,
+  "output_tokens": 180,
+  "generation_latency_ms": 3154.34,
+  "sql_execution_latency_ms": 59.3,
+  "total_latency_ms": 3231.16,
+  "attempts": 1,
+  "eval_id": "eval_01_active_customers_nov",
+  "category": "ambiguous_terminology",
+  "difficulty": "medium",
+  "ground_truth_value": 6684,
+  "expected_doc_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE"
+ },
+ "D_dense|eval_04_trial_conversion_all": {
+  "condition": "D_dense",
+  "question": "What percentage of trial users converted to paid plans?",
+  "reporting_period": null,
+  "metric_retrieval_query": "What percentage of trial users converted to paid plans?",
+  "retrieved_ids": [
+   "metric_trial_conversion",
+   "metric_annual_plan_share",
+   "metric_customer_retention",
+   "schema_trial_users",
+   "note_free_vs_trial_distinction"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_trial_conversion",
+    "document_type": "metric",
+    "title": "Trial Conversion Rate (30-Day Window)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_annual_plan_share",
+    "document_type": "metric",
+    "title": "Annual Billing Plan Share",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_customer_retention",
+    "document_type": "metric",
+    "title": "Customer Retention Rate",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_trial_users",
+    "document_type": "schema",
+    "title": "Table Schema: trial_users",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_free_vs_trial_distinction",
+    "document_type": "schema",
+    "title": "Business Rule: Free Plan vs Free Trial",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 13.19,
+  "outcome": {
+   "status": "INCORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": false,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": "Executed successfully but returned 63.326495186997; ground truth is 54.18.",
+   "reason": "Executed successfully but returned 63.326495186997; ground truth is 54.18.",
+   "actual_value": 63.326495186997
+  },
+  "sql": "WITH completed_trials AS (SELECT COUNT(*) AS total_trials FROM trial_users WHERE converted_to_paid = TRUE AND trial_end_date <= '2026-12-31' AND is_internal = FALSE), total_trials AS (SELECT COUNT(*) AS total_trials FROM trial_users WHERE trial_end_date <= '2026-12-31' AND is_internal = FALSE) SELECT (SELECT total_trials FROM completed_trials) * 100.0 / (SELECT total_trials FROM total_trials) AS trial_conversion_percentage;",
+  "explanation": "This query calculates the percentage of trial users who converted to paid plans by counting the completed trials that converted and dividing by the total number of completed trials, excluding internal accounts.",
+  "assumptions": [
+   "Only external trial users are considered.",
+   "Trials must have ended by the reporting cutoff date."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users"
+  ],
+  "validated_citations": [
+   "metric_trial_conversion",
+   "schema_trial_users"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "trial_conversion_percentage"
+   ],
+   "rows": [
+    [
+     63.326495186997
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 63.326495186997,
+   "formatted_answer": "63.33%",
+   "execution_time_ms": 8.86,
+   "error": null
+  },
+  "input_tokens": 2228,
+  "output_tokens": 220,
+  "generation_latency_ms": 2984.22,
+  "sql_execution_latency_ms": 59.55,
+  "total_latency_ms": 3056.96,
+  "attempts": 1,
+  "eval_id": "eval_04_trial_conversion_all",
+  "category": "exclusions",
+  "difficulty": "hard",
+  "ground_truth_value": 54.18,
+  "expected_doc_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users",
+   "vq_trial_conversion_q3_2026"
+  ],
+  "ground_truth_sql": "SELECT ROUND(\n  100.0 * SUM(\n    CASE\n      WHEN converted_to_paid = TRUE\n       AND conversion_date IS NOT NULL\n       AND conversion_date <= trial_start_date + INTERVAL 30 DAY\n      THEN 1 ELSE 0\n    END\n  ) / COUNT(*),\n  2\n) AS trial_conversion_rate_pct\nFROM trial_users\nWHERE is_internal = FALSE\n  AND trial_end_date <= DATE '2026-12-15'"
+ },
+ "D_dense|eval_15_exact_col_subscription_status": {
+  "condition": "D_dense",
+  "question": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "reporting_period": "2026-11-30",
+  "metric_retrieval_query": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "retrieved_ids": [
+   "metric_customer_churn",
+   "metric_past_due_accounts",
+   "metric_paying_customers",
+   "note_past_due_treatment",
+   "schema_subscriptions"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_customer_churn",
+    "document_type": "metric",
+    "title": "Customer Churn (Logo Churn)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_past_due_accounts",
+    "document_type": "metric",
+    "title": "Past Due Accounts",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_paying_customers",
+    "document_type": "metric",
+    "title": "Paying Customers (Transacting in Month)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_past_due_treatment",
+    "document_type": "schema",
+    "title": "Business Rule: Past Due Subscriptions Excluded from Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_subscriptions",
+    "document_type": "schema",
+    "title": "Table Schema: subscriptions",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 30.64,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 708
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_customers FROM customer_snapshot WHERE snapshot_date = '2026-11-30' AND subscription_status = 'past_due' AND is_internal = FALSE;",
+  "explanation": "This query counts the distinct external customers with a subscription status of 'past_due' on the specified date, filtering out internal customers.",
+  "assumptions": [
+   "The snapshot_date column in customer_snapshot contains data for the requested date.",
+   "Only external customers are considered by filtering is_internal = FALSE."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_past_due_accounts"
+  ],
+  "validated_citations": [
+   "metric_past_due_accounts"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "past_due_customers"
+   ],
+   "rows": [
+    [
+     708
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 708,
+   "formatted_answer": "708",
+   "execution_time_ms": 2.38,
+   "error": null
+  },
+  "input_tokens": 2250,
+  "output_tokens": 161,
+  "generation_latency_ms": 2480.24,
+  "sql_execution_latency_ms": 45.73,
+  "total_latency_ms": 2556.61,
+  "attempts": 1,
+  "eval_id": "eval_15_exact_col_subscription_status",
+  "category": "exact_identifier",
+  "difficulty": "easy",
+  "ground_truth_value": 708,
+  "expected_doc_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot",
+   "glossary_subscription_status"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_accounts\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'past_due'\n  AND is_internal = FALSE"
+ },
+ "E_hybrid|eval_01_active_customers_nov": {
+  "condition": "E_hybrid",
+  "question": "How many active customers did we have in November 2026?",
+  "reporting_period": "November 2026",
+  "metric_retrieval_query": "How many active customers did we have in November 2026?",
+  "retrieved_ids": [
+   "metric_active_customers",
+   "metric_monthly_active_users",
+   "metric_customer_churn",
+   "note_churn_timing",
+   "schema_customer_snapshot"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_monthly_active_users",
+    "document_type": "metric",
+    "title": "Monthly Active Users (MAU)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_customer_churn",
+    "document_type": "metric",
+    "title": "Customer Churn (Logo Churn)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_churn_timing",
+    "document_type": "schema",
+    "title": "Retention Rule: Churn Timing Attribution",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_customer_snapshot",
+    "document_type": "schema",
+    "title": "Table Schema: customer_snapshot",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 21.84,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 6684
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers FROM customer_snapshot WHERE snapshot_date = '2026-11-30' AND is_paid_plan = TRUE AND subscription_status = 'active' AND is_internal = FALSE;",
+  "explanation": "This query counts distinct external customers with an active paid subscription on the last day of November 2026, excluding free plan users and internal accounts.",
+  "assumptions": [
+   "The snapshot date for November 2026 is the last day of the month, which is 2026-11-30.",
+   "Only customers with an active paid subscription are considered active customers."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "validated_citations": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "active_customers"
+   ],
+   "rows": [
+    [
+     6684
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 6684,
+   "formatted_answer": "6,684",
+   "execution_time_ms": 2.35,
+   "error": null
+  },
+  "input_tokens": 2253,
+  "output_tokens": 184,
+  "generation_latency_ms": 2679.13,
+  "sql_execution_latency_ms": 43.53,
+  "total_latency_ms": 2744.5,
+  "attempts": 1,
+  "eval_id": "eval_01_active_customers_nov",
+  "category": "ambiguous_terminology",
+  "difficulty": "medium",
+  "ground_truth_value": 6684,
+  "expected_doc_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE"
+ },
+ "E_hybrid|eval_04_trial_conversion_all": {
+  "condition": "E_hybrid",
+  "question": "What percentage of trial users converted to paid plans?",
+  "reporting_period": null,
+  "metric_retrieval_query": "What percentage of trial users converted to paid plans?",
+  "retrieved_ids": [
+   "metric_trial_conversion",
+   "metric_active_customers",
+   "metric_annual_plan_share",
+   "schema_trial_users",
+   "note_free_vs_trial_distinction"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_trial_conversion",
+    "document_type": "metric",
+    "title": "Trial Conversion Rate (30-Day Window)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_annual_plan_share",
+    "document_type": "metric",
+    "title": "Annual Billing Plan Share",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_trial_users",
+    "document_type": "schema",
+    "title": "Table Schema: trial_users",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_free_vs_trial_distinction",
+    "document_type": "schema",
+    "title": "Business Rule: Free Plan vs Free Trial",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 14.94,
+  "outcome": {
+   "status": "EXECUTION_ERROR",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": false,
+   "ground_truth_available": true,
+   "answer_correct": null,
+   "clarification": false,
+   "clarification_question": null,
+   "error": "Binder Error: Cannot extract field 'total_trials' from expression \"total_trials\" because it is not a struct, union, map, json or geometry",
+   "failure_reason": "SQL failed during database execution: Binder Error: Cannot extract field 'total_trials' from expression \"total_trials\" because it is not a struct, union, map, json or geometry",
+   "reason": "SQL failed during database execution: Binder Error: Cannot extract field 'total_trials' from expression \"total_trials\" because it is not a struct, union, map, json or geometry",
+   "actual_value": null
+  },
+  "sql": "WITH completed_trials AS (SELECT COUNT(*) AS total_trials FROM trial_users WHERE converted_to_paid = TRUE AND trial_end_date <= '2026-12-31' AND is_internal = FALSE), total_trials AS (SELECT COUNT(*) AS total FROM trial_users WHERE trial_end_date <= '2026-12-31' AND is_internal = FALSE) SELECT (SELECT total_trials.total_trials FROM completed_trials) * 100.0 / (SELECT total.total FROM total_trials) AS conversion_percentage;",
+  "explanation": "This query calculates the percentage of trial users who converted to paid plans by counting the completed trials that converted and dividing by the total number of trials that ended by the reporting cutoff date, excluding internal accounts.",
+  "assumptions": [
+   "Only trials that have ended by the reporting cutoff date are considered.",
+   "Internal accounts are excluded from the conversion calculation."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users"
+  ],
+  "validated_citations": [
+   "metric_trial_conversion",
+   "schema_trial_users"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": false,
+   "columns": [],
+   "rows": [],
+   "row_count": 0,
+   "truncated": false,
+   "primary_value": null,
+   "formatted_answer": "",
+   "execution_time_ms": 7.78,
+   "error": "Binder Error: Cannot extract field 'total_trials' from expression \"total_trials\" because it is not a struct, union, map, json or geometry"
+  },
+  "input_tokens": 2231,
+  "output_tokens": 231,
+  "generation_latency_ms": 3394.56,
+  "sql_execution_latency_ms": 48.0,
+  "total_latency_ms": 3457.5,
+  "attempts": 1,
+  "eval_id": "eval_04_trial_conversion_all",
+  "category": "exclusions",
+  "difficulty": "hard",
+  "ground_truth_value": 54.18,
+  "expected_doc_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users",
+   "vq_trial_conversion_q3_2026"
+  ],
+  "ground_truth_sql": "SELECT ROUND(\n  100.0 * SUM(\n    CASE\n      WHEN converted_to_paid = TRUE\n       AND conversion_date IS NOT NULL\n       AND conversion_date <= trial_start_date + INTERVAL 30 DAY\n      THEN 1 ELSE 0\n    END\n  ) / COUNT(*),\n  2\n) AS trial_conversion_rate_pct\nFROM trial_users\nWHERE is_internal = FALSE\n  AND trial_end_date <= DATE '2026-12-15'"
+ },
+ "E_hybrid|eval_15_exact_col_subscription_status": {
+  "condition": "E_hybrid",
+  "question": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "reporting_period": "2026-11-30",
+  "metric_retrieval_query": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "retrieved_ids": [
+   "metric_active_customers",
+   "metric_customer_churn",
+   "metric_past_due_accounts",
+   "note_past_due_treatment",
+   "schema_customer_snapshot"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_customer_churn",
+    "document_type": "metric",
+    "title": "Customer Churn (Logo Churn)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_past_due_accounts",
+    "document_type": "metric",
+    "title": "Past Due Accounts",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_past_due_treatment",
+    "document_type": "schema",
+    "title": "Business Rule: Past Due Subscriptions Excluded from Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_customer_snapshot",
+    "document_type": "schema",
+    "title": "Table Schema: customer_snapshot",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 29.03,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 708
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_customers FROM customer_snapshot WHERE snapshot_date = '2026-11-30' AND subscription_status = 'past_due' AND is_internal = FALSE;",
+  "explanation": "This query counts the distinct external customers with a subscription status of 'past_due' on the specified date, ensuring that internal customers are excluded.",
+  "assumptions": [
+   "The subscription_status 'past_due' is defined in the customer_snapshot table.",
+   "Only external customers are counted by filtering out internal customers."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_past_due_accounts",
+   "note_past_due_treatment",
+   "schema_customer_snapshot"
+  ],
+  "validated_citations": [
+   "metric_past_due_accounts",
+   "note_past_due_treatment",
+   "schema_customer_snapshot"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "past_due_customers"
+   ],
+   "rows": [
+    [
+     708
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 708,
+   "formatted_answer": "708",
+   "execution_time_ms": 3.1,
+   "error": null
+  },
+  "input_tokens": 2256,
+  "output_tokens": 176,
+  "generation_latency_ms": 2825.58,
+  "sql_execution_latency_ms": 50.71,
+  "total_latency_ms": 2905.32,
+  "attempts": 1,
+  "eval_id": "eval_15_exact_col_subscription_status",
+  "category": "exact_identifier",
+  "difficulty": "easy",
+  "ground_truth_value": 708,
+  "expected_doc_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot",
+   "glossary_subscription_status"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_accounts\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'past_due'\n  AND is_internal = FALSE"
+ },
+ "F_hybrid_with_sql|eval_01_active_customers_nov": {
+  "condition": "F_hybrid_with_sql",
+  "question": "How many active customers did we have in November 2026?",
+  "reporting_period": "November 2026",
+  "metric_retrieval_query": "How many active customers did we have in November 2026?",
+  "retrieved_ids": [
+   "metric_active_customers",
+   "metric_monthly_active_users",
+   "note_churn_timing",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026",
+   "vq_api_active_customers_sep_2026"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_monthly_active_users",
+    "document_type": "metric",
+    "title": "Monthly Active Users (MAU)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_churn_timing",
+    "document_type": "schema",
+    "title": "Retention Rule: Churn Timing Attribution",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_customer_snapshot",
+    "document_type": "schema",
+    "title": "Table Schema: customer_snapshot",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_active_customers_sep_2026",
+    "document_type": "verified_sql",
+    "title": "Active Customers for September 2026",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_api_active_customers_sep_2026",
+    "document_type": "verified_sql",
+    "title": "API Active Customers (September 2026)",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 38.24,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 6684
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE;",
+  "explanation": "This query counts distinct external customers with an active paid subscription as of the last day of November 2026, following the authoritative definition for active customers.",
+  "assumptions": [
+   "The snapshot date for November 2026 is the last day of the month, November 30, 2026.",
+   "Only customers with an active paid subscription are counted."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "validated_citations": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "active_customers"
+   ],
+   "rows": [
+    [
+     6684
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 6684,
+   "formatted_answer": "6,684",
+   "execution_time_ms": 2.69,
+   "error": null
+  },
+  "input_tokens": 2529,
+  "output_tokens": 190,
+  "generation_latency_ms": 2741.78,
+  "sql_execution_latency_ms": 45.95,
+  "total_latency_ms": 2825.97,
+  "attempts": 1,
+  "eval_id": "eval_01_active_customers_nov",
+  "category": "ambiguous_terminology",
+  "difficulty": "medium",
+  "ground_truth_value": 6684,
+  "expected_doc_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE"
+ },
+ "F_hybrid_with_sql|eval_04_trial_conversion_all": {
+  "condition": "F_hybrid_with_sql",
+  "question": "What percentage of trial users converted to paid plans?",
+  "reporting_period": null,
+  "metric_retrieval_query": "What percentage of trial users converted to paid plans?",
+  "retrieved_ids": [
+   "metric_trial_conversion",
+   "metric_annual_plan_share",
+   "schema_trial_users",
+   "note_free_vs_trial_distinction",
+   "vq_trial_conversion_q3_2026",
+   "vq_mrr_by_plan_sep_2026"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_trial_conversion",
+    "document_type": "metric",
+    "title": "Trial Conversion Rate (30-Day Window)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_annual_plan_share",
+    "document_type": "metric",
+    "title": "Annual Billing Plan Share",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_trial_users",
+    "document_type": "schema",
+    "title": "Table Schema: trial_users",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_free_vs_trial_distinction",
+    "document_type": "schema",
+    "title": "Business Rule: Free Plan vs Free Trial",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_trial_conversion_q3_2026",
+    "document_type": "verified_sql",
+    "title": "30-Day Trial Conversion Rate (Q3 2026 Cohort)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_mrr_by_plan_sep_2026",
+    "document_type": "verified_sql",
+    "title": "MRR Breakdown by Plan Tier (September 2026)",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 23.03,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 54.16
+  },
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN converted_to_paid = TRUE AND conversion_date IS NOT NULL AND conversion_date <= trial_start_date + INTERVAL 30 DAY THEN 1 ELSE 0 END) / COUNT(*), 2) AS trial_conversion_rate_pct FROM trial_users WHERE is_internal = FALSE AND trial_end_date <= DATE '2026-12-14';",
+  "explanation": "This query calculates the percentage of trial users who converted to paid plans within 30 days of their trial start date, excluding internal accounts and trials that have not yet ended.",
+  "assumptions": [
+   "Only external trial users are considered.",
+   "Trials must have ended by the reporting cutoff date."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users"
+  ],
+  "validated_citations": [
+   "metric_trial_conversion",
+   "schema_trial_users"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "trial_conversion_rate_pct"
+   ],
+   "rows": [
+    [
+     54.16
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 54.16,
+   "formatted_answer": "54.16%",
+   "execution_time_ms": 2.48,
+   "error": null
+  },
+  "input_tokens": 2652,
+  "output_tokens": 199,
+  "generation_latency_ms": 2851.67,
+  "sql_execution_latency_ms": 43.39,
+  "total_latency_ms": 2918.09,
+  "attempts": 1,
+  "eval_id": "eval_04_trial_conversion_all",
+  "category": "exclusions",
+  "difficulty": "hard",
+  "ground_truth_value": 54.18,
+  "expected_doc_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users",
+   "vq_trial_conversion_q3_2026"
+  ],
+  "ground_truth_sql": "SELECT ROUND(\n  100.0 * SUM(\n    CASE\n      WHEN converted_to_paid = TRUE\n       AND conversion_date IS NOT NULL\n       AND conversion_date <= trial_start_date + INTERVAL 30 DAY\n      THEN 1 ELSE 0\n    END\n  ) / COUNT(*),\n  2\n) AS trial_conversion_rate_pct\nFROM trial_users\nWHERE is_internal = FALSE\n  AND trial_end_date <= DATE '2026-12-15'"
+ },
+ "F_hybrid_with_sql|eval_15_exact_col_subscription_status": {
+  "condition": "F_hybrid_with_sql",
+  "question": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "reporting_period": "2026-11-30",
+  "metric_retrieval_query": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "retrieved_ids": [
+   "metric_active_customers",
+   "metric_past_due_accounts",
+   "note_past_due_treatment",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026",
+   "vq_api_active_customers_sep_2026"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_past_due_accounts",
+    "document_type": "metric",
+    "title": "Past Due Accounts",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_past_due_treatment",
+    "document_type": "schema",
+    "title": "Business Rule: Past Due Subscriptions Excluded from Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_customer_snapshot",
+    "document_type": "schema",
+    "title": "Table Schema: customer_snapshot",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_active_customers_sep_2026",
+    "document_type": "verified_sql",
+    "title": "Active Customers for September 2026",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_api_active_customers_sep_2026",
+    "document_type": "verified_sql",
+    "title": "API Active Customers (September 2026)",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 22.16,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 708
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'past_due'\n  AND is_internal = FALSE;",
+  "explanation": "This query counts distinct external customers with a subscription status of 'past_due' on the specified date, ensuring that internal customers are excluded.",
+  "assumptions": [
+   "The subscription_status 'past_due' is defined in the customer_snapshot table.",
+   "Only external customers are counted by filtering out internal customers."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot"
+  ],
+  "validated_citations": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "past_due_customers"
+   ],
+   "rows": [
+    [
+     708
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 708,
+   "formatted_answer": "708",
+   "execution_time_ms": 2.27,
+   "error": null
+  },
+  "input_tokens": 2532,
+  "output_tokens": 174,
+  "generation_latency_ms": 2651.17,
+  "sql_execution_latency_ms": 42.92,
+  "total_latency_ms": 2716.25,
+  "attempts": 1,
+  "eval_id": "eval_15_exact_col_subscription_status",
+  "category": "exact_identifier",
+  "difficulty": "easy",
+  "ground_truth_value": 708,
+  "expected_doc_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot",
+   "glossary_subscription_status"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_accounts\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'past_due'\n  AND is_internal = FALSE"
+ },
+ "G_normalized_hybrid|eval_01_active_customers_nov": {
+  "condition": "G_normalized_hybrid",
+  "question": "How many active customers did we have in November 2026?",
+  "reporting_period": "November 2026",
+  "metric_retrieval_query": "How many active customers did we have?",
+  "retrieved_ids": [
+   "metric_active_customers",
+   "metric_monthly_active_users",
+   "metric_smb_active_customers",
+   "note_churn_timing",
+   "schema_customer_snapshot"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_monthly_active_users",
+    "document_type": "metric",
+    "title": "Monthly Active Users (MAU)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_smb_active_customers",
+    "document_type": "metric",
+    "title": "SMB Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_churn_timing",
+    "document_type": "schema",
+    "title": "Retention Rule: Churn Timing Attribution",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_customer_snapshot",
+    "document_type": "schema",
+    "title": "Table Schema: customer_snapshot",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 15.78,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 6684
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers FROM customer_snapshot WHERE snapshot_date = '2026-11-30' AND is_paid_plan = TRUE AND subscription_status = 'active' AND is_internal = FALSE;",
+  "explanation": "This query counts distinct external customers with an active paid subscription on the last day of November 2026, excluding internal users and ensuring only active subscriptions are considered.",
+  "assumptions": [
+   "The snapshot date for November 2026 is the last day of the month, which is 2026-11-30.",
+   "Only customers with a paid plan and an active subscription status are counted as active customers.",
+   "Internal users are excluded from the count."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "validated_citations": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "active_customers"
+   ],
+   "rows": [
+    [
+     6684
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 6684,
+   "formatted_answer": "6,684",
+   "execution_time_ms": 2.9,
+   "error": null
+  },
+  "input_tokens": 2249,
+  "output_tokens": 202,
+  "generation_latency_ms": 2865.81,
+  "sql_execution_latency_ms": 57.02,
+  "total_latency_ms": 2938.61,
+  "attempts": 1,
+  "eval_id": "eval_01_active_customers_nov",
+  "category": "ambiguous_terminology",
+  "difficulty": "medium",
+  "ground_truth_value": 6684,
+  "expected_doc_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE"
+ },
+ "G_normalized_hybrid|eval_04_trial_conversion_all": {
+  "condition": "G_normalized_hybrid",
+  "question": "What percentage of trial users converted to paid plans?",
+  "reporting_period": null,
+  "metric_retrieval_query": "What percentage of trial users converted to paid plans?",
+  "retrieved_ids": [
+   "metric_trial_conversion",
+   "metric_annual_plan_share",
+   "metric_active_customers",
+   "schema_trial_users",
+   "note_free_vs_trial_distinction"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_trial_conversion",
+    "document_type": "metric",
+    "title": "Trial Conversion Rate (30-Day Window)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_annual_plan_share",
+    "document_type": "metric",
+    "title": "Annual Billing Plan Share",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_trial_users",
+    "document_type": "schema",
+    "title": "Table Schema: trial_users",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_free_vs_trial_distinction",
+    "document_type": "schema",
+    "title": "Business Rule: Free Plan vs Free Trial",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 15.21,
+  "outcome": {
+   "status": "INCORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": false,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": "Executed successfully but returned 63.326495186997; ground truth is 54.18.",
+   "reason": "Executed successfully but returned 63.326495186997; ground truth is 54.18.",
+   "actual_value": 63.326495186997
+  },
+  "sql": "WITH completed_trials AS (SELECT COUNT(*) AS total_trials FROM trial_users WHERE converted_to_paid = TRUE AND trial_end_date <= '2026-12-31' AND is_internal = FALSE), total_trials AS (SELECT COUNT(*) AS total_trials FROM trial_users WHERE trial_end_date <= '2026-12-31' AND is_internal = FALSE) SELECT (SELECT total_trials FROM completed_trials) * 100.0 / (SELECT total_trials FROM total_trials) AS conversion_percentage;",
+  "explanation": "This query calculates the percentage of trial users who converted to paid plans by counting the completed trials that converted and dividing by the total number of completed trials, excluding internal accounts.",
+  "assumptions": [
+   "Only external trial users are considered.",
+   "Trials must have ended by the reporting cutoff date to be included."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users"
+  ],
+  "validated_citations": [
+   "metric_trial_conversion",
+   "schema_trial_users"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "conversion_percentage"
+   ],
+   "rows": [
+    [
+     63.326495186997
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 63.326495186997,
+   "formatted_answer": "63.33%",
+   "execution_time_ms": 2.3,
+   "error": null
+  },
+  "input_tokens": 2231,
+  "output_tokens": 222,
+  "generation_latency_ms": 2996.06,
+  "sql_execution_latency_ms": 46.9,
+  "total_latency_ms": 3058.17,
+  "attempts": 1,
+  "eval_id": "eval_04_trial_conversion_all",
+  "category": "exclusions",
+  "difficulty": "hard",
+  "ground_truth_value": 54.18,
+  "expected_doc_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users",
+   "vq_trial_conversion_q3_2026"
+  ],
+  "ground_truth_sql": "SELECT ROUND(\n  100.0 * SUM(\n    CASE\n      WHEN converted_to_paid = TRUE\n       AND conversion_date IS NOT NULL\n       AND conversion_date <= trial_start_date + INTERVAL 30 DAY\n      THEN 1 ELSE 0\n    END\n  ) / COUNT(*),\n  2\n) AS trial_conversion_rate_pct\nFROM trial_users\nWHERE is_internal = FALSE\n  AND trial_end_date <= DATE '2026-12-15'"
+ },
+ "G_normalized_hybrid|eval_15_exact_col_subscription_status": {
+  "condition": "G_normalized_hybrid",
+  "question": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "reporting_period": "2026-11-30",
+  "metric_retrieval_query": "How many external customers had subscription_status = 'past_due'?",
+  "retrieved_ids": [
+   "metric_past_due_accounts",
+   "metric_customer_churn",
+   "metric_active_customers",
+   "note_past_due_treatment",
+   "schema_customer_snapshot"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_past_due_accounts",
+    "document_type": "metric",
+    "title": "Past Due Accounts",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_customer_churn",
+    "document_type": "metric",
+    "title": "Customer Churn (Logo Churn)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_past_due_treatment",
+    "document_type": "schema",
+    "title": "Business Rule: Past Due Subscriptions Excluded from Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_customer_snapshot",
+    "document_type": "schema",
+    "title": "Table Schema: customer_snapshot",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 15.69,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 708
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_customers FROM customer_snapshot WHERE snapshot_date = '2026-11-30' AND subscription_status = 'past_due' AND is_internal = FALSE;",
+  "explanation": "This query counts the distinct external customers with a subscription_status of 'past_due' on the specified date of 2026-11-30, filtering out internal customers.",
+  "assumptions": [
+   "The subscription_status 'past_due' is correctly defined in the customer_snapshot table.",
+   "Only external customers are counted by filtering out internal customers."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot"
+  ],
+  "validated_citations": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "past_due_customers"
+   ],
+   "rows": [
+    [
+     708
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 708,
+   "formatted_answer": "708",
+   "execution_time_ms": 2.84,
+   "error": null
+  },
+  "input_tokens": 2256,
+  "output_tokens": 175,
+  "generation_latency_ms": 2756.15,
+  "sql_execution_latency_ms": 45.5,
+  "total_latency_ms": 2817.34,
+  "attempts": 1,
+  "eval_id": "eval_15_exact_col_subscription_status",
+  "category": "exact_identifier",
+  "difficulty": "easy",
+  "ground_truth_value": 708,
+  "expected_doc_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot",
+   "glossary_subscription_status"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_accounts\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'past_due'\n  AND is_internal = FALSE"
+ },
+ "H_normalized_hybrid_with_sql|eval_01_active_customers_nov": {
+  "condition": "H_normalized_hybrid_with_sql",
+  "question": "How many active customers did we have in November 2026?",
+  "reporting_period": "November 2026",
+  "metric_retrieval_query": "How many active customers did we have?",
+  "retrieved_ids": [
+   "metric_active_customers",
+   "metric_monthly_active_users",
+   "note_churn_timing",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026",
+   "vq_api_active_customers_sep_2026"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_monthly_active_users",
+    "document_type": "metric",
+    "title": "Monthly Active Users (MAU)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_churn_timing",
+    "document_type": "schema",
+    "title": "Retention Rule: Churn Timing Attribution",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_customer_snapshot",
+    "document_type": "schema",
+    "title": "Table Schema: customer_snapshot",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_active_customers_sep_2026",
+    "document_type": "verified_sql",
+    "title": "Active Customers for September 2026",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_api_active_customers_sep_2026",
+    "document_type": "verified_sql",
+    "title": "API Active Customers (September 2026)",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 21.78,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 6684
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE;",
+  "explanation": "This query counts the distinct external customers with an active paid subscription as of the last day of November 2026, excluding internal users and those on free plans.",
+  "assumptions": [
+   "The reporting period is strictly November 2026.",
+   "The snapshot date for November is considered as November 30, 2026.",
+   "Only customers with an active paid subscription are counted."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "validated_citations": [
+   "metric_active_customers",
+   "schema_customer_snapshot"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "active_customers"
+   ],
+   "rows": [
+    [
+     6684
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 6684,
+   "formatted_answer": "6,684",
+   "execution_time_ms": 2.68,
+   "error": null
+  },
+  "input_tokens": 2529,
+  "output_tokens": 196,
+  "generation_latency_ms": 2758.72,
+  "sql_execution_latency_ms": 46.47,
+  "total_latency_ms": 2826.97,
+  "attempts": 1,
+  "eval_id": "eval_01_active_customers_nov",
+  "category": "ambiguous_terminology",
+  "difficulty": "medium",
+  "ground_truth_value": 6684,
+  "expected_doc_ids": [
+   "metric_active_customers",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE"
+ },
+ "H_normalized_hybrid_with_sql|eval_04_trial_conversion_all": {
+  "condition": "H_normalized_hybrid_with_sql",
+  "question": "What percentage of trial users converted to paid plans?",
+  "reporting_period": null,
+  "metric_retrieval_query": "What percentage of trial users converted to paid plans?",
+  "retrieved_ids": [
+   "metric_trial_conversion",
+   "metric_active_customers",
+   "schema_trial_users",
+   "note_free_vs_trial_distinction",
+   "vq_trial_conversion_q3_2026",
+   "vq_mrr_by_plan_sep_2026"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_trial_conversion",
+    "document_type": "metric",
+    "title": "Trial Conversion Rate (30-Day Window)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_active_customers",
+    "document_type": "metric",
+    "title": "Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_trial_users",
+    "document_type": "schema",
+    "title": "Table Schema: trial_users",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_free_vs_trial_distinction",
+    "document_type": "schema",
+    "title": "Business Rule: Free Plan vs Free Trial",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_trial_conversion_q3_2026",
+    "document_type": "verified_sql",
+    "title": "30-Day Trial Conversion Rate (Q3 2026 Cohort)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_mrr_by_plan_sep_2026",
+    "document_type": "verified_sql",
+    "title": "MRR Breakdown by Plan Tier (September 2026)",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 23.57,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 54.16
+  },
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN converted_to_paid = TRUE AND conversion_date IS NOT NULL AND conversion_date <= trial_start_date + INTERVAL 30 DAY THEN 1 ELSE 0 END) / COUNT(*), 2) AS trial_conversion_rate_pct FROM trial_users WHERE is_internal = FALSE AND trial_end_date <= DATE '2026-12-14';",
+  "explanation": "This query calculates the percentage of trial users who converted to paid plans within 30 days of their trial start date, excluding internal accounts and trials that have not yet ended.",
+  "assumptions": [
+   "All trial users are external (is_internal = FALSE).",
+   "Only trials that have ended by 2026-12-14 are considered."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users"
+  ],
+  "validated_citations": [
+   "metric_trial_conversion",
+   "schema_trial_users"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "trial_conversion_rate_pct"
+   ],
+   "rows": [
+    [
+     54.16
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 54.16,
+   "formatted_answer": "54.16%",
+   "execution_time_ms": 2.09,
+   "error": null
+  },
+  "input_tokens": 2653,
+  "output_tokens": 210,
+  "generation_latency_ms": 3292.53,
+  "sql_execution_latency_ms": 53.56,
+  "total_latency_ms": 3369.66,
+  "attempts": 1,
+  "eval_id": "eval_04_trial_conversion_all",
+  "category": "exclusions",
+  "difficulty": "hard",
+  "ground_truth_value": 54.18,
+  "expected_doc_ids": [
+   "metric_trial_conversion",
+   "schema_trial_users",
+   "vq_trial_conversion_q3_2026"
+  ],
+  "ground_truth_sql": "SELECT ROUND(\n  100.0 * SUM(\n    CASE\n      WHEN converted_to_paid = TRUE\n       AND conversion_date IS NOT NULL\n       AND conversion_date <= trial_start_date + INTERVAL 30 DAY\n      THEN 1 ELSE 0\n    END\n  ) / COUNT(*),\n  2\n) AS trial_conversion_rate_pct\nFROM trial_users\nWHERE is_internal = FALSE\n  AND trial_end_date <= DATE '2026-12-15'"
+ },
+ "H_normalized_hybrid_with_sql|eval_15_exact_col_subscription_status": {
+  "condition": "H_normalized_hybrid_with_sql",
+  "question": "How many external customers had subscription_status = 'past_due' on 2026-11-30?",
+  "reporting_period": "2026-11-30",
+  "metric_retrieval_query": "How many external customers had subscription_status = 'past_due'?",
+  "retrieved_ids": [
+   "metric_past_due_accounts",
+   "metric_customer_churn",
+   "note_past_due_treatment",
+   "schema_customer_snapshot",
+   "vq_active_customers_sep_2026",
+   "vq_api_active_customers_sep_2026"
+  ],
+  "retrieved_documents": [
+   {
+    "document_id": "metric_past_due_accounts",
+    "document_type": "metric",
+    "title": "Past Due Accounts",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "metric_customer_churn",
+    "document_type": "metric",
+    "title": "Customer Churn (Logo Churn)",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "note_past_due_treatment",
+    "document_type": "schema",
+    "title": "Business Rule: Past Due Subscriptions Excluded from Active Customers",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "schema_customer_snapshot",
+    "document_type": "schema",
+    "title": "Table Schema: customer_snapshot",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_active_customers_sep_2026",
+    "document_type": "verified_sql",
+    "title": "Active Customers for September 2026",
+    "verified": true,
+    "status": "active"
+   },
+   {
+    "document_id": "vq_api_active_customers_sep_2026",
+    "document_type": "verified_sql",
+    "title": "API Active Customers (September 2026)",
+    "verified": true,
+    "status": "active"
+   }
+  ],
+  "retrieval_latency_ms": 23.34,
+  "outcome": {
+   "status": "CORRECT",
+   "sql_generated": true,
+   "validation_attempted": true,
+   "execution_attempted": true,
+   "execution_success": true,
+   "ground_truth_available": true,
+   "answer_correct": true,
+   "clarification": false,
+   "clarification_question": null,
+   "error": null,
+   "failure_reason": null,
+   "reason": "Executed result matches independent ground truth.",
+   "actual_value": 708
+  },
+  "sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'past_due'\n  AND is_internal = FALSE;",
+  "explanation": "The query counts distinct external customers with a subscription_status of 'past_due' from the customer_snapshot table for the date 2026-11-30.",
+  "assumptions": [
+   "The subscription_status 'past_due' is correctly defined in the customer_snapshot table.",
+   "Only external customers are considered, as indicated by is_internal = FALSE."
+  ],
+  "needs_clarification": false,
+  "clarification_question": null,
+  "cited_document_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot"
+  ],
+  "validated_citations": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot"
+  ],
+  "invalid_citations": [],
+  "execution": {
+   "success": true,
+   "columns": [
+    "past_due_customers"
+   ],
+   "rows": [
+    [
+     708
+    ]
+   ],
+   "row_count": 1,
+   "truncated": false,
+   "primary_value": 708,
+   "formatted_answer": "708",
+   "execution_time_ms": 2.65,
+   "error": null
+  },
+  "input_tokens": 2539,
+  "output_tokens": 182,
+  "generation_latency_ms": 2498.75,
+  "sql_execution_latency_ms": 49.88,
+  "total_latency_ms": 2571.97,
+  "attempts": 1,
+  "eval_id": "eval_15_exact_col_subscription_status",
+  "category": "exact_identifier",
+  "difficulty": "easy",
+  "ground_truth_value": 708,
+  "expected_doc_ids": [
+   "metric_past_due_accounts",
+   "schema_customer_snapshot",
+   "glossary_subscription_status"
+  ],
+  "ground_truth_sql": "SELECT COUNT(DISTINCT customer_id) AS past_due_accounts\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'past_due'\n  AND is_internal = FALSE"
+ }
+}

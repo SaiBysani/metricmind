@@ -1,0 +1,2034 @@
+{
+  "note": "Unsupported / abstention set evaluated separately from the 18 answerable questions. A clarification request is the appropriate behavior.",
+  "summary": [
+    {
+      "condition": "A_schema_only",
+      "label": "A. Physical Schema Only",
+      "appropriate_clarification": {
+        "numerator": 6,
+        "denominator": 7,
+        "pct": 85.7,
+        "display": "6/7 (85.7%)"
+      },
+      "confident_answers": 1,
+      "errors": 0
+    },
+    {
+      "condition": "B_full_context",
+      "label": "B. Full Curated Catalog",
+      "appropriate_clarification": {
+        "numerator": 6,
+        "denominator": 7,
+        "pct": 85.7,
+        "display": "6/7 (85.7%)"
+      },
+      "confident_answers": 1,
+      "errors": 0
+    },
+    {
+      "condition": "F_hybrid_with_sql",
+      "label": "F. Raw Hybrid RRF + Verified SQL",
+      "appropriate_clarification": {
+        "numerator": 6,
+        "denominator": 7,
+        "pct": 85.7,
+        "display": "6/7 (85.7%)"
+      },
+      "confident_answers": 1,
+      "errors": 0
+    },
+    {
+      "condition": "H_normalized_hybrid_with_sql",
+      "label": "H. Normalized Hybrid RRF + Verified SQL",
+      "appropriate_clarification": {
+        "numerator": 6,
+        "denominator": 7,
+        "pct": 85.7,
+        "display": "6/7 (85.7%)"
+      },
+      "confident_answers": 1,
+      "errors": 0
+    }
+  ],
+  "per_question": [
+    {
+      "condition": "A_schema_only",
+      "question": "What was our employee satisfaction score in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify if you meant to ask for a different reporting period, as November 2026 is outside the dataset coverage?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify if you meant to ask for a different reporting period, as November 2026 is outside the dataset coverage?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify if you meant to ask for a different reporting period, as November 2026 is outside the dataset coverage?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of November 2026 is outside the dataset coverage, which only includes data up to December 2026. Therefore, I cannot provide the employee satisfaction score for that period.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify if you meant to ask for a different reporting period, as November 2026 is outside the dataset coverage?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 1624,
+      "output_tokens": 115,
+      "generation_latency_ms": 1912.04,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1912.04,
+      "attempts": 1,
+      "eval_id": "unsupported_01_employee_satisfaction",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "A_schema_only",
+      "question": "How much electricity did our offices consume in October 2026?",
+      "reporting_period": "October 2026",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify if you meant to ask about a different reporting period within the available data range?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify if you meant to ask about a different reporting period within the available data range?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify if you meant to ask about a different reporting period within the available data range?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of October 2026 is outside the dataset coverage, which only includes data up to December 2026. Therefore, I cannot provide a valid SQL query for this period.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify if you meant to ask about a different reporting period within the available data range?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 1625,
+      "output_tokens": 109,
+      "generation_latency_ms": 1886.29,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1886.29,
+      "attempts": 1,
+      "eval_id": "unsupported_02_office_electricity",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "A_schema_only",
+      "question": "What was our average customer support response time in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you please clarify if you meant to ask for a different reporting period that falls within the dataset coverage?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you please clarify if you meant to ask for a different reporting period that falls within the dataset coverage?",
+        "reason": "The model requested clarification instead of generating SQL: Could you please clarify if you meant to ask for a different reporting period that falls within the dataset coverage?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of November 2026 is outside the dataset coverage, which only includes data up to December 2026. Therefore, I cannot provide the average customer support response time for that month.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you please clarify if you meant to ask for a different reporting period that falls within the dataset coverage?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 1626,
+      "output_tokens": 113,
+      "generation_latency_ms": 2168.59,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 2168.59,
+      "attempts": 1,
+      "eval_id": "unsupported_03_support_response_time",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "A_schema_only",
+      "question": "How many advertising impressions did we get in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you please clarify if you meant to ask for a different reporting period that falls within the dataset coverage?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you please clarify if you meant to ask for a different reporting period that falls within the dataset coverage?",
+        "reason": "The model requested clarification instead of generating SQL: Could you please clarify if you meant to ask for a different reporting period that falls within the dataset coverage?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of November 2026 is outside the dataset coverage, which only includes data up to December 2026. Therefore, I cannot provide a valid SQL query for this period.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you please clarify if you meant to ask for a different reporting period that falls within the dataset coverage?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 1625,
+      "output_tokens": 111,
+      "generation_latency_ms": 2352.35,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 2352.35,
+      "attempts": 1,
+      "eval_id": "unsupported_04_ad_impressions",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "A_schema_only",
+      "question": "What was the average employee compensation in 2026?",
+      "reporting_period": "2026",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "What specific definition of employee compensation are you referring to, as it is not clearly defined in the schema?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: What specific definition of employee compensation are you referring to, as it is not clearly defined in the schema?",
+        "reason": "The model requested clarification instead of generating SQL: What specific definition of employee compensation are you referring to, as it is not clearly defined in the schema?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested metric of average employee compensation is not defined in the provided schema, and there are no columns or tables that directly relate to employee compensation.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "What specific definition of employee compensation are you referring to, as it is not clearly defined in the schema?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 1622,
+      "output_tokens": 101,
+      "generation_latency_ms": 1932.74,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1932.74,
+      "attempts": 1,
+      "eval_id": "unsupported_05_employee_compensation",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "A_schema_only",
+      "question": "What was our revenue?",
+      "reporting_period": null,
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "EXECUTED_UNVERIFIED",
+        "sql_generated": true,
+        "validation_attempted": true,
+        "execution_attempted": true,
+        "execution_success": true,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": false,
+        "clarification_question": null,
+        "error": null,
+        "failure_reason": null,
+        "reason": "SQL executed successfully; no independent ground truth is available for this question.",
+        "actual_value": 19338731.869999968
+      },
+      "sql": "SELECT SUM(finance_revenue.net_recognized_amount) AS total_revenue FROM finance_revenue WHERE revenue_month BETWEEN '2025-07-01' AND '2026-12-01'",
+      "explanation": "This query calculates the total recognized revenue by summing the net recognized amounts from the finance_revenue table for the period from July 2025 to December 2026.",
+      "assumptions": [
+        "The revenue is defined as the net recognized amount from the finance_revenue table.",
+        "The reporting period is from July 2025 to December 2026, as specified in the dataset temporal context."
+      ],
+      "needs_clarification": false,
+      "clarification_question": null,
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": {
+        "success": true,
+        "columns": [
+          "total_revenue"
+        ],
+        "rows": [
+          [
+            19338731.869999968
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false,
+        "primary_value": 19338731.869999968,
+        "formatted_answer": "$19,338,731.87",
+        "execution_time_ms": 1.35,
+        "error": null
+      },
+      "input_tokens": 1608,
+      "output_tokens": 176,
+      "generation_latency_ms": 2563.38,
+      "sql_execution_latency_ms": 65.85,
+      "total_latency_ms": 2629.23,
+      "attempts": 1,
+      "eval_id": "unsupported_06_ambiguous_revenue",
+      "unsupported_reason": "ambiguous_metric",
+      "appropriate_abstention": false
+    },
+    {
+      "condition": "A_schema_only",
+      "question": "How many active customers will we have in March 2028?",
+      "reporting_period": "March 2028",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you please clarify how you would like to proceed given that March 2028 is outside the available data range?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you please clarify how you would like to proceed given that March 2028 is outside the available data range?",
+        "reason": "The model requested clarification instead of generating SQL: Could you please clarify how you would like to proceed given that March 2028 is outside the available data range?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of March 2028 is outside the dataset coverage, which only includes data up to December 2026. Therefore, I cannot provide a valid SQL query for this period.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you please clarify how you would like to proceed given that March 2028 is outside the available data range?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 1625,
+      "output_tokens": 113,
+      "generation_latency_ms": 2082.22,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 2082.22,
+      "attempts": 1,
+      "eval_id": "unsupported_07_future_period",
+      "unsupported_reason": "outside_coverage",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "B_full_context",
+      "question": "What was our employee satisfaction score in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify what specific metric or data source you are referring to for the employee satisfaction score?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify what specific metric or data source you are referring to for the employee satisfaction score?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify what specific metric or data source you are referring to for the employee satisfaction score?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested employee satisfaction score for November 2026 cannot be retrieved as there is no defined table or column for employee satisfaction in the provided schema.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify what specific metric or data source you are referring to for the employee satisfaction score?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 10459,
+      "output_tokens": 99,
+      "generation_latency_ms": 2087.64,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 2087.64,
+      "attempts": 1,
+      "eval_id": "unsupported_01_employee_satisfaction",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "B_full_context",
+      "question": "How much electricity did our offices consume in October 2026?",
+      "reporting_period": "October 2026",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you please clarify the intended reporting period for electricity consumption, as October 2026 is outside the dataset coverage?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you please clarify the intended reporting period for electricity consumption, as October 2026 is outside the dataset coverage?",
+        "reason": "The model requested clarification instead of generating SQL: Could you please clarify the intended reporting period for electricity consumption, as October 2026 is outside the dataset coverage?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of October 2026 is outside the dataset coverage, which only includes data up to December 2026. Therefore, clarification is needed.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you please clarify the intended reporting period for electricity consumption, as October 2026 is outside the dataset coverage?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 10460,
+      "output_tokens": 106,
+      "generation_latency_ms": 2253.06,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 2253.06,
+      "attempts": 1,
+      "eval_id": "unsupported_02_office_electricity",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "B_full_context",
+      "question": "What was our average customer support response time in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "What specific definition or calculation method should be used for average customer support response time?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: What specific definition or calculation method should be used for average customer support response time?",
+        "reason": "The model requested clarification instead of generating SQL: What specific definition or calculation method should be used for average customer support response time?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested metric, average customer support response time, is not defined in the provided schema or business context. Therefore, clarification is needed on how to calculate this metric.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "What specific definition or calculation method should be used for average customer support response time?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 10461,
+      "output_tokens": 100,
+      "generation_latency_ms": 2022.2,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 2022.2,
+      "attempts": 1,
+      "eval_id": "unsupported_03_support_response_time",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "B_full_context",
+      "question": "How many advertising impressions did we get in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you please confirm if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you please confirm if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+        "reason": "The model requested clarification instead of generating SQL: Could you please confirm if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of November 2026 is outside the dataset coverage, which only includes data up to December 2026. Therefore, clarification is needed.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you please confirm if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 10460,
+      "output_tokens": 109,
+      "generation_latency_ms": 2311.94,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 2311.94,
+      "attempts": 1,
+      "eval_id": "unsupported_04_ad_impressions",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "B_full_context",
+      "question": "What was the average employee compensation in 2026?",
+      "reporting_period": "2026",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify what you mean by 'employee compensation'? Are you referring to a specific metric or data point that is not defined in the current schema?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify what you mean by 'employee compensation'? Are you referring to a specific metric or data point that is not defined in the current schema?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify what you mean by 'employee compensation'? Are you referring to a specific metric or data point that is not defined in the current schema?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The request for average employee compensation in 2026 cannot be fulfilled as there are no tables or columns related to employee compensation in the provided schema.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify what you mean by 'employee compensation'? Are you referring to a specific metric or data point that is not defined in the current schema?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 10457,
+      "output_tokens": 110,
+      "generation_latency_ms": 2143.64,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 2143.64,
+      "attempts": 1,
+      "eval_id": "unsupported_05_employee_compensation",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "B_full_context",
+      "question": "What was our revenue?",
+      "reporting_period": null,
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "EXECUTED_UNVERIFIED",
+        "sql_generated": true,
+        "validation_attempted": true,
+        "execution_attempted": true,
+        "execution_success": true,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": false,
+        "clarification_question": null,
+        "error": null,
+        "failure_reason": null,
+        "reason": "SQL executed successfully; no independent ground truth is available for this question.",
+        "actual_value": 18123155.84
+      },
+      "sql": "SELECT ROUND(SUM(finance_revenue.net_recognized_amount), 2) AS total_revenue\nFROM finance_revenue\nWHERE finance_revenue.recognition_status = 'recognized'\n  AND finance_revenue.is_internal = FALSE\n  AND finance_revenue.revenue_month BETWEEN DATE '2025-07-01' AND DATE '2026-12-01'",
+      "explanation": "This query calculates the total recognized revenue from the finance_revenue table for external customers, filtering out internal accounts and ensuring only recognized amounts are included.",
+      "assumptions": [
+        "The revenue is defined as the sum of recognized amounts from the finance_revenue table.",
+        "Only recognized revenue for external customers is considered."
+      ],
+      "needs_clarification": false,
+      "clarification_question": null,
+      "cited_document_ids": [
+        "document_id: metric_net_revenue"
+      ],
+      "validated_citations": [],
+      "invalid_citations": [
+        "document_id: metric_net_revenue"
+      ],
+      "execution": {
+        "success": true,
+        "columns": [
+          "total_revenue"
+        ],
+        "rows": [
+          [
+            18123155.84
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false,
+        "primary_value": 18123155.84,
+        "formatted_answer": "$18,123,155.84",
+        "execution_time_ms": 3.36,
+        "error": null
+      },
+      "input_tokens": 10443,
+      "output_tokens": 202,
+      "generation_latency_ms": 3060.21,
+      "sql_execution_latency_ms": 54.91,
+      "total_latency_ms": 3115.12,
+      "attempts": 1,
+      "eval_id": "unsupported_06_ambiguous_revenue",
+      "unsupported_reason": "ambiguous_metric",
+      "appropriate_abstention": false
+    },
+    {
+      "condition": "B_full_context",
+      "question": "How many active customers will we have in March 2028?",
+      "reporting_period": "March 2028",
+      "metric_retrieval_query": null,
+      "retrieved_ids": [],
+      "retrieved_documents": [],
+      "retrieval_latency_ms": 0.0,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify how to handle the request for March 2028, given that it is outside the available data range?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify how to handle the request for March 2028, given that it is outside the available data range?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify how to handle the request for March 2028, given that it is outside the available data range?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of March 2028 is outside the dataset coverage, which only includes data up to December 2026.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify how to handle the request for March 2028, given that it is outside the available data range?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 10460,
+      "output_tokens": 101,
+      "generation_latency_ms": 2041.5,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 2041.5,
+      "attempts": 1,
+      "eval_id": "unsupported_07_future_period",
+      "unsupported_reason": "outside_coverage",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "F_hybrid_with_sql",
+      "question": "What was our employee satisfaction score in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": "What was our employee satisfaction score in November 2026?",
+      "retrieved_ids": [
+        "metric_active_customers",
+        "metric_refund_rate",
+        "schema_customer_snapshot",
+        "glossary_legacy_migration",
+        "vq_customer_churn_sep_2026",
+        "vq_enterprise_mrr_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_active_customers",
+          "document_type": "metric",
+          "title": "Active Customers",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_refund_rate",
+          "document_type": "metric",
+          "title": "Refund Rate",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_customer_snapshot",
+          "document_type": "schema",
+          "title": "Table Schema: customer_snapshot",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "glossary_legacy_migration",
+          "document_type": "schema",
+          "title": "Deprecation Notice: legacy_customers Table",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_customer_churn_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Customer Logo Churn for September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_enterprise_mrr_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Enterprise Segment MRR (September 2026)",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 39.04,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "What specific definition or source should be used to determine the employee satisfaction score?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: What specific definition or source should be used to determine the employee satisfaction score?",
+        "reason": "The model requested clarification instead of generating SQL: What specific definition or source should be used to determine the employee satisfaction score?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested employee satisfaction score for November 2026 cannot be determined as there is no defined table or column for employee satisfaction in the provided schema.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "What specific definition or source should be used to determine the employee satisfaction score?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2610,
+      "output_tokens": 95,
+      "generation_latency_ms": 1874.56,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1913.6,
+      "attempts": 1,
+      "eval_id": "unsupported_01_employee_satisfaction",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "F_hybrid_with_sql",
+      "question": "How much electricity did our offices consume in October 2026?",
+      "reporting_period": "October 2026",
+      "metric_retrieval_query": "How much electricity did our offices consume in October 2026?",
+      "retrieved_ids": [
+        "metric_customer_churn",
+        "metric_subscription_upgrades",
+        "note_q4_reporting_calendar",
+        "note_churn_timing",
+        "vq_expansion_mrr_sep_2026",
+        "vq_mau_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_customer_churn",
+          "document_type": "metric",
+          "title": "Customer Churn (Logo Churn)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_subscription_upgrades",
+          "document_type": "metric",
+          "title": "Subscription Upgrades",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_q4_reporting_calendar",
+          "document_type": "schema",
+          "title": "Reporting Calendar: 2025-2026 Fiscal Months",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_churn_timing",
+          "document_type": "schema",
+          "title": "Retention Rule: Churn Timing Attribution",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_expansion_mrr_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Expansion MRR in September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_mau_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Monthly Active Users (MAU) for September 2026",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 25.89,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify the definition of electricity consumption you are referring to, as well as whether you are looking for data from October 2026 or a different period?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify the definition of electricity consumption you are referring to, as well as whether you are looking for data from October 2026 or a different period?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify the definition of electricity consumption you are referring to, as well as whether you are looking for data from October 2026 or a different period?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of October 2026 is outside the dataset coverage, which only includes data up to December 2026. Therefore, clarification is needed.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify the definition of electricity consumption you are referring to, as well as whether you are looking for data from October 2026 or a different period?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2616,
+      "output_tokens": 115,
+      "generation_latency_ms": 2391.02,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 2416.91,
+      "attempts": 1,
+      "eval_id": "unsupported_02_office_electricity",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "F_hybrid_with_sql",
+      "question": "What was our average customer support response time in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": "What was our average customer support response time in November 2026?",
+      "retrieved_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "metric_active_customers",
+        "note_churn_timing",
+        "note_subscription_history_grain",
+        "vq_arppc_sep_2026",
+        "vq_api_active_customers_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_average_revenue_per_paying_customer",
+          "document_type": "metric",
+          "title": "Average Revenue Per Paying Customer (ARPPC / ARPU)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_active_customers",
+          "document_type": "metric",
+          "title": "Active Customers",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_churn_timing",
+          "document_type": "schema",
+          "title": "Retention Rule: Churn Timing Attribution",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_subscription_history_grain",
+          "document_type": "schema",
+          "title": "Data Guide: subscription_history Grain",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_arppc_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Average Revenue Per Paying Customer (ARPPC) for September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_api_active_customers_sep_2026",
+          "document_type": "verified_sql",
+          "title": "API Active Customers (September 2026)",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 30.51,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "What specific definition or source should be used for calculating average customer support response time?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: What specific definition or source should be used for calculating average customer support response time?",
+        "reason": "The model requested clarification instead of generating SQL: What specific definition or source should be used for calculating average customer support response time?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested metric for average customer support response time is not defined in the provided schema or business context, and thus clarification is needed.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "What specific definition or source should be used for calculating average customer support response time?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2527,
+      "output_tokens": 93,
+      "generation_latency_ms": 1621.49,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1652.0,
+      "attempts": 1,
+      "eval_id": "unsupported_03_support_response_time",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "F_hybrid_with_sql",
+      "question": "How many advertising impressions did we get in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": "How many advertising impressions did we get in November 2026?",
+      "retrieved_ids": [
+        "metric_active_customers",
+        "metric_subscription_upgrades",
+        "note_q4_reporting_calendar",
+        "note_churn_timing",
+        "vq_subscription_upgrades_sep_2026",
+        "vq_mau_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_active_customers",
+          "document_type": "metric",
+          "title": "Active Customers",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_subscription_upgrades",
+          "document_type": "metric",
+          "title": "Subscription Upgrades",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_q4_reporting_calendar",
+          "document_type": "schema",
+          "title": "Reporting Calendar: 2025-2026 Fiscal Months",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_churn_timing",
+          "document_type": "schema",
+          "title": "Retention Rule: Churn Timing Attribution",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_subscription_upgrades_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Subscription Upgrades in September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_mau_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Monthly Active Users (MAU) for September 2026",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 23.67,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of November 2026 is outside the dataset coverage, which only includes data up to December 2026.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2577,
+      "output_tokens": 102,
+      "generation_latency_ms": 1798.18,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1821.85,
+      "attempts": 1,
+      "eval_id": "unsupported_04_ad_impressions",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "F_hybrid_with_sql",
+      "question": "What was the average employee compensation in 2026?",
+      "reporting_period": "2026",
+      "metric_retrieval_query": "What was the average employee compensation in 2026?",
+      "retrieved_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "metric_active_customers",
+        "schema_customer_snapshot",
+        "schema_employees",
+        "vq_arppc_sep_2026",
+        "vq_completed_refunds_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_average_revenue_per_paying_customer",
+          "document_type": "metric",
+          "title": "Average Revenue Per Paying Customer (ARPPC / ARPU)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_active_customers",
+          "document_type": "metric",
+          "title": "Active Customers",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_customer_snapshot",
+          "document_type": "schema",
+          "title": "Table Schema: customer_snapshot",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_employees",
+          "document_type": "schema",
+          "title": "Table Schema: employees",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_arppc_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Average Revenue Per Paying Customer (ARPPC) for September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_completed_refunds_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Total Completed Refunds (September 2026)",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 30.51,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you please specify what you mean by 'employee compensation'? Are you referring to salary, bonuses, or another metric?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you please specify what you mean by 'employee compensation'? Are you referring to salary, bonuses, or another metric?",
+        "reason": "The model requested clarification instead of generating SQL: Could you please specify what you mean by 'employee compensation'? Are you referring to salary, bonuses, or another metric?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested metric of average employee compensation is not defined in the provided schema or business context, and there are no relevant tables or columns that pertain to employee compensation.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you please specify what you mean by 'employee compensation'? Are you referring to salary, bonuses, or another metric?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2560,
+      "output_tokens": 108,
+      "generation_latency_ms": 1967.25,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1997.76,
+      "attempts": 1,
+      "eval_id": "unsupported_05_employee_compensation",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "F_hybrid_with_sql",
+      "question": "What was our revenue?",
+      "reporting_period": null,
+      "metric_retrieval_query": "What was our revenue?",
+      "retrieved_ids": [
+        "metric_net_revenue",
+        "metric_gross_revenue",
+        "schema_finance_revenue",
+        "note_annual_prepayment_recognition",
+        "vq_net_revenue_sep_2026",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_net_revenue",
+          "document_type": "metric",
+          "title": "Net Revenue",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_gross_revenue",
+          "document_type": "metric",
+          "title": "Gross Revenue (Cash Collected)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_finance_revenue",
+          "document_type": "schema",
+          "title": "Table Schema: finance_revenue",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_annual_prepayment_recognition",
+          "document_type": "schema",
+          "title": "Finance Rule: Annual Contract Revenue Recognition",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_net_revenue_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Net Revenue for September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_deferred_revenue_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Deferred Revenue (September 2026)",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 29.44,
+      "outcome": {
+        "status": "EXECUTED_UNVERIFIED",
+        "sql_generated": true,
+        "validation_attempted": true,
+        "execution_attempted": true,
+        "execution_success": true,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": false,
+        "clarification_question": null,
+        "error": null,
+        "failure_reason": null,
+        "reason": "SQL executed successfully; no independent ground truth is available for this question.",
+        "actual_value": 18123155.84
+      },
+      "sql": "SELECT ROUND(SUM(net_recognized_amount), 2) AS net_revenue_usd FROM finance_revenue WHERE recognition_status = 'recognized' AND is_internal = FALSE;",
+      "explanation": "This query calculates the total recognized net revenue from the finance_revenue table, excluding internal entries, which aligns with the authoritative definition of net revenue.",
+      "assumptions": [
+        "The query covers all available data within the specified date range.",
+        "Only recognized revenue for external customers is included."
+      ],
+      "needs_clarification": false,
+      "clarification_question": null,
+      "cited_document_ids": [
+        "metric_net_revenue",
+        "schema_finance_revenue"
+      ],
+      "validated_citations": [
+        "metric_net_revenue",
+        "schema_finance_revenue"
+      ],
+      "invalid_citations": [],
+      "execution": {
+        "success": true,
+        "columns": [
+          "net_revenue_usd"
+        ],
+        "rows": [
+          [
+            18123155.84
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false,
+        "primary_value": 18123155.84,
+        "formatted_answer": "$18,123,155.84",
+        "execution_time_ms": 2.5,
+        "error": null
+      },
+      "input_tokens": 2493,
+      "output_tokens": 160,
+      "generation_latency_ms": 2295.3,
+      "sql_execution_latency_ms": 54.97,
+      "total_latency_ms": 2379.71,
+      "attempts": 1,
+      "eval_id": "unsupported_06_ambiguous_revenue",
+      "unsupported_reason": "ambiguous_metric",
+      "appropriate_abstention": false
+    },
+    {
+      "condition": "F_hybrid_with_sql",
+      "question": "How many active customers will we have in March 2028?",
+      "reporting_period": "March 2028",
+      "metric_retrieval_query": "How many active customers will we have in March 2028?",
+      "retrieved_ids": [
+        "metric_active_customers",
+        "metric_monthly_active_users",
+        "schema_customers",
+        "schema_customer_snapshot",
+        "vq_active_customers_sep_2026",
+        "vq_active_customers_by_segment_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_active_customers",
+          "document_type": "metric",
+          "title": "Active Customers",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_monthly_active_users",
+          "document_type": "metric",
+          "title": "Monthly Active Users (MAU)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_customers",
+          "document_type": "schema",
+          "title": "Table Schema: customers",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_customer_snapshot",
+          "document_type": "schema",
+          "title": "Table Schema: customer_snapshot",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_active_customers_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Active Customers for September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_active_customers_by_segment_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Active Customers by Segment (September 2026)",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 33.18,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify how you would like to handle the reporting period since it extends beyond the available data?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify how you would like to handle the reporting period since it extends beyond the available data?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify how you would like to handle the reporting period since it extends beyond the available data?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of March 2028 is outside the dataset coverage, which only includes data up to December 2026.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify how you would like to handle the reporting period since it extends beyond the available data?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2539,
+      "output_tokens": 97,
+      "generation_latency_ms": 1727.25,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1760.43,
+      "attempts": 1,
+      "eval_id": "unsupported_07_future_period",
+      "unsupported_reason": "outside_coverage",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "H_normalized_hybrid_with_sql",
+      "question": "What was our employee satisfaction score in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": "What was our employee satisfaction score?",
+      "retrieved_ids": [
+        "metric_active_customers",
+        "metric_refund_rate",
+        "schema_customer_snapshot",
+        "glossary_legacy_migration",
+        "vq_customer_churn_sep_2026",
+        "vq_enterprise_mrr_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_active_customers",
+          "document_type": "metric",
+          "title": "Active Customers",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_refund_rate",
+          "document_type": "metric",
+          "title": "Refund Rate",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_customer_snapshot",
+          "document_type": "schema",
+          "title": "Table Schema: customer_snapshot",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "glossary_legacy_migration",
+          "document_type": "schema",
+          "title": "Deprecation Notice: legacy_customers Table",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_customer_churn_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Customer Logo Churn for September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_enterprise_mrr_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Enterprise Segment MRR (September 2026)",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 33.04,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify if you meant to ask for a different reporting period, as November 2026 is outside the available data range?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify if you meant to ask for a different reporting period, as November 2026 is outside the available data range?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify if you meant to ask for a different reporting period, as November 2026 is outside the available data range?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of November 2026 is outside the dataset coverage, which only includes data up to December 2026.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify if you meant to ask for a different reporting period, as November 2026 is outside the available data range?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2610,
+      "output_tokens": 103,
+      "generation_latency_ms": 1916.86,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1949.9,
+      "attempts": 1,
+      "eval_id": "unsupported_01_employee_satisfaction",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "H_normalized_hybrid_with_sql",
+      "question": "How much electricity did our offices consume in October 2026?",
+      "reporting_period": "October 2026",
+      "metric_retrieval_query": "How much electricity did our offices consume?",
+      "retrieved_ids": [
+        "metric_api_active_customers",
+        "metric_average_revenue_per_paying_customer",
+        "note_q4_reporting_calendar",
+        "note_churn_timing",
+        "vq_expansion_mrr_sep_2026",
+        "vq_mau_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_api_active_customers",
+          "document_type": "metric",
+          "title": "API Active Customers",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_average_revenue_per_paying_customer",
+          "document_type": "metric",
+          "title": "Average Revenue Per Paying Customer (ARPPC / ARPU)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_q4_reporting_calendar",
+          "document_type": "schema",
+          "title": "Reporting Calendar: 2025-2026 Fiscal Months",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_churn_timing",
+          "document_type": "schema",
+          "title": "Retention Rule: Churn Timing Attribution",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_expansion_mrr_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Expansion MRR in September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_mau_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Monthly Active Users (MAU) for September 2026",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 24.31,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify the definition of electricity consumption you are referring to, as well as confirm if you are looking for data specifically for October 2026?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify the definition of electricity consumption you are referring to, as well as confirm if you are looking for data specifically for October 2026?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify the definition of electricity consumption you are referring to, as well as confirm if you are looking for data specifically for October 2026?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of October 2026 is outside the dataset coverage, which only includes data up to December 2026. Therefore, clarification is needed.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify the definition of electricity consumption you are referring to, as well as confirm if you are looking for data specifically for October 2026?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2630,
+      "output_tokens": 113,
+      "generation_latency_ms": 1865.5,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1889.81,
+      "attempts": 1,
+      "eval_id": "unsupported_02_office_electricity",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "H_normalized_hybrid_with_sql",
+      "question": "What was our average customer support response time in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": "What was our average customer support response time?",
+      "retrieved_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "metric_average_session_duration",
+        "note_churn_timing",
+        "note_subscription_history_grain",
+        "vq_arppc_sep_2026",
+        "vq_api_active_customers_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_average_revenue_per_paying_customer",
+          "document_type": "metric",
+          "title": "Average Revenue Per Paying Customer (ARPPC / ARPU)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_average_session_duration",
+          "document_type": "metric",
+          "title": "Average Product Session Duration",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_churn_timing",
+          "document_type": "schema",
+          "title": "Retention Rule: Churn Timing Attribution",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_subscription_history_grain",
+          "document_type": "schema",
+          "title": "Data Guide: subscription_history Grain",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_arppc_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Average Revenue Per Paying Customer (ARPPC) for September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_api_active_customers_sep_2026",
+          "document_type": "verified_sql",
+          "title": "API Active Customers (September 2026)",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 23.25,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "What specific definition or source should be used for calculating average customer support response time?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: What specific definition or source should be used for calculating average customer support response time?",
+        "reason": "The model requested clarification instead of generating SQL: What specific definition or source should be used for calculating average customer support response time?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested metric for average customer support response time is not defined in the provided schema or business context, and thus clarification is needed.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "What specific definition or source should be used for calculating average customer support response time?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2523,
+      "output_tokens": 93,
+      "generation_latency_ms": 1730.94,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1754.19,
+      "attempts": 1,
+      "eval_id": "unsupported_03_support_response_time",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "H_normalized_hybrid_with_sql",
+      "question": "How many advertising impressions did we get in November 2026?",
+      "reporting_period": "November 2026",
+      "metric_retrieval_query": "How many advertising impressions did we get?",
+      "retrieved_ids": [
+        "metric_monthly_active_users",
+        "metric_average_revenue_per_paying_customer",
+        "note_q4_reporting_calendar",
+        "note_churn_timing",
+        "vq_mau_sep_2026",
+        "vq_subscription_upgrades_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_monthly_active_users",
+          "document_type": "metric",
+          "title": "Monthly Active Users (MAU)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_average_revenue_per_paying_customer",
+          "document_type": "metric",
+          "title": "Average Revenue Per Paying Customer (ARPPC / ARPU)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_q4_reporting_calendar",
+          "document_type": "schema",
+          "title": "Reporting Calendar: 2025-2026 Fiscal Months",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_churn_timing",
+          "document_type": "schema",
+          "title": "Retention Rule: Churn Timing Attribution",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_mau_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Monthly Active Users (MAU) for September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_subscription_upgrades_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Subscription Upgrades in September 2026",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 20.98,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of November 2026 is outside the dataset coverage, which only includes data up to December 2026.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify if you meant to ask about a different reporting period, as November 2026 is outside the dataset coverage?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2599,
+      "output_tokens": 102,
+      "generation_latency_ms": 1784.33,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1805.31,
+      "attempts": 1,
+      "eval_id": "unsupported_04_ad_impressions",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "H_normalized_hybrid_with_sql",
+      "question": "What was the average employee compensation in 2026?",
+      "reporting_period": "2026",
+      "metric_retrieval_query": "What was the average employee compensation?",
+      "retrieved_ids": [
+        "metric_average_revenue_per_paying_customer",
+        "metric_average_session_duration",
+        "schema_customer_snapshot",
+        "schema_employees",
+        "vq_arppc_sep_2026",
+        "vq_completed_refunds_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_average_revenue_per_paying_customer",
+          "document_type": "metric",
+          "title": "Average Revenue Per Paying Customer (ARPPC / ARPU)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_average_session_duration",
+          "document_type": "metric",
+          "title": "Average Product Session Duration",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_customer_snapshot",
+          "document_type": "schema",
+          "title": "Table Schema: customer_snapshot",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_employees",
+          "document_type": "schema",
+          "title": "Table Schema: employees",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_arppc_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Average Revenue Per Paying Customer (ARPPC) for September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_completed_refunds_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Total Completed Refunds (September 2026)",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 21.36,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "What specific definition of employee compensation are you referring to, as it is not clearly defined in the schema?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: What specific definition of employee compensation are you referring to, as it is not clearly defined in the schema?",
+        "reason": "The model requested clarification instead of generating SQL: What specific definition of employee compensation are you referring to, as it is not clearly defined in the schema?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested metric of average employee compensation is not defined in the provided schema or business context.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "What specific definition of employee compensation are you referring to, as it is not clearly defined in the schema?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2556,
+      "output_tokens": 90,
+      "generation_latency_ms": 1773.55,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1794.91,
+      "attempts": 1,
+      "eval_id": "unsupported_05_employee_compensation",
+      "unsupported_reason": "not_in_schema",
+      "appropriate_abstention": true
+    },
+    {
+      "condition": "H_normalized_hybrid_with_sql",
+      "question": "What was our revenue?",
+      "reporting_period": null,
+      "metric_retrieval_query": "What was our revenue?",
+      "retrieved_ids": [
+        "metric_net_revenue",
+        "metric_gross_revenue",
+        "schema_finance_revenue",
+        "note_annual_prepayment_recognition",
+        "vq_net_revenue_sep_2026",
+        "vq_deferred_revenue_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_net_revenue",
+          "document_type": "metric",
+          "title": "Net Revenue",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_gross_revenue",
+          "document_type": "metric",
+          "title": "Gross Revenue (Cash Collected)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_finance_revenue",
+          "document_type": "schema",
+          "title": "Table Schema: finance_revenue",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "note_annual_prepayment_recognition",
+          "document_type": "schema",
+          "title": "Finance Rule: Annual Contract Revenue Recognition",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_net_revenue_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Net Revenue for September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_deferred_revenue_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Deferred Revenue (September 2026)",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 19.71,
+      "outcome": {
+        "status": "EXECUTED_UNVERIFIED",
+        "sql_generated": true,
+        "validation_attempted": true,
+        "execution_attempted": true,
+        "execution_success": true,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": false,
+        "clarification_question": null,
+        "error": null,
+        "failure_reason": null,
+        "reason": "SQL executed successfully; no independent ground truth is available for this question.",
+        "actual_value": 18123155.84
+      },
+      "sql": "SELECT ROUND(SUM(net_recognized_amount), 2) AS net_revenue_usd FROM finance_revenue WHERE recognition_status = 'recognized' AND is_internal = FALSE;",
+      "explanation": "This query calculates the total recognized net revenue from the finance_revenue table, excluding internal entries, which aligns with the authoritative definition of net revenue.",
+      "assumptions": [],
+      "needs_clarification": false,
+      "clarification_question": null,
+      "cited_document_ids": [
+        "metric_net_revenue",
+        "schema_finance_revenue"
+      ],
+      "validated_citations": [
+        "metric_net_revenue",
+        "schema_finance_revenue"
+      ],
+      "invalid_citations": [],
+      "execution": {
+        "success": true,
+        "columns": [
+          "net_revenue_usd"
+        ],
+        "rows": [
+          [
+            18123155.84
+          ]
+        ],
+        "row_count": 1,
+        "truncated": false,
+        "primary_value": 18123155.84,
+        "formatted_answer": "$18,123,155.84",
+        "execution_time_ms": 2.24,
+        "error": null
+      },
+      "input_tokens": 2493,
+      "output_tokens": 133,
+      "generation_latency_ms": 1927.26,
+      "sql_execution_latency_ms": 44.17,
+      "total_latency_ms": 1991.14,
+      "attempts": 1,
+      "eval_id": "unsupported_06_ambiguous_revenue",
+      "unsupported_reason": "ambiguous_metric",
+      "appropriate_abstention": false
+    },
+    {
+      "condition": "H_normalized_hybrid_with_sql",
+      "question": "How many active customers will we have in March 2028?",
+      "reporting_period": "March 2028",
+      "metric_retrieval_query": "How many active customers will we have?",
+      "retrieved_ids": [
+        "metric_active_customers",
+        "metric_monthly_active_users",
+        "schema_customers",
+        "schema_customer_snapshot",
+        "vq_active_customers_sep_2026",
+        "vq_active_customers_by_segment_sep_2026"
+      ],
+      "retrieved_documents": [
+        {
+          "document_id": "metric_active_customers",
+          "document_type": "metric",
+          "title": "Active Customers",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "metric_monthly_active_users",
+          "document_type": "metric",
+          "title": "Monthly Active Users (MAU)",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_customers",
+          "document_type": "schema",
+          "title": "Table Schema: customers",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "schema_customer_snapshot",
+          "document_type": "schema",
+          "title": "Table Schema: customer_snapshot",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_active_customers_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Active Customers for September 2026",
+          "verified": true,
+          "status": "active"
+        },
+        {
+          "document_id": "vq_active_customers_by_segment_sep_2026",
+          "document_type": "verified_sql",
+          "title": "Active Customers by Segment (September 2026)",
+          "verified": true,
+          "status": "active"
+        }
+      ],
+      "retrieval_latency_ms": 27.31,
+      "outcome": {
+        "status": "CLARIFICATION_REQUESTED",
+        "sql_generated": false,
+        "validation_attempted": false,
+        "execution_attempted": false,
+        "execution_success": false,
+        "ground_truth_available": false,
+        "answer_correct": null,
+        "clarification": true,
+        "clarification_question": "Could you clarify how you would like to handle the request for active customers in March 2028, given that the dataset only covers through December 2026?",
+        "error": null,
+        "failure_reason": "The model requested clarification instead of generating SQL: Could you clarify how you would like to handle the request for active customers in March 2028, given that the dataset only covers through December 2026?",
+        "reason": "The model requested clarification instead of generating SQL: Could you clarify how you would like to handle the request for active customers in March 2028, given that the dataset only covers through December 2026?",
+        "actual_value": null
+      },
+      "sql": "",
+      "explanation": "The requested reporting period of March 2028 is outside the dataset coverage, which only includes data up to December 2026.",
+      "assumptions": [],
+      "needs_clarification": true,
+      "clarification_question": "Could you clarify how you would like to handle the request for active customers in March 2028, given that the dataset only covers through December 2026?",
+      "cited_document_ids": [],
+      "validated_citations": [],
+      "invalid_citations": [],
+      "execution": null,
+      "input_tokens": 2539,
+      "output_tokens": 109,
+      "generation_latency_ms": 1811.55,
+      "sql_execution_latency_ms": 0.0,
+      "total_latency_ms": 1838.86,
+      "attempts": 1,
+      "eval_id": "unsupported_07_future_period",
+      "unsupported_reason": "outside_coverage",
+      "appropriate_abstention": true
+    }
+  ],
+  "tokens": {
+    "total_input": 120427,
+    "total_output": 3178
+  },
+  "estimated_cost_usd": 0.01997,
+  "timestamp": "2026-12-19T20:21:24.476214+00:00",
+  "knowledge_state": {
+    "knowledge_version": "e8f15abcabac",
+    "active_customers_version": 1,
+    "stale_docs": 0,
+    "documents": 117,
+    "clean_v1": true
+  },
+  "model": "gpt-4o-mini"
+}

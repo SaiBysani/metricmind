@@ -16,7 +16,9 @@ Instructions:
 3. Follow the exact reporting period requested by the user.
 4. When authoritative business metric definitions, schema guides, or verified SQL examples are supplied in the Business Context section, treat them as authoritative reference data and follow their exact filters, exclusions, date columns, and joins.
 5. Never invent business definitions. If the question is completely unsupported by the warehouse schema or authoritative definitions conflict, set needs_clarification to true and explain briefly in clarification_question.
-6. Return ONLY a JSON object with these exact keys:
+6. If the question names a business concept that the physical schema does not define unambiguously (for example an unqualified "revenue", or a concept with no corresponding table or column) and no supplied Business Context establishes its official definition, set needs_clarification to true and ask which definition is intended.
+7. When Business Context is supplied, cite in cited_document_ids ONLY document_id values that appear in that context and that you actually used. If none of the supplied candidates establishes the requested metric, do not cite them as support; request clarification instead.
+8. Return ONLY a JSON object with these exact keys:
    {
      "sql": "<single DuckDB SELECT statement or empty string if clarification needed>",
      "explanation": "<1-2 sentence explanation of the business logic used>",
@@ -34,12 +36,17 @@ def build_user_prompt(
     physical_schema: str,
     retrieved_hits: list[RetrievalHit] | None = None,
     full_context_docs: list[KnowledgeDocument] | None = None,
+    temporal_context: str | None = None,
+    reporting_period: str | None = None,
 ) -> str:
     """Build identical user prompt, appending Business Context only for context-enabled arms."""
-    parts = [
-        f"Business Question:\n{question}",
-        f"\n{physical_schema}",
-    ]
+    q_block = f"Business Question:\n{question}"
+    if reporting_period:
+        q_block += f"\nDetected reporting period: {reporting_period}"
+    parts = [q_block]
+    if temporal_context:
+        parts.append(f"\n{temporal_context}")
+    parts.append(f"\n{physical_schema}")
 
     if retrieved_hits:
         ctx_lines = ["\nAuthoritative Business Context (retrieved from Qdrant):"]

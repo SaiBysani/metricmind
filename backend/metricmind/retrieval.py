@@ -164,6 +164,9 @@ def retrieve_for_analyst(
     top_k_schemas: int = 2,
     top_k_sql: int = 2,
     client: QdrantClient | None = None,
+    metric_query: str | None = None,
+    schema_query: str | None = None,
+    sql_query: str | None = None,
 ) -> tuple[list[RetrievalHit], float]:
     """Type-balanced retrieval for SQL generation under a fixed context budget.
 
@@ -184,7 +187,7 @@ def retrieve_for_analyst(
     total_ms = 0.0
 
     m_hits, m_ms = search_fn(
-        query,
+        metric_query or query,
         RetrievalFilter(verified_only=True, active_only=True, document_types=["metric"]),
         top_k_metrics,
     )
@@ -192,7 +195,7 @@ def retrieve_for_analyst(
     total_ms += m_ms
 
     s_hits, s_ms = search_fn(
-        query,
+        schema_query or query,
         RetrievalFilter(verified_only=True, active_only=True, document_types=["schema"]),
         top_k_schemas,
     )
@@ -201,7 +204,7 @@ def retrieve_for_analyst(
 
     if mode == "hybrid_with_sql":
         q_hits, q_ms = search_fn(
-            query,
+            sql_query or query,
             RetrievalFilter(verified_only=True, active_only=True, document_types=["verified_sql"]),
             top_k_sql,
         )

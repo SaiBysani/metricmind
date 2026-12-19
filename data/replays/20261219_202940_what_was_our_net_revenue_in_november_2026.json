@@ -1,0 +1,509 @@
+{
+  "question": "What was our net revenue in November 2026?",
+  "timestamp": "2026-12-19T20:29:40.247002+00:00",
+  "model": "gpt-4o-mini",
+  "knowledge_version": "e8f15abcabac",
+  "is_replay": false,
+  "replay_warning": null,
+  "standard": {
+    "arm": "standard",
+    "label": "Standard AI Analyst (Schema-Only)",
+    "llm_available": true,
+    "sql": "",
+    "explanation": "The requested reporting period of November 2026 is outside the dataset coverage, which only includes data up to December 2026. Therefore, I cannot provide a valid SQL statement for this period.",
+    "assumptions": [],
+    "referenced_tables": [],
+    "cited_document_ids": [],
+    "validated_citations": [],
+    "needs_clarification": true,
+    "clarification_question": "Could you please clarify if you meant to request net revenue for a different period within the available dataset coverage?",
+    "safety_passed": false,
+    "safety_error": null,
+    "execution": null,
+    "retrieval_method": null,
+    "retrieval_latency_ms": 0.0,
+    "generation_latency_ms": 2205.76,
+    "total_latency_ms": 2206.59,
+    "input_tokens": 1623,
+    "output_tokens": 111,
+    "retrieved_documents": [],
+    "verified_sql_count": 0,
+    "ground_truth_match": null,
+    "ground_truth_value": 1176279.69,
+    "error": null,
+    "outcome": {
+      "status": "CLARIFICATION_REQUESTED",
+      "sql_generated": false,
+      "validation_attempted": false,
+      "execution_attempted": false,
+      "execution_success": false,
+      "ground_truth_available": true,
+      "answer_correct": null,
+      "clarification": true,
+      "clarification_question": "Could you please clarify if you meant to request net revenue for a different period within the available dataset coverage?",
+      "error": null,
+      "failure_reason": "The model requested clarification instead of generating SQL: Could you please clarify if you meant to request net revenue for a different period within the available dataset coverage?",
+      "reason": "The model requested clarification instead of generating SQL: Could you please clarify if you meant to request net revenue for a different period within the available dataset coverage?",
+      "actual_value": null
+    },
+    "formatted_answer": null,
+    "value_unit": "currency",
+    "cited_documents": [],
+    "invalid_cited_document_ids": [],
+    "business_rules": {
+      "metric_id": "net_revenue",
+      "version": 1,
+      "rules": [],
+      "note": "No SQL was generated."
+    }
+  },
+  "metricmind": {
+    "arm": "metricmind",
+    "label": "MetricMind (Qdrant Hybrid RRF)",
+    "llm_available": true,
+    "sql": "SELECT ROUND(SUM(net_recognized_amount), 2) AS net_revenue_usd FROM finance_revenue WHERE revenue_month = DATE '2026-11-01' AND recognition_status = 'recognized' AND is_internal = FALSE;",
+    "explanation": "This query calculates the net revenue for November 2026 by summing the net recognized amounts from the finance_revenue table, filtering for recognized entries that are not internal.",
+    "assumptions": [
+      "The net revenue is defined as the sum of net_recognized_amount from the finance_revenue table.",
+      "Only recognized revenue entries for external customers are included."
+    ],
+    "referenced_tables": [
+      "finance_revenue"
+    ],
+    "cited_document_ids": [
+      "metric_net_revenue",
+      "schema_finance_revenue"
+    ],
+    "validated_citations": [
+      "metric_net_revenue",
+      "schema_finance_revenue"
+    ],
+    "needs_clarification": false,
+    "clarification_question": null,
+    "safety_passed": true,
+    "safety_error": null,
+    "execution": {
+      "success": true,
+      "columns": [
+        "net_revenue_usd"
+      ],
+      "rows": [
+        [
+          1176279.69
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "primary_value": 1176279.69,
+      "formatted_answer": "$1,176,279.69",
+      "execution_time_ms": 1.93,
+      "error": null
+    },
+    "retrieval_method": "qdrant_hybrid_rrf_type_balanced_normalized_metrics",
+    "retrieval_latency_ms": 26.31,
+    "generation_latency_ms": 2733.05,
+    "total_latency_ms": 2806.08,
+    "input_tokens": 2563,
+    "output_tokens": 188,
+    "retrieved_documents": [
+      {
+        "rank": 1,
+        "document_id": "metric_net_revenue",
+        "document_type": "metric",
+        "title": "Net Revenue",
+        "source_file": "knowledge/metrics/net_revenue.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "revenue",
+        "version": 1,
+        "score": 0.833333,
+        "score_type": "rrf",
+        "excerpt": "Metric: Net Revenue (id: net_revenue, version: 1)\nOwner: Finance | Source table: finance_revenue | Date column: revenue_month\nDescription: Recognized monthly revenue net of completed refund deductions for external customers from the finance_revenue ledger. Excludes deferred, reversed, and internal revenue entries.\nAliases: net recognized revenue, revenue aft...",
+        "sql": null,
+        "referenced_tables": [
+          "finance_revenue"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 2,
+        "document_id": "metric_gross_revenue",
+        "document_type": "metric",
+        "title": "Gross Revenue (Cash Collected)",
+        "source_file": "knowledge/metrics/gross_revenue.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "revenue",
+        "version": 1,
+        "score": 0.666667,
+        "score_type": "rrf",
+        "excerpt": "Metric: Gross Revenue (Cash Collected) (id: gross_revenue, version: 1)\nOwner: Finance | Source table: payments | Date column: payment_date\nDescription: Total gross cash payments successfully collected from external customers during the reporting period, before taxes and before refund deductions.\nAliases: gross cash revenue, gross billings, total gross paymen...",
+        "sql": null,
+        "referenced_tables": [
+          "payments",
+          "customers"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 3,
+        "document_id": "schema_finance_revenue",
+        "document_type": "schema",
+        "title": "Table Schema: finance_revenue",
+        "source_file": "knowledge/schemas/finance_revenue.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "revenue",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Table Schema: finance_revenue\nTables: finance_revenue\nDescription: Authoritative GAAP monthly revenue recognition ledger. Primary source for Net Revenue (net_recognized_amount where recognition_status = 'recognized' and is_internal = FALSE).\nColumns:\n- revenue_id (BIGINT)\n- customer_id (BIGINT)\n- subscription_id (BIGINT)\n- revenue_month (DATE): First day of ...",
+        "sql": null,
+        "referenced_tables": [
+          "finance_revenue"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 4,
+        "document_id": "note_q4_reporting_calendar",
+        "document_type": "schema",
+        "title": "Reporting Calendar: 2025-2026 Fiscal Months",
+        "source_file": "knowledge/schemas/note_q4_reporting_calendar.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "governance",
+        "version": 1,
+        "score": 0.458333,
+        "score_type": "rrf",
+        "excerpt": "Reporting Calendar: 2025-2026 Fiscal Months\nTables: customer_snapshot, finance_revenue\nDescription: NovaMetrics uses standard calendar months. Month-end snapshot dates in customer_snapshot are 2026-09-30, 2026-10-31, 2026-11-30, 2026-12-31. Revenue months in finance_revenue are 2026-09-01, 2026-10-01, 2026-11-01, 2026-12-01.",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot",
+          "finance_revenue"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 5,
+        "document_id": "vq_net_revenue_sep_2026",
+        "document_type": "verified_sql",
+        "title": "Net Revenue for September 2026",
+        "source_file": "knowledge/queries/net_revenue_sep_2026.sql",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "revenue",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Verified SQL Example: Net Revenue for September 2026\nQuestion: What was our GAAP net revenue in September 2026?\nDescription: Recognized net revenue after refund deductions for external customers in finance_revenue.\nReferenced Metrics: net_revenue | Tables: finance_revenue\nSQL:\nSELECT ROUND(SUM(net_recognized_amount), 2) AS net_revenue_usd\nFROM finance_revenu...",
+        "sql": "SELECT ROUND(SUM(net_recognized_amount), 2) AS net_revenue_usd\nFROM finance_revenue\nWHERE revenue_month = DATE '2026-09-01'\n  AND recognition_status = 'recognized'\n  AND is_internal = FALSE;",
+        "referenced_tables": [
+          "finance_revenue"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 6,
+        "document_id": "vq_deferred_revenue_sep_2026",
+        "document_type": "verified_sql",
+        "title": "Deferred Revenue (September 2026)",
+        "source_file": "knowledge/queries/deferred_revenue_sep_2026.sql",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "revenue",
+        "version": 1,
+        "score": 0.666667,
+        "score_type": "rrf",
+        "excerpt": "Verified SQL Example: Deferred Revenue (September 2026)\nQuestion: What was deferred revenue in September 2026?\nDescription: Sums recognized_amount where recognition_status = 'deferred' and is_internal = FALSE.\nReferenced Metrics: deferred_revenue | Tables: finance_revenue\nSQL:\nSELECT ROUND(SUM(recognized_amount), 2) AS deferred_revenue_usd\nFROM finance_reven...",
+        "sql": "SELECT ROUND(SUM(recognized_amount), 2) AS deferred_revenue_usd\nFROM finance_revenue\nWHERE revenue_month = DATE '2026-09-01'\n  AND recognition_status = 'deferred'\n  AND is_internal = FALSE;",
+        "referenced_tables": [
+          "finance_revenue"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      }
+    ],
+    "verified_sql_count": 2,
+    "ground_truth_match": true,
+    "ground_truth_value": 1176279.69,
+    "error": null,
+    "outcome": {
+      "status": "CORRECT",
+      "sql_generated": true,
+      "validation_attempted": true,
+      "execution_attempted": true,
+      "execution_success": true,
+      "ground_truth_available": true,
+      "answer_correct": true,
+      "clarification": false,
+      "clarification_question": null,
+      "error": null,
+      "failure_reason": null,
+      "reason": "Executed result matches independent ground truth.",
+      "actual_value": 1176279.69
+    },
+    "formatted_answer": "$1,176,279.69",
+    "value_unit": "currency",
+    "cited_documents": [
+      {
+        "document_id": "metric_net_revenue",
+        "title": "Net Revenue",
+        "document_type": "metric",
+        "source_file": "knowledge/metrics/net_revenue.yml"
+      },
+      {
+        "document_id": "schema_finance_revenue",
+        "title": "Table Schema: finance_revenue",
+        "document_type": "schema",
+        "source_file": "knowledge/schemas/finance_revenue.yml"
+      }
+    ],
+    "invalid_cited_document_ids": [],
+    "business_rules": {
+      "metric_id": "net_revenue",
+      "version": 1,
+      "rules": [
+        {
+          "rule_id": "source_table",
+          "label": "Uses finance_revenue ledger",
+          "status": "satisfied",
+          "evidence": "uses finance_revenue",
+          "table": "finance_revenue",
+          "column": null,
+          "predicate": "uses finance_revenue",
+          "source_file": "knowledge/metrics/net_revenue.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "net_amount",
+          "label": "Sums net_recognized_amount (recognized minus completed refund deductions)",
+          "status": "satisfied",
+          "evidence": "net_recognized_amount",
+          "table": "finance_revenue",
+          "column": "net_recognized_amount",
+          "predicate": "net_recognized_amount",
+          "source_file": "knowledge/metrics/net_revenue.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "recognized_only",
+          "label": "recognition_status = 'recognized' (excludes deferred/reversed)",
+          "status": "satisfied",
+          "evidence": "recognition_status = 'recognized'",
+          "table": "finance_revenue",
+          "column": "recognition_status",
+          "predicate": "recognition_status = 'recognized'",
+          "source_file": "knowledge/metrics/net_revenue.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "exclude_internal",
+          "label": "Excludes internal accounts (is_internal = FALSE)",
+          "status": "satisfied",
+          "evidence": "is_internal = FALSE",
+          "table": "finance_revenue",
+          "column": "is_internal",
+          "predicate": "is_internal = FALSE",
+          "source_file": "knowledge/metrics/net_revenue.yml",
+          "metric_version": 1
+        }
+      ],
+      "summary": {
+        "satisfied": 4,
+        "missing": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "tables_used": [
+        "finance_revenue"
+      ],
+      "note": null
+    }
+  },
+  "numeric_difference": null,
+  "difference_summary": "The schema-only analyst requested clarification (\"Could you please clarify if you meant to request net revenue for a different period within the available dataset coverage?\"); MetricMind returned $1,176,279.69.",
+  "ground_truth_available": true,
+  "ground_truth_value": 1176279.69,
+  "ground_truth_explanation": "Official GAAP Net Revenue sums net_recognized_amount in finance_revenue for recognition_status='recognized' and is_internal=FALSE.",
+  "query_understanding": {
+    "original_question": "What was our net revenue in November 2026?",
+    "normalized_query": "What was our net revenue?",
+    "reporting_period": "November 2026",
+    "start_date": "2026-11-01",
+    "end_date_exclusive": "2026-12-01",
+    "month_end": "2026-11-30",
+    "was_normalized": true,
+    "preserved_temporal_terms": [],
+    "reason": "Reporting period separated from business intent."
+  },
+  "retrieval_queries": {
+    "normalization_enabled": true,
+    "scope": "metrics",
+    "metric_query": "What was our net revenue?",
+    "schema_query": "What was our net revenue in November 2026?",
+    "sql_query": "What was our net revenue in November 2026?",
+    "applied": true
+  },
+  "temporal_coverage": {
+    "start_date": "2023-06-04",
+    "end_date": "2026-12-31",
+    "reference_date": "2026-12-31",
+    "tables": {
+      "customers": {
+        "date_column": "signup_date",
+        "min": "2023-06-04",
+        "max": "2026-12-14"
+      },
+      "customer_snapshot": {
+        "date_column": "snapshot_date",
+        "min": "2025-01-31",
+        "max": "2026-12-31"
+      },
+      "customer_activity": {
+        "date_column": "event_date",
+        "min": "2025-07-01",
+        "max": "2026-12-31"
+      },
+      "payments": {
+        "date_column": "payment_date",
+        "min": "2025-07-01",
+        "max": "2026-12-24"
+      },
+      "refunds": {
+        "date_column": "refund_date",
+        "min": "2025-07-04",
+        "max": "2026-12-27"
+      },
+      "invoices": {
+        "date_column": "invoice_date",
+        "min": "2025-07-01",
+        "max": "2026-12-24"
+      },
+      "finance_revenue": {
+        "date_column": "revenue_month",
+        "min": "2025-07-01",
+        "max": "2026-12-01"
+      },
+      "trial_users": {
+        "date_column": "trial_start_date",
+        "min": "2023-06-05",
+        "max": "2026-12-14"
+      },
+      "plan_changes": {
+        "date_column": "change_date",
+        "min": "2025-01-15",
+        "max": "2026-12-19"
+      }
+    }
+  },
+  "why_answers_differ": {
+    "case": "D",
+    "headline": "The schema-only analyst requested clarification; MetricMind produced an answer.",
+    "summary": "The schema-only analyst requested clarification (\"Could you please clarify if you meant to request net revenue for a different period within the available dataset coverage?\"); MetricMind returned $1,176,279.69.",
+    "unit": "currency",
+    "standard_answer": null,
+    "metricmind_answer": "$1,176,279.69",
+    "difference": null,
+    "ground_truth_formatted": "$1,176,279.69",
+    "metric": {
+      "metric_id": "net_revenue",
+      "version": 1
+    },
+    "official_definition": "Recognized monthly revenue net of completed refund deductions for external customers from finance_revenue (recognition_status = 'recognized', is_internal = FALSE).",
+    "definition_source": "knowledge/metrics/net_revenue.yml",
+    "checklist": [
+      {
+        "rule_id": "source_table",
+        "label": "Uses finance_revenue ledger",
+        "source_file": "knowledge/metrics/net_revenue.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "not_applicable",
+          "evidence": null
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "uses finance_revenue"
+        }
+      },
+      {
+        "rule_id": "net_amount",
+        "label": "Sums net_recognized_amount (recognized minus completed refund deductions)",
+        "source_file": "knowledge/metrics/net_revenue.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "not_applicable",
+          "evidence": null
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "net_recognized_amount"
+        }
+      },
+      {
+        "rule_id": "recognized_only",
+        "label": "recognition_status = 'recognized' (excludes deferred/reversed)",
+        "source_file": "knowledge/metrics/net_revenue.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "not_applicable",
+          "evidence": null
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "recognition_status = 'recognized'"
+        }
+      },
+      {
+        "rule_id": "exclude_internal",
+        "label": "Excludes internal accounts (is_internal = FALSE)",
+        "source_file": "knowledge/metrics/net_revenue.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "not_applicable",
+          "evidence": null
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "is_internal = FALSE"
+        }
+      }
+    ],
+    "checklist_note": "No SQL was generated.",
+    "retrieved_candidate_ids": [
+      "metric_net_revenue",
+      "metric_gross_revenue",
+      "schema_finance_revenue",
+      "note_q4_reporting_calendar",
+      "vq_net_revenue_sep_2026",
+      "vq_deferred_revenue_sep_2026"
+    ],
+    "cited_document_ids": [
+      "metric_net_revenue",
+      "schema_finance_revenue"
+    ],
+    "invalid_cited_document_ids": [],
+    "support_note": null,
+    "method_note": "Business-rule checks are deterministic sqlglot AST inspection of the generated SQL, performed after generation; they are never sent to the LLM."
+  },
+  "replay_recorded_at": null
+}

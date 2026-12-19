@@ -1,0 +1,630 @@
+{
+  "question": "What percentage of trial users converted to paid plans?",
+  "timestamp": "2026-12-19T20:29:53.085855+00:00",
+  "model": "gpt-4o-mini",
+  "knowledge_version": "e8f15abcabac",
+  "is_replay": false,
+  "replay_warning": null,
+  "standard": {
+    "arm": "standard",
+    "label": "Standard AI Analyst (Schema-Only)",
+    "llm_available": true,
+    "sql": "WITH trial_data AS (SELECT COUNT(*) AS total_trials, SUM(CASE WHEN converted_to_paid THEN 1 ELSE 0 END) AS total_conversions FROM trial_users WHERE trial_start_date >= '2023-06-04' AND trial_end_date <= '2026-12-14') SELECT (total_conversions * 100.0 / total_trials) AS conversion_percentage FROM trial_data WHERE total_trials > 0;",
+    "explanation": "This query calculates the percentage of trial users who converted to paid plans by counting the total number of trials and the number of conversions, then computing the percentage based on these counts.",
+    "assumptions": [
+      "All trial users within the specified date range are included.",
+      "The conversion status is accurately reflected in the 'converted_to_paid' column."
+    ],
+    "referenced_tables": [
+      "trial_users"
+    ],
+    "cited_document_ids": [],
+    "validated_citations": [],
+    "needs_clarification": false,
+    "clarification_question": null,
+    "safety_passed": true,
+    "safety_error": null,
+    "execution": {
+      "success": true,
+      "columns": [
+        "conversion_percentage"
+      ],
+      "rows": [
+        [
+          64.18329177057356
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "primary_value": 64.18329177057356,
+      "formatted_answer": "64.18%",
+      "execution_time_ms": 1.75,
+      "error": null
+    },
+    "retrieval_method": null,
+    "retrieval_latency_ms": 0.0,
+    "generation_latency_ms": 3074.71,
+    "total_latency_ms": 3117.77,
+    "input_tokens": 1613,
+    "output_tokens": 209,
+    "retrieved_documents": [],
+    "verified_sql_count": 0,
+    "ground_truth_match": false,
+    "ground_truth_value": 54.18,
+    "error": null,
+    "outcome": {
+      "status": "INCORRECT",
+      "sql_generated": true,
+      "validation_attempted": true,
+      "execution_attempted": true,
+      "execution_success": true,
+      "ground_truth_available": true,
+      "answer_correct": false,
+      "clarification": false,
+      "clarification_question": null,
+      "error": null,
+      "failure_reason": "Executed successfully but returned 64.18329177057356; ground truth is 54.18.",
+      "reason": "Executed successfully but returned 64.18329177057356; ground truth is 54.18.",
+      "actual_value": 64.18329177057356
+    },
+    "formatted_answer": "64.18%",
+    "value_unit": "percent",
+    "cited_documents": [],
+    "invalid_cited_document_ids": [],
+    "business_rules": {
+      "metric_id": "trial_conversion",
+      "version": 1,
+      "rules": [
+        {
+          "rule_id": "source_table",
+          "label": "Uses trial_users",
+          "status": "satisfied",
+          "evidence": "uses trial_users",
+          "table": "trial_users",
+          "column": null,
+          "predicate": "uses trial_users",
+          "source_file": "knowledge/metrics/trial_conversion.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "conversion_flag",
+          "label": "Counts trials with converted_to_paid = TRUE",
+          "status": "satisfied",
+          "evidence": "converted_to_paid referenced",
+          "table": "trial_users",
+          "column": "converted_to_paid",
+          "predicate": "converted_to_paid referenced",
+          "source_file": "knowledge/metrics/trial_conversion.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "window_30d",
+          "label": "Conversion must occur within 30 days of trial_start_date",
+          "status": "missing",
+          "evidence": "no 30-day conversion window found",
+          "table": "trial_users",
+          "column": null,
+          "predicate": "no 30-day conversion window found",
+          "source_file": "knowledge/metrics/trial_conversion.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "exclude_internal",
+          "label": "Excludes internal accounts (is_internal = FALSE)",
+          "status": "missing",
+          "evidence": "no is_internal = FALSE filter found",
+          "table": "trial_users",
+          "column": "is_internal",
+          "predicate": "no is_internal = FALSE filter found",
+          "source_file": "knowledge/metrics/trial_conversion.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "completed_trials",
+          "label": "Denominator limited to completed trials (trial_end_date cutoff)",
+          "status": "satisfied",
+          "evidence": "trial_end_date <= '2026-12-14' [dates: 2023-06-04, 2026-12-14]",
+          "table": "trial_users",
+          "column": "trial_end_date",
+          "predicate": "trial_end_date <= '2026-12-14' [dates: 2023-06-04, 2026-12-14]",
+          "source_file": "knowledge/metrics/trial_conversion.yml",
+          "metric_version": 1
+        }
+      ],
+      "summary": {
+        "satisfied": 3,
+        "missing": 2,
+        "conflicting": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "tables_used": [
+        "trial_users"
+      ],
+      "note": null
+    }
+  },
+  "metricmind": {
+    "arm": "metricmind",
+    "label": "MetricMind (Qdrant Hybrid RRF)",
+    "llm_available": true,
+    "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN converted_to_paid = TRUE AND conversion_date IS NOT NULL AND conversion_date <= trial_start_date + INTERVAL 30 DAY THEN 1 ELSE 0 END) / COUNT(*), 2) AS trial_conversion_rate_pct FROM trial_users WHERE is_internal = FALSE AND trial_end_date <= DATE '2026-12-14';",
+    "explanation": "This query calculates the percentage of trial users who converted to paid plans within 30 days of their trial start date, excluding internal accounts and trials that have not yet ended.",
+    "assumptions": [
+      "Only external trial users are considered (is_internal = FALSE).",
+      "Trials must have ended by the reporting cutoff date (trial_end_date <= 2026-12-14)."
+    ],
+    "referenced_tables": [
+      "trial_users"
+    ],
+    "cited_document_ids": [
+      "metric_trial_conversion",
+      "schema_trial_users"
+    ],
+    "validated_citations": [
+      "metric_trial_conversion",
+      "schema_trial_users"
+    ],
+    "needs_clarification": false,
+    "clarification_question": null,
+    "safety_passed": true,
+    "safety_error": null,
+    "execution": {
+      "success": true,
+      "columns": [
+        "trial_conversion_rate_pct"
+      ],
+      "rows": [
+        [
+          54.16
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "primary_value": 54.16,
+      "formatted_answer": "54.16%",
+      "execution_time_ms": 2.51,
+      "error": null
+    },
+    "retrieval_method": "qdrant_hybrid_rrf_type_balanced",
+    "retrieval_latency_ms": 42.96,
+    "generation_latency_ms": 3104.24,
+    "total_latency_ms": 3195.41,
+    "input_tokens": 2652,
+    "output_tokens": 218,
+    "retrieved_documents": [
+      {
+        "rank": 1,
+        "document_id": "metric_trial_conversion",
+        "document_type": "metric",
+        "title": "Trial Conversion Rate (30-Day Window)",
+        "source_file": "knowledge/metrics/trial_conversion.yml",
+        "verified": true,
+        "status": "active",
+        "team": "growth",
+        "domain": "acquisition",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Metric: Trial Conversion Rate (30-Day Window) (id: trial_conversion, version: 1)\nOwner: Growth | Source table: trial_users | Date column: trial_start_date\nDescription: Percentage of completed external product trials that converted to a paid plan within 30 days of trial_start_date. Excludes internal accounts and in-flight trials whose trial_end_date has not y...",
+        "sql": null,
+        "referenced_tables": [
+          "trial_users"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 2,
+        "document_id": "metric_annual_plan_share",
+        "document_type": "metric",
+        "title": "Annual Billing Plan Share",
+        "source_file": "knowledge/metrics/annual_plan_share.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "subscriptions",
+        "version": 1,
+        "score": 0.533333,
+        "score_type": "rrf",
+        "excerpt": "Metric: Annual Billing Plan Share (id: annual_plan_share, version: 1)\nOwner: Finance | Source table: subscriptions | Date column: start_date\nDescription: Percentage of active paid external subscriptions on annual billing_cycle in subscriptions.\nAliases: annual contract share\nBusiness Rules:\n- Use subscriptions filtered by start_date and exclude internal acco...",
+        "sql": null,
+        "referenced_tables": [
+          "subscriptions",
+          "customers"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 3,
+        "document_id": "schema_trial_users",
+        "document_type": "schema",
+        "title": "Table Schema: trial_users",
+        "source_file": "knowledge/schemas/trial_users.yml",
+        "verified": true,
+        "status": "active",
+        "team": "growth",
+        "domain": "acquisition",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Table Schema: trial_users\nTables: trial_users\nDescription: Free trial cohort tracking table. Used for official 30-day Trial Conversion Rate (filtering is_internal = FALSE and trial_end_date <= reporting cutoff).\nColumns:\n- trial_id (BIGINT)\n- customer_id (BIGINT)\n- trial_start_date (DATE)\n- trial_end_date (DATE)\n- converted_to_paid (BOOLEAN)\n- conversion_dat...",
+        "sql": null,
+        "referenced_tables": [
+          "trial_users"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 4,
+        "document_id": "note_free_vs_trial_distinction",
+        "document_type": "schema",
+        "title": "Business Rule: Free Plan vs Free Trial",
+        "source_file": "knowledge/schemas/note_free_vs_trial_distinction.yml",
+        "verified": true,
+        "status": "active",
+        "team": "growth",
+        "domain": "subscriptions",
+        "version": 1,
+        "score": 0.583333,
+        "score_type": "rrf",
+        "excerpt": "Business Rule: Free Plan vs Free Trial\nTables: customer_snapshot, trial_users, customer_plans\nDescription: Free plan users have plan_id = 1, is_paid_plan = FALSE, subscription_status = 'active'. Trial users have subscription_status = 'trialing' and records in trial_users. Neither group counts as Active Customers.",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot",
+          "trial_users",
+          "customer_plans"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 5,
+        "document_id": "vq_trial_conversion_q3_2026",
+        "document_type": "verified_sql",
+        "title": "30-Day Trial Conversion Rate (Q3 2026 Cohort)",
+        "source_file": "knowledge/queries/trial_conversion_q3_2026.sql",
+        "verified": true,
+        "status": "active",
+        "team": "growth",
+        "domain": "acquisition",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Verified SQL Example: 30-Day Trial Conversion Rate (Q3 2026 Cohort)\nQuestion: What was the 30-day trial conversion rate for trials started in Q3 2026?\nDescription: Official Growth 30-day trial-to-paid conversion rate for external trials.\nReferenced Metrics: trial_conversion | Tables: trial_users\nSQL:\nSELECT ROUND(\n    100.0 * SUM(\n        CASE\n            WH...",
+        "sql": "SELECT ROUND(\n    100.0 * SUM(\n        CASE\n            WHEN converted_to_paid = TRUE\n             AND conversion_date IS NOT NULL\n             AND conversion_date <= trial_start_date + INTERVAL 30 DAY\n            THEN 1 ELSE 0\n        END\n    ) / COUNT(*),\n    2\n) AS trial_conversion_rate_pct\nFROM trial_users\nWHERE is_internal = FALSE\n  AND trial_start_date BETWEEN DATE '2026-07-01' AND DATE '2026-09-30'\n  AND trial_end_date <= DATE '2026-12-15';",
+        "referenced_tables": [
+          "trial_users"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 6,
+        "document_id": "vq_mrr_by_plan_sep_2026",
+        "document_type": "verified_sql",
+        "title": "MRR Breakdown by Plan Tier (September 2026)",
+        "source_file": "knowledge/queries/mrr_by_plan_sep_2026.sql",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "revenue",
+        "version": 1,
+        "score": 0.583333,
+        "score_type": "rrf",
+        "excerpt": "Verified SQL Example: MRR Breakdown by Plan Tier (September 2026)\nQuestion: Show MRR by pricing plan tier for September 2026.\nDescription: Joins customer_snapshot to customer_plans for external active paid customers.\nReferenced Metrics: monthly_recurring_revenue | Tables: customer_snapshot, customer_plans\nSQL:\nSELECT cp.plan_name, ROUND(SUM(cs.mrr_usd), 2) A...",
+        "sql": "SELECT cp.plan_name, ROUND(SUM(cs.mrr_usd), 2) AS mrr_usd, COUNT(DISTINCT cs.customer_id) AS customers\nFROM customer_snapshot cs\nJOIN customer_plans cp ON cs.plan_id = cp.plan_id\nWHERE cs.snapshot_date = DATE '2026-09-30'\n  AND cs.subscription_status = 'active'\n  AND cs.is_paid_plan = TRUE\n  AND cs.is_internal = FALSE\nGROUP BY cp.plan_name\nORDER BY mrr_usd DESC;",
+        "referenced_tables": [
+          "customer_snapshot",
+          "customer_plans"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      }
+    ],
+    "verified_sql_count": 2,
+    "ground_truth_match": true,
+    "ground_truth_value": 54.18,
+    "error": null,
+    "outcome": {
+      "status": "CORRECT",
+      "sql_generated": true,
+      "validation_attempted": true,
+      "execution_attempted": true,
+      "execution_success": true,
+      "ground_truth_available": true,
+      "answer_correct": true,
+      "clarification": false,
+      "clarification_question": null,
+      "error": null,
+      "failure_reason": null,
+      "reason": "Executed result matches independent ground truth.",
+      "actual_value": 54.16
+    },
+    "formatted_answer": "54.16%",
+    "value_unit": "percent",
+    "cited_documents": [
+      {
+        "document_id": "metric_trial_conversion",
+        "title": "Trial Conversion Rate (30-Day Window)",
+        "document_type": "metric",
+        "source_file": "knowledge/metrics/trial_conversion.yml"
+      },
+      {
+        "document_id": "schema_trial_users",
+        "title": "Table Schema: trial_users",
+        "document_type": "schema",
+        "source_file": "knowledge/schemas/trial_users.yml"
+      }
+    ],
+    "invalid_cited_document_ids": [],
+    "business_rules": {
+      "metric_id": "trial_conversion",
+      "version": 1,
+      "rules": [
+        {
+          "rule_id": "source_table",
+          "label": "Uses trial_users",
+          "status": "satisfied",
+          "evidence": "uses trial_users",
+          "table": "trial_users",
+          "column": null,
+          "predicate": "uses trial_users",
+          "source_file": "knowledge/metrics/trial_conversion.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "conversion_flag",
+          "label": "Counts trials with converted_to_paid = TRUE",
+          "status": "satisfied",
+          "evidence": "converted_to_paid = TRUE",
+          "table": "trial_users",
+          "column": "converted_to_paid",
+          "predicate": "converted_to_paid = TRUE",
+          "source_file": "knowledge/metrics/trial_conversion.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "window_30d",
+          "label": "Conversion must occur within 30 days of trial_start_date",
+          "status": "satisfied",
+          "evidence": "30-day conversion window found",
+          "table": "trial_users",
+          "column": "conversion_date",
+          "predicate": "30-day conversion window found",
+          "source_file": "knowledge/metrics/trial_conversion.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "exclude_internal",
+          "label": "Excludes internal accounts (is_internal = FALSE)",
+          "status": "satisfied",
+          "evidence": "is_internal = FALSE",
+          "table": "trial_users",
+          "column": "is_internal",
+          "predicate": "is_internal = FALSE",
+          "source_file": "knowledge/metrics/trial_conversion.yml",
+          "metric_version": 1
+        },
+        {
+          "rule_id": "completed_trials",
+          "label": "Denominator limited to completed trials (trial_end_date cutoff)",
+          "status": "satisfied",
+          "evidence": "trial_end_date <= CAST('2026-12-14' AS DATE) [dates: 2026-12-14]",
+          "table": "trial_users",
+          "column": "trial_end_date",
+          "predicate": "trial_end_date <= CAST('2026-12-14' AS DATE) [dates: 2026-12-14]",
+          "source_file": "knowledge/metrics/trial_conversion.yml",
+          "metric_version": 1
+        }
+      ],
+      "summary": {
+        "satisfied": 5,
+        "missing": 0,
+        "conflicting": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      },
+      "tables_used": [
+        "trial_users"
+      ],
+      "note": null
+    }
+  },
+  "numeric_difference": 10.0233,
+  "difference_summary": "Both queries executed cleanly against DuckDB, but returned different answers. Standard schema-only SQL queried [trial_users], whereas MetricMind queried [trial_users] using retrieved definitions (metric_trial_conversion, schema_trial_users).",
+  "ground_truth_available": true,
+  "ground_truth_value": 54.18,
+  "ground_truth_explanation": "Official 30-day trial conversion rate excludes internal accounts, unfinished trials, and conversions occurring more than 30 days after trial_start_date.",
+  "query_understanding": {
+    "original_question": "What percentage of trial users converted to paid plans?",
+    "normalized_query": "What percentage of trial users converted to paid plans?",
+    "reporting_period": null,
+    "start_date": null,
+    "end_date_exclusive": null,
+    "month_end": null,
+    "was_normalized": false,
+    "preserved_temporal_terms": [],
+    "reason": "No explicit reporting period detected; original query kept."
+  },
+  "retrieval_queries": {
+    "normalization_enabled": true,
+    "scope": "metrics",
+    "metric_query": "What percentage of trial users converted to paid plans?",
+    "schema_query": "What percentage of trial users converted to paid plans?",
+    "sql_query": "What percentage of trial users converted to paid plans?",
+    "applied": false
+  },
+  "temporal_coverage": {
+    "start_date": "2023-06-04",
+    "end_date": "2026-12-31",
+    "reference_date": "2026-12-31",
+    "tables": {
+      "customers": {
+        "date_column": "signup_date",
+        "min": "2023-06-04",
+        "max": "2026-12-14"
+      },
+      "customer_snapshot": {
+        "date_column": "snapshot_date",
+        "min": "2025-01-31",
+        "max": "2026-12-31"
+      },
+      "customer_activity": {
+        "date_column": "event_date",
+        "min": "2025-07-01",
+        "max": "2026-12-31"
+      },
+      "payments": {
+        "date_column": "payment_date",
+        "min": "2025-07-01",
+        "max": "2026-12-24"
+      },
+      "refunds": {
+        "date_column": "refund_date",
+        "min": "2025-07-04",
+        "max": "2026-12-27"
+      },
+      "invoices": {
+        "date_column": "invoice_date",
+        "min": "2025-07-01",
+        "max": "2026-12-24"
+      },
+      "finance_revenue": {
+        "date_column": "revenue_month",
+        "min": "2025-07-01",
+        "max": "2026-12-01"
+      },
+      "trial_users": {
+        "date_column": "trial_start_date",
+        "min": "2023-06-05",
+        "max": "2026-12-14"
+      },
+      "plan_changes": {
+        "date_column": "change_date",
+        "min": "2025-01-15",
+        "max": "2026-12-19"
+      }
+    }
+  },
+  "why_answers_differ": {
+    "case": "A",
+    "headline": "MetricMind matched the official definition; the schema-only analyst did not.",
+    "summary": "Both queries executed cleanly against DuckDB, but returned different answers. Standard schema-only SQL queried [trial_users], whereas MetricMind queried [trial_users] using retrieved definitions (metric_trial_conversion, schema_trial_users).",
+    "unit": "percent",
+    "standard_answer": "64.18%",
+    "metricmind_answer": "54.16%",
+    "difference": {
+      "absolute": 10.0233,
+      "absolute_formatted": "10.02 percentage points",
+      "relative_pct": null,
+      "relative_formatted": "N/A",
+      "unit": "percent",
+      "reference": "relative to the MetricMind answer"
+    },
+    "ground_truth_formatted": "54.18%",
+    "metric": {
+      "metric_id": "trial_conversion",
+      "version": 1
+    },
+    "official_definition": "Percentage of completed external trials that converted to a paid plan within 30 days of trial_start_date.",
+    "definition_source": "knowledge/metrics/trial_conversion.yml",
+    "checklist": [
+      {
+        "rule_id": "source_table",
+        "label": "Uses trial_users",
+        "source_file": "knowledge/metrics/trial_conversion.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "satisfied",
+          "evidence": "uses trial_users"
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "uses trial_users"
+        }
+      },
+      {
+        "rule_id": "conversion_flag",
+        "label": "Counts trials with converted_to_paid = TRUE",
+        "source_file": "knowledge/metrics/trial_conversion.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "satisfied",
+          "evidence": "converted_to_paid referenced"
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "converted_to_paid = TRUE"
+        }
+      },
+      {
+        "rule_id": "window_30d",
+        "label": "Conversion must occur within 30 days of trial_start_date",
+        "source_file": "knowledge/metrics/trial_conversion.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "missing",
+          "evidence": "no 30-day conversion window found"
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "30-day conversion window found"
+        }
+      },
+      {
+        "rule_id": "exclude_internal",
+        "label": "Excludes internal accounts (is_internal = FALSE)",
+        "source_file": "knowledge/metrics/trial_conversion.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "missing",
+          "evidence": "no is_internal = FALSE filter found"
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "is_internal = FALSE"
+        }
+      },
+      {
+        "rule_id": "completed_trials",
+        "label": "Denominator limited to completed trials (trial_end_date cutoff)",
+        "source_file": "knowledge/metrics/trial_conversion.yml",
+        "metric_version": 1,
+        "standard": {
+          "status": "satisfied",
+          "evidence": "trial_end_date <= '2026-12-14' [dates: 2023-06-04, 2026-12-14]"
+        },
+        "metricmind": {
+          "status": "satisfied",
+          "evidence": "trial_end_date <= CAST('2026-12-14' AS DATE) [dates: 2026-12-14]"
+        }
+      }
+    ],
+    "checklist_note": null,
+    "retrieved_candidate_ids": [
+      "metric_trial_conversion",
+      "metric_annual_plan_share",
+      "schema_trial_users",
+      "note_free_vs_trial_distinction",
+      "vq_trial_conversion_q3_2026",
+      "vq_mrr_by_plan_sep_2026"
+    ],
+    "cited_document_ids": [
+      "metric_trial_conversion",
+      "schema_trial_users"
+    ],
+    "invalid_cited_document_ids": [],
+    "support_note": null,
+    "method_note": "Business-rule checks are deterministic sqlglot AST inspection of the generated SQL, performed after generation; they are never sent to the LLM."
+  },
+  "replay_recorded_at": null
+}

@@ -106,6 +106,37 @@ results = client.query_points(
 
 ---
 
+## V2 Review Improvements (Corrected Evaluation)
+
+Live deployment: https://metricmind-os0m.onrender.com/ (runs the previously deployed version until a new deploy is approved).
+
+V2 adds deterministic reporting-period normalization for metric-definition retrieval, a shared dataset temporal context in every arm's prompt, explicit outcome statuses, a deterministic sqlglot "Why the Answers Differ" rule checklist, separation of retrieved / cited / SQL-verified documents, a 7-question unsupported set, and optional presenter protection (`METRICMIND_ADMIN_TOKEN`, `METRICMIND_READ_ONLY_PUBLIC`).
+
+| Condition (V2, gpt-4o-mini, 18 questions) | Accuracy | Silent wrong | Avg input tokens |
+| :--- | :---: | :---: | :---: |
+| A. Physical Schema Only | 3/18 (16.7%) | 10 | 1,626 |
+| B. Full Curated Catalog | 18/18 (100.0%) | 0 | 10,461 |
+| C. BM25 | 9/18 (50.0%) | 8 | 2,245 |
+| D. Dense | 7/18 (38.9%) | 9 | 2,258 |
+| E. Raw Hybrid RRF | 10/18 (55.6%) | 7 | 2,256 |
+| F. Raw Hybrid RRF + Verified SQL | 18/18 (100.0%) | 0 | 2,589 |
+| G. Normalized Hybrid RRF | 10/18 (55.6%) | 7 | 2,258 |
+| H. Normalized Hybrid RRF + Verified SQL | 18/18 (100.0%) | 0 | 2,591 |
+
+V1 → V2 for F: 16/18 (88.9%) → 18/18 (100.0%), after adding the shared temporal context. Normalization (F vs H, E vs G) did not change end-to-end accuracy, but improved retrieval stability across reporting periods. Unsupported questions: 6/7 appropriate clarifications; the ambiguous "What was our revenue?" is still answered. Details: [docs/benchmark-report-v2.md](docs/benchmark-report-v2.md), [docs/interview-findings.md](docs/interview-findings.md), [docs/demo-script.md](docs/demo-script.md).
+
+V2 evaluation commands (results in `evaluation/results/v2_corrected/`):
+```bash
+cd backend
+python -m metricmind.run_v2 retrieval
+python -m metricmind.run_v2 temporal
+python -m metricmind.run_v2 smoke
+python -m metricmind.run_v2 full
+python -m metricmind.run_v2 unsupported
+```
+
+---
+
 ## Measured Exploratory Benchmark Results
 
 > *Disclaimer: Small, synthetic exploratory evaluation on 18 held-out business questions over the NovaMetrics warehouse (`seed=42`, `gpt-4o-mini`, 117 knowledge records). Results illustrate retrieval trade-offs and are not general claims across all enterprise warehouses.*
@@ -224,6 +255,10 @@ The included multi-stage `Dockerfile` builds the React frontend, installs the Py
 | `LLM_BASE_URL` | Optional | Defaults to `https://api.openai.com/v1` (any OpenAI-compatible endpoint) |
 | `QDRANT_COLLECTION` | Optional | Defaults to `metricmind_knowledge` |
 | `METRICMIND_AUTO_BOOTSTRAP` | Optional | Defaults to `true`; set `false` to skip startup generation/indexing |
+| `ENABLE_QUERY_NORMALIZATION` | Optional | Defaults to `true`; separates reporting periods for metric-definition retrieval |
+| `QUERY_NORMALIZATION_SCOPE` | Optional | `metrics` (default) or `all` |
+| `METRICMIND_ADMIN_TOKEN` | Optional | When set, Knowledge Studio writes and paid smoke/full benchmark runs require the `X-Admin-Token` header |
+| `METRICMIND_READ_ONLY_PUBLIC` | Optional | `true` disables writes when no admin token is configured |
 
 `PORT` is injected by Railway / Render; the container binds `0.0.0.0:${PORT:-8000}`.
 
@@ -245,7 +280,7 @@ metricmind/
 ├── frontend/               # React + TypeScript + Vite + Tailwind + Lucide UI (5 views)
 ├── knowledge/              # Git-versioned YAML metrics, schemas/guides, and verified SQL
 ├── evaluation/             # Held-out 18-question benchmark suite & timestamped JSON/CSV results
-├── tests/                  # 36 automated pytest verification tests
+├── tests/                  # 91 automated pytest verification tests
 ├── docs/                   # Architecture, 10-min demo script, 30 interview Q&As, distribution, reset
 ├── docker-compose.yml      # Local Qdrant container with persistent volume
 └── Makefile                # setup, seed, index, dev, test, smoke, benchmark, reset

@@ -8,7 +8,7 @@ import {
   ArrowUpRight,
   Loader2,
 } from "lucide-react";
-import { api } from "../services/api";
+import { api, getAdminToken, setAdminToken } from "../services/api";
 import type { KnowledgeDocSummary, SyncReport } from "../types/api";
 
 export function KnowledgeStudioPage({
@@ -27,6 +27,28 @@ export function KnowledgeStudioPage({
   const [syncing, setSyncing] = useState(false);
   const [syncReport, setSyncReport] = useState<SyncReport | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [protection, setProtection] = useState(false);
+  const [unlocked, setUnlocked] = useState<boolean>(!!getAdminToken());
+  const [tokenInput, setTokenInput] = useState("");
+  const [unlockMsg, setUnlockMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    api.getHealth().then((h) => setProtection(!!h.admin_protection_enabled)).catch(() => {});
+  }, []);
+
+  const handleUnlock = async () => {
+    setAdminToken(tokenInput.trim());
+    try {
+      await api.verifyAdmin();
+      setUnlocked(true);
+      setUnlockMsg("Presenter unlocked for this browser session.");
+    } catch (e: any) {
+      setAdminToken(null);
+      setUnlocked(false);
+      setUnlockMsg(e?.message || "Token rejected.");
+    }
+    setTokenInput("");
+  };
 
   const loadAll = async () => {
     const [m, list] = await Promise.all([
@@ -90,6 +112,30 @@ export function KnowledgeStudioPage({
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-white">Knowledge Studio</h1>
+      {protection && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-xs text-slate-300">
+          {unlocked ? (
+            <>
+              <span className="text-emerald-400">Presenter mode unlocked</span>
+              <button type="button" onClick={() => { setAdminToken(null); setUnlocked(false); setUnlockMsg(null); }} className="rounded border border-border px-2 py-0.5 hover:border-qdrant/50">Lock</button>
+            </>
+          ) : (
+            <>
+              <span>Public demo: saving, syncing and restoring knowledge requires the presenter token.</span>
+              <input
+                type="password"
+                value={tokenInput}
+                onChange={(e) => setTokenInput(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleUnlock()}
+                placeholder="Presenter token"
+                className="rounded border border-border bg-canvas px-2 py-1 text-xs text-white"
+              />
+              <button type="button" onClick={handleUnlock} className="rounded bg-qdrant px-2.5 py-1 font-semibold text-white hover:bg-qdrant-light">Unlock</button>
+            </>
+          )}
+          {unlockMsg && <span className="text-slate-400">{unlockMsg}</span>}
+        </div>
+      )}
         <p className="mt-1 text-sm text-slate-400">
           Git remains the source of truth; Qdrant is the searchable index. Update the controlled <code className="text-slate-200">active_customers.yml</code> metric definition to see live re-embedding, deterministic UUID5 upsert, and automatic stale-SQL invalidation.
         </p>
