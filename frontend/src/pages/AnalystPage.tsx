@@ -47,8 +47,8 @@ const OUTCOME_LABEL: Record<string, string> = {
 
 export function formatLatency(ms: number | null | undefined): string {
   if (ms === null || ms === undefined) return "N/A";
-  if (ms >= 1000) return `{(ms / 1000).toFixed(2)} s`;
-  return `{ms.toFixed(2)} ms`;
+  if (ms >= 1000) return `${(ms / 1000).toFixed(2)} s`;
+  return `${ms.toFixed(2)} ms`;
 }
 
 export function formatTokens(n: number | null | undefined): string {

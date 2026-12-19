@@ -93,7 +93,7 @@ export function RetrievalExplorerPage() {
         ? "border-rose-500/40 bg-rose-500/10 text-rose-300"
         : "border-border bg-elevated/60 text-slate-400";
     return (
-      <span className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] font-mono ` + cls + `}`} title={`Rank change after separating the reporting period`}>
+      <span className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] font-mono ` + cls } title={`Rank change after separating the reporting period`}>
         {text}{c.change === "degraded" || c.change === "dropped" ? " (lower)" : c.change === "improved" || c.change === "entered" ? " (higher)" : ""}
       </span>
     );
@@ -294,7 +294,7 @@ export function RetrievalExplorerPage() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold text-white">Showing results for</span>
               <span className="rounded border border-border bg-canvas px-2 py-0.5 font-mono text-slate-200">`{data.query}`</span>
-              <span className={`rounded border px-2 py-0.5 ` + (data.normalization_applied ? "border-qdrant/40 bg-qdrant/10 text-qdrant-light" : "border-border bg-elevated/60 text-slate-300") + `}`}>
+              <span className={`rounded border px-2 py-0.5 ` + (data.normalization_applied ? "border-qdrant/40 bg-qdrant/10 text-qdrant-light" : "border-border bg-elevated/60 text-slate-300") }>
                 {data.normalization_applied ? "Normalized query" : "Raw query"}
               </span>
               {Object.entries(data.filters_applied || {})
