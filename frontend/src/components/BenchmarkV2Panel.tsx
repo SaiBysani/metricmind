@@ -272,7 +272,7 @@ export function BenchmarkV2Panel({ view }: { view: any }) {
 
       {/* Before vs After */}
       <div className="rounded-xl border border-border bg-surface p-4 space-y-3">
-        <h3 className="text-sm font-semibold text-white">Before vs After — V1 Original vs V2 Corrected</h3>
+        <h3 className="text-sm font-semibold text-white">Before vs After — V1 Original vs {v2.eval_version === "v2_1" ? "V2.1" : "V2 Corrected"}</h3>
         <p className="text-[11px] text-slate-400">
           V1 and V2 differ in the shared prompt: V2 adds the dataset temporal context (identical for every condition), citation/clarification instructions, and explicit outcome classification.
           V1 artifacts are preserved unchanged in <code>evaluation/results/v1_original/</code>.
@@ -283,11 +283,11 @@ export function BenchmarkV2Panel({ view }: { view: any }) {
               <tr>
                 <th className="py-2 pr-3">Condition</th>
                 <th className="py-2 px-2">V1 Original accuracy<Tip text="From the preserved V1 benchmark (commit d91d2b0, gpt-4o-mini, seed 42, knowledge e8f15abcabac)" /></th>
-                <th className="py-2 px-2">V2 Corrected accuracy</th>
+                <th className="py-2 px-2">{v2.eval_version === "v2_1" ? "V2.1" : "V2 Corrected"} accuracy</th>
                 <th className="py-2 px-2">V1 silent wrong</th>
-                <th className="py-2 px-2">V2 silent wrong</th>
+                <th className="py-2 px-2">{v2.eval_version === "v2_1" ? "V2.1" : "V2"} silent wrong</th>
                 <th className="py-2 px-2">V1 avg input tok</th>
-                <th className="py-2 px-2">V2 avg input tok</th>
+                <th className="py-2 px-2">{v2.eval_version === "v2_1" ? "V2.1" : "V2"} avg input tok</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/60 font-mono">
@@ -461,7 +461,7 @@ export function BenchmarkV2Panel({ view }: { view: any }) {
       <div className="rounded-xl border border-amber-500/30 bg-surface p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-amber-300">
-            <AlertTriangle className="h-4 w-4" /> Observed Failure Analysis — V2 ({filtered.length} of {failures.length} non-correct outcomes)
+            <AlertTriangle className="h-4 w-4" /> Observed Failure Analysis — {v2.eval_version === "v2_1" ? "V2.1" : "V2"} ({filtered.length} of {failures.length} non-correct outcomes)
           </div>
           <div className="flex flex-wrap gap-2 text-xs">
             <select value={fCond} onChange={(e) => setFCond(e.target.value)} className="rounded border border-border bg-canvas px-2 py-1 text-slate-200">
