@@ -1,0 +1,250 @@
+{
+  "question": "How many active customers did we have in November 2026?",
+  "timestamp": "2026-12-19T17:08:00.413551+00:00",
+  "model": "gpt-4o-mini",
+  "knowledge_version": "e8f15abcabac",
+  "is_replay": false,
+  "replay_warning": null,
+  "standard": {
+    "arm": "standard",
+    "label": "Standard AI Analyst (Schema-Only)",
+    "llm_available": true,
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers FROM customer_activity WHERE event_date >= '2026-11-01' AND event_date < '2026-12-01'",
+    "explanation": "This query counts the distinct customer IDs from the customer_activity table for events that occurred in November 2026, indicating active customers during that month.",
+    "assumptions": [
+      "Active customers are defined as those who have any recorded activity in November 2026.",
+      "The event_date column in customer_activity accurately reflects customer activity."
+    ],
+    "referenced_tables": [
+      "customer_activity"
+    ],
+    "cited_document_ids": [],
+    "validated_citations": [],
+    "needs_clarification": false,
+    "clarification_question": null,
+    "safety_passed": true,
+    "safety_error": null,
+    "execution": {
+      "success": true,
+      "columns": [
+        "active_customers"
+      ],
+      "rows": [
+        [
+          12286
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "primary_value": 12286,
+      "formatted_answer": "12,286",
+      "execution_time_ms": 2.43,
+      "error": null
+    },
+    "retrieval_method": null,
+    "retrieval_latency_ms": 0.0,
+    "generation_latency_ms": 3960.31,
+    "total_latency_ms": 4006.95,
+    "input_tokens": 1066,
+    "output_tokens": 158,
+    "retrieved_documents": [],
+    "verified_sql_count": 0,
+    "ground_truth_match": false,
+    "ground_truth_value": 6684,
+    "error": null
+  },
+  "metricmind": {
+    "arm": "metricmind",
+    "label": "MetricMind (Qdrant Hybrid RRF)",
+    "llm_available": true,
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE;",
+    "explanation": "This query counts the distinct external customers with an active paid subscription at the end of November 2026, following the authoritative definition for active customers.",
+    "assumptions": [
+      "The reporting period is strictly November 2026.",
+      "Only external customers with active paid subscriptions are counted."
+    ],
+    "referenced_tables": [
+      "customer_snapshot"
+    ],
+    "cited_document_ids": [
+      "metric_active_customers",
+      "schema_customer_snapshot"
+    ],
+    "validated_citations": [
+      "metric_active_customers",
+      "schema_customer_snapshot"
+    ],
+    "needs_clarification": false,
+    "clarification_question": null,
+    "safety_passed": true,
+    "safety_error": null,
+    "execution": {
+      "success": true,
+      "columns": [
+        "active_customers"
+      ],
+      "rows": [
+        [
+          6684
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "primary_value": 6684,
+      "formatted_answer": "6,684",
+      "execution_time_ms": 2.53,
+      "error": null
+    },
+    "retrieval_method": "qdrant_hybrid_rrf_type_balanced",
+    "retrieval_latency_ms": 47.88,
+    "generation_latency_ms": 4126.92,
+    "total_latency_ms": 4220.03,
+    "input_tokens": 1970,
+    "output_tokens": 184,
+    "retrieved_documents": [
+      {
+        "rank": 1,
+        "document_id": "metric_active_customers",
+        "document_type": "metric",
+        "title": "Active Customers",
+        "source_file": "knowledge/metrics/active_customers.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "subscriptions",
+        "version": 1,
+        "score": 0.833333,
+        "score_type": "rrf",
+        "excerpt": "Metric: Active Customers (id: active_customers, version: 1)\nOwner: Finance | Source table: customer_snapshot | Date column: snapshot_date\nDescription: Distinct external customers with an active paid subscription on the final day of the reporting month. Excludes free plan users, active free trials, past_due subscriptions, and internal NovaMetrics QA/employee ...",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 2,
+        "document_id": "metric_monthly_active_users",
+        "document_type": "metric",
+        "title": "Monthly Active Users (MAU)",
+        "source_file": "knowledge/metrics/monthly_active_users.yml",
+        "verified": true,
+        "status": "active",
+        "team": "product",
+        "domain": "engagement",
+        "version": 1,
+        "score": 0.7,
+        "score_type": "rrf",
+        "excerpt": "Metric: Monthly Active Users (MAU) (id: monthly_active_users, version: 1)\nOwner: Product | Source table: customer_activity | Date column: event_date\nDescription: Distinct external customer accounts (across all plan tiers including Free and Paid) that performed at least one qualifying product engagement event during the calendar month. Excludes passive login ...",
+        "sql": null,
+        "referenced_tables": [
+          "customer_activity",
+          "customers"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 3,
+        "document_id": "note_churn_timing",
+        "document_type": "schema",
+        "title": "Retention Rule: Churn Timing Attribution",
+        "source_file": "knowledge/schemas/note_churn_timing.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "retention",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Retention Rule: Churn Timing Attribution\nTables: customer_snapshot\nDescription: A customer who cancels on October 12, 2026 is active in the 2026-09-30 snapshot and canceled in the 2026-10-31 snapshot, so they count as October 2026 Customer Churn.",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 4,
+        "document_id": "schema_customer_snapshot",
+        "document_type": "schema",
+        "title": "Table Schema: customer_snapshot",
+        "source_file": "knowledge/schemas/customer_snapshot.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "subscriptions",
+        "version": 1,
+        "score": 0.666667,
+        "score_type": "rrf",
+        "excerpt": "Table Schema: customer_snapshot\nTables: customer_snapshot\nDescription: Authoritative monthly month-end snapshot of every customer's subscription state from 2025-01-31 through 2026-12-31. Primary source of truth for Active Customers, MRR, ARR, ARPPC, Customer Churn, and Customer Retention.\nColumns:\n- snapshot_date (DATE): Month-end date (e.g. 2026-11-30)\n- cu...",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 5,
+        "document_id": "vq_active_customers_sep_2026",
+        "document_type": "verified_sql",
+        "title": "Active Customers for September 2026",
+        "source_file": "knowledge/queries/active_customers_sep_2026.sql",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "subscriptions",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Verified SQL Example: Active Customers for September 2026\nQuestion: How many active customers did NovaMetrics have at the end of September 2026?\nDescription: Official Finance active paid external customer count using month-end customer_snapshot.\nReferenced Metrics: active_customers | Tables: customer_snapshot\nSQL:\nSELECT COUNT(DISTINCT customer_id) AS active...",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS active_customers\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-09-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE;",
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 6,
+        "document_id": "vq_api_active_customers_sep_2026",
+        "document_type": "verified_sql",
+        "title": "API Active Customers (September 2026)",
+        "source_file": "knowledge/queries/api_active_customers_sep_2026.sql",
+        "verified": true,
+        "status": "active",
+        "team": "product",
+        "domain": "engagement",
+        "version": 1,
+        "score": 0.666667,
+        "score_type": "rrf",
+        "excerpt": "Verified SQL Example: API Active Customers (September 2026)\nQuestion: How many external customers made API calls in September 2026?\nDescription: Distinct external customers with event_type = 'api_call' in customer_activity.\nReferenced Metrics: api_active_customers | Tables: customer_activity, customers\nSQL:\nSELECT COUNT(DISTINCT ca.customer_id) AS api_active...",
+        "sql": "SELECT COUNT(DISTINCT ca.customer_id) AS api_active_customers\nFROM customer_activity ca\nJOIN customers c ON ca.customer_id = c.customer_id\nWHERE c.is_internal = FALSE\n  AND ca.event_type = 'api_call'\n  AND ca.event_date BETWEEN DATE '2026-09-01' AND DATE '2026-09-30';",
+        "referenced_tables": [
+          "customer_activity",
+          "customers"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      }
+    ],
+    "verified_sql_count": 2,
+    "ground_truth_match": true,
+    "ground_truth_value": 6684,
+    "error": null
+  },
+  "numeric_difference": 5602.0,
+  "difference_summary": "Both queries executed cleanly against DuckDB, but returned different answers (difference: 5,602.00). Standard schema-only SQL queried [customer_activity], whereas MetricMind queried [customer_snapshot] using retrieved definitions (metric_active_customers, schema_customer_snapshot).",
+  "ground_truth_available": true,
+  "ground_truth_value": 6684,
+  "ground_truth_explanation": "Official Finance definition requires month-end customer_snapshot (2026-11-30) with active paid subscription and is_internal = FALSE."
+}

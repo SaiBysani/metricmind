@@ -11,6 +11,9 @@ from metricmind.schemas import KnowledgeDocument
 
 def get_qdrant_client() -> QdrantClient:
     settings = get_settings()
+    # Qdrant Cloud requires an API key; local Docker / binary Qdrant runs without one.
+    if settings.qdrant_api_key:
+        return QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key, timeout=15.0)
     return QdrantClient(url=settings.qdrant_url, timeout=15.0)
 
 

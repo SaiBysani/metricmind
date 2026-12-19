@@ -195,6 +195,48 @@ make reset      # Restore v1 active_customers, re-seed DuckDB, recreate Qdrant i
 
 ---
 
+## Cloud Deployment (Qdrant Cloud + Railway / Render)
+
+The included multi-stage `Dockerfile` builds the React frontend, installs the Python backend, pre-downloads the FastEmbed models, and serves the API + UI from one container. On startup, the FastAPI lifespan **auto-bootstraps in the background**: it generates `data/novametrics.duckdb` if missing and creates + indexes the `metricmind_knowledge` Qdrant collection if it does not exist or is empty. If Qdrant is temporarily unreachable, startup still succeeds, `/api/health` keeps responding, the failure is logged, and indexing is retried (then `POST /api/knowledge/sync` can re-run it). Bootstrap progress is reported under `bootstrap` in `/api/health`.
+
+### 1. Create a Qdrant Cloud cluster
+1. Create a free cluster at [cloud.qdrant.io](https://cloud.qdrant.io).
+2. Copy the cluster URL (for example `https://<cluster-id>.<region>.aws.cloud.qdrant.io:6333`) and create a **Database API key**.
+
+### 2. Deploy the container
+
+**Railway**
+1. New Project → Deploy from GitHub repo → select this repository. `railway.json` selects the Dockerfile builder and sets the health check to `/api/health`.
+2. Add the environment variables below under Variables.
+
+**Render**
+1. New → Blueprint → select this repository. `render.yaml` defines a Docker web service with `healthCheckPath: /api/health`.
+2. Fill in the `sync: false` variables when prompted (`OPENAI_API_KEY`, `QDRANT_URL`, `QDRANT_API_KEY`).
+
+### Environment variables
+
+| Variable | Required | Purpose |
+| :--- | :---: | :--- |
+| `QDRANT_URL` | Yes (cloud) | Qdrant Cloud cluster URL including `:6333` |
+| `QDRANT_API_KEY` | Yes (cloud) | Qdrant Cloud Database API key (omit for local Qdrant) |
+| `OPENAI_API_KEY` | Optional | Enables live SQL generation; without it the app runs in retrieval-only mode and the Replay dropdown serves the recorded demo runs |
+| `LLM_MODEL` | Optional | Defaults to `gpt-4o-mini` |
+| `LLM_BASE_URL` | Optional | Defaults to `https://api.openai.com/v1` (any OpenAI-compatible endpoint) |
+| `QDRANT_COLLECTION` | Optional | Defaults to `metricmind_knowledge` |
+| `METRICMIND_AUTO_BOOTSTRAP` | Optional | Defaults to `true`; set `false` to skip startup generation/indexing |
+
+`PORT` is injected by Railway / Render; the container binds `0.0.0.0:${PORT:-8000}`.
+
+Notes: container filesystems are ephemeral, so Knowledge Studio edits and newly saved replays reset on redeploy (the 5 recorded demo replays in `data/replays/` ship with the repo and image). Knowledge Studio edits apply inside the running container only.
+
+### Build and run the image locally
+```bash
+docker build -t metricmind .
+docker run --rm -p 8000:8000 -e QDRANT_URL=http://host.docker.internal:6333 -e OPENAI_API_KEY metricmind
+```
+
+---
+
 ## Project Structure
 
 ```text

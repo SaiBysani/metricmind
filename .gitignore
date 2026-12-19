@@ -22,7 +22,7 @@ data/qdrant_storage/
 data/qdrant.log
 data/*.duckdb
 data/*.duckdb.wal
-data/replays/*.json
+!data/replays/*.json
 
 # OS / IDE
 .DS_Store

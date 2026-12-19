@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 from fastapi import FastAPI, HTTPException
@@ -10,6 +12,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from metricmind.analyst import compare_analysts, list_replay_runs, load_replay_run
+from metricmind.bootstrap import get_bootstrap_state, start_bootstrap_in_background
 from metricmind.config import get_settings
 from metricmind.database import get_table_row_counts
 from metricmind.embeddings import get_embedding_service
@@ -39,7 +42,19 @@ from metricmind.schemas import (
 )
 from metricmind.sync import restore_active_customers_v1, sync_knowledge
 
+logging.basicConfig(level=logging.INFO, format="%(levelname)s [%(name)s] %(message)s")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # Generates DuckDB if missing and indexes Qdrant if the collection is missing/empty.
+    # Runs in the background and never raises, so startup is not blocked by Qdrant.
+    start_bootstrap_in_background()
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="MetricMind API",
     description="Business-aware AI analytics powered by Qdrant hybrid retrieval",
     version="0.1.0",
@@ -106,6 +121,7 @@ def health_check() -> dict[str, Any]:
         "llm_configured": settings.llm_configured,
         "llm_model": settings.llm_model if settings.llm_configured else "Not configured",
         "knowledge_version": k_ver,
+        "bootstrap": get_bootstrap_state(),
         "active_verified_docs": sum(1 for d in docs if d.verified and d.status == "active"),
         "stale_docs": len(invalidated),
     }

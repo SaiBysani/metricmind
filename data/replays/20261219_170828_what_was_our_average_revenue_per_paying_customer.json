@@ -1,0 +1,250 @@
+{
+  "question": "What was our average revenue per paying customer in November 2026?",
+  "timestamp": "2026-12-19T17:08:28.611209+00:00",
+  "model": "gpt-4o-mini",
+  "knowledge_version": "e8f15abcabac",
+  "is_replay": false,
+  "replay_warning": null,
+  "standard": {
+    "arm": "standard",
+    "label": "Standard AI Analyst (Schema-Only)",
+    "llm_available": true,
+    "sql": "WITH paying_customers AS (SELECT DISTINCT customer_id FROM customer_snapshot WHERE snapshot_date = '2026-11-30' AND is_paid_plan = TRUE), revenue_data AS (SELECT SUM(net_recognized_amount) AS total_revenue FROM finance_revenue WHERE revenue_month = '2026-11-01' AND customer_id IN (SELECT customer_id FROM paying_customers)) SELECT total_revenue / COUNT(customer_id) AS average_revenue_per_paying_customer FROM paying_customers;",
+    "explanation": "This query calculates the average revenue per paying customer for November 2026 by first identifying paying customers from the customer_snapshot table and then summing their recognized revenue from the finance_revenue table for that month.",
+    "assumptions": [
+      "The snapshot date for customer status is the last day of November 2026.",
+      "Only customers with a paid plan are considered paying customers.",
+      "Revenue is recognized in the finance_revenue table for the month of November 2026."
+    ],
+    "referenced_tables": [
+      "customer_snapshot",
+      "finance_revenue"
+    ],
+    "cited_document_ids": [],
+    "validated_citations": [],
+    "needs_clarification": false,
+    "clarification_question": null,
+    "safety_passed": true,
+    "safety_error": null,
+    "execution": {
+      "success": false,
+      "columns": [],
+      "rows": [],
+      "row_count": 0,
+      "truncated": false,
+      "primary_value": null,
+      "formatted_answer": "",
+      "execution_time_ms": 0.96,
+      "error": "Binder Error: Referenced column \"total_revenue\" not found in FROM clause!\nCandidate bindings: \"customer_id\"\n\nLINE 1: ...r_id IN (SELECT customer_id FROM paying_customers)) SELECT total_revenue / COUNT(customer_id) AS average_revenue_per_p...\n                                                                      ^^^^^^^^^^^^^"
+    },
+    "retrieval_method": null,
+    "retrieval_latency_ms": 0.0,
+    "generation_latency_ms": 3969.39,
+    "total_latency_ms": 4013.89,
+    "input_tokens": 1067,
+    "output_tokens": 258,
+    "retrieved_documents": [],
+    "verified_sql_count": 0,
+    "ground_truth_match": null,
+    "ground_truth_value": 187.08,
+    "error": null
+  },
+  "metricmind": {
+    "arm": "metricmind",
+    "label": "MetricMind (Qdrant Hybrid RRF)",
+    "llm_available": true,
+    "sql": "SELECT ROUND(SUM(mrr_usd) / COUNT(DISTINCT customer_id), 2) AS arppc_usd\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-11-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE;",
+    "explanation": "This query calculates the average revenue per paying customer by summing the monthly recurring revenue (MRR) for active paid external customers at the end of November 2026 and dividing it by the count of those customers.",
+    "assumptions": [
+      "The reporting period is strictly November 2026.",
+      "Only active paid external customers are considered."
+    ],
+    "referenced_tables": [
+      "customer_snapshot"
+    ],
+    "cited_document_ids": [
+      "metric_average_revenue_per_paying_customer",
+      "metric_active_customers",
+      "note_arppc_vs_arpa"
+    ],
+    "validated_citations": [
+      "metric_average_revenue_per_paying_customer",
+      "metric_active_customers",
+      "note_arppc_vs_arpa"
+    ],
+    "needs_clarification": false,
+    "clarification_question": null,
+    "safety_passed": true,
+    "safety_error": null,
+    "execution": {
+      "success": true,
+      "columns": [
+        "arppc_usd"
+      ],
+      "rows": [
+        [
+          187.08
+        ]
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "primary_value": 187.08,
+      "formatted_answer": "$187.08",
+      "execution_time_ms": 5.04,
+      "error": null
+    },
+    "retrieval_method": "qdrant_hybrid_rrf_type_balanced",
+    "retrieval_latency_ms": 114.75,
+    "generation_latency_ms": 3497.05,
+    "total_latency_ms": 3660.38,
+    "input_tokens": 1994,
+    "output_tokens": 225,
+    "retrieved_documents": [
+      {
+        "rank": 1,
+        "document_id": "metric_average_revenue_per_paying_customer",
+        "document_type": "metric",
+        "title": "Average Revenue Per Paying Customer (ARPPC / ARPU)",
+        "source_file": "knowledge/metrics/average_revenue_per_paying_customer.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "revenue",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Metric: Average Revenue Per Paying Customer (ARPPC / ARPU) (id: average_revenue_per_paying_customer, version: 1)\nOwner: Finance | Source table: customer_snapshot | Date column: snapshot_date\nDescription: Average monthly recurring revenue per active paid external customer at month-end (MRR divided by Active Customers). Excludes Free tier, trials, past_due, an...",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 2,
+        "document_id": "metric_active_customers",
+        "document_type": "metric",
+        "title": "Active Customers",
+        "source_file": "knowledge/metrics/active_customers.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "subscriptions",
+        "version": 1,
+        "score": 0.444444,
+        "score_type": "rrf",
+        "excerpt": "Metric: Active Customers (id: active_customers, version: 1)\nOwner: Finance | Source table: customer_snapshot | Date column: snapshot_date\nDescription: Distinct external customers with an active paid subscription on the final day of the reporting month. Excludes free plan users, active free trials, past_due subscriptions, and internal NovaMetrics QA/employee ...",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 3,
+        "document_id": "note_arppc_vs_arpa",
+        "document_type": "schema",
+        "title": "Finance Guide: ARPPC Terminology",
+        "source_file": "knowledge/schemas/note_arppc_vs_arpa.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "revenue",
+        "version": 1,
+        "score": 0.583333,
+        "score_type": "rrf",
+        "excerpt": "Finance Guide: ARPPC Terminology\nTables: customer_snapshot\nDescription: At NovaMetrics, ARPPC (Average Revenue Per Paying Customer) and ARPU both refer to month-end MRR divided by Active Paid External Customers in customer_snapshot.",
+        "sql": null,
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 4,
+        "document_id": "glossary_annual_vs_monthly",
+        "document_type": "schema",
+        "title": "Billing Guide: Annual vs Monthly Billing Cycles",
+        "source_file": "knowledge/schemas/glossary_annual_vs_monthly.yml",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "billing",
+        "version": 1,
+        "score": 0.533333,
+        "score_type": "rrf",
+        "excerpt": "Billing Guide: Annual vs Monthly Billing Cycles\nTables: subscriptions, payments, finance_revenue, customer_snapshot\nDescription: Annual subscribers are billed 10x monthly price once per year in payments, but their monthly MRR is recognized smoothly every month in customer_snapshot.mrr_usd and finance_revenue.recognized_amount.",
+        "sql": null,
+        "referenced_tables": [
+          "subscriptions",
+          "payments",
+          "finance_revenue",
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 5,
+        "document_id": "vq_arppc_sep_2026",
+        "document_type": "verified_sql",
+        "title": "Average Revenue Per Paying Customer (ARPPC) for September 2026",
+        "source_file": "knowledge/queries/arppc_sep_2026.sql",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "revenue",
+        "version": 1,
+        "score": 1.0,
+        "score_type": "rrf",
+        "excerpt": "Verified SQL Example: Average Revenue Per Paying Customer (ARPPC) for September 2026\nQuestion: What was our average revenue per paying customer in September 2026?\nDescription: Month-end MRR divided by Active Paid External Customers in customer_snapshot.\nReferenced Metrics: average_revenue_per_paying_customer | Tables: customer_snapshot\nSQL:\nSELECT ROUND(SUM(...",
+        "sql": "SELECT ROUND(SUM(mrr_usd) / COUNT(DISTINCT customer_id), 2) AS arppc_usd\nFROM customer_snapshot\nWHERE snapshot_date = DATE '2026-09-30'\n  AND subscription_status = 'active'\n  AND is_paid_plan = TRUE\n  AND is_internal = FALSE;",
+        "referenced_tables": [
+          "customer_snapshot"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      },
+      {
+        "rank": 6,
+        "document_id": "vq_paying_customers_sep_2026",
+        "document_type": "verified_sql",
+        "title": "Paying Customers Transacting in September 2026",
+        "source_file": "knowledge/queries/paying_customers_sep_2026.sql",
+        "verified": true,
+        "status": "active",
+        "team": "finance",
+        "domain": "billing",
+        "version": 1,
+        "score": 0.583333,
+        "score_type": "rrf",
+        "excerpt": "Verified SQL Example: Paying Customers Transacting in September 2026\nQuestion: How many external customers had a succeeded payment in September 2026?\nDescription: Distinct external customers with succeeded gross_amount > 0 payments.\nReferenced Metrics: paying_customers | Tables: payments, customers\nSQL:\nSELECT COUNT(DISTINCT p.customer_id) AS paying_customer...",
+        "sql": "SELECT COUNT(DISTINCT p.customer_id) AS paying_customers\nFROM payments p\nJOIN customers c ON p.customer_id = c.customer_id\nWHERE p.payment_status = 'succeeded'\n  AND p.gross_amount > 0\n  AND c.is_internal = FALSE\n  AND p.payment_date BETWEEN DATE '2026-09-01' AND DATE '2026-09-30';",
+        "referenced_tables": [
+          "payments",
+          "customers"
+        ],
+        "dense_rank": null,
+        "sparse_rank": null,
+        "in_both_dense_and_sparse": false
+      }
+    ],
+    "verified_sql_count": 2,
+    "ground_truth_match": true,
+    "ground_truth_value": 187.08,
+    "error": null
+  },
+  "numeric_difference": null,
+  "difference_summary": "MetricMind executed successfully while the schema-only baseline encountered an execution or validation error.",
+  "ground_truth_available": true,
+  "ground_truth_value": 187.08,
+  "ground_truth_explanation": "Official ARPPC is month-end MRR divided by active paid external customers in customer_snapshot."
+}
