@@ -56,22 +56,37 @@ export function WhyAnswersDiffer({ result }: { result: CompareResponse }) {
       </div>
 
       <div className={`rounded-lg border px-3 py-2 text-sm text-slate-100 ${CASE_TONE[w.case] || CASE_TONE.G}`}>
-        <span className="mr-2 rounded bg-canvas/60 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">Case {w.case}</span>
         {w.headline}
-        {w.summary && w.summary !== w.headline && <p className="mt-1 text-xs text-slate-300">{w.summary}</p>}
+        {w.summary && w.summary !== w.headline && <p className="mt-1 text-xs text-slate-300 break-words">{w.summary}</p>}
       </div>
 
       {/* Answers and difference */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <div className="rounded-lg border border-border bg-canvas/60 p-3">
           <div className="text-[11px] uppercase tracking-wider text-slate-500">Standard</div>
-          <div className="mt-1 font-mono text-lg font-semibold text-white">{w.standard_answer ?? "—"}</div>
-          <div className="text-[11px] text-slate-400">{result.standard.outcome?.status ?? ""}</div>
+          <div className="mt-1 font-mono text-lg font-semibold text-white">{w.standard_answer ?? "N/A"}</div>
+          <div className="text-[11px] text-slate-400 break-words">{result.standard.outcome?.status ?? "N/A"}</div>
+          {result.standard.outcome?.match_type === "TOLERANCE_MATCH" && result.standard.outcome?.match_evaluation && (
+            <div className="mt-0.5 font-mono text-[10px] text-amber-300 break-words">
+              Within tolerance (diff {String(result.standard.outcome.match_evaluation.absolute_diff)}, {result.standard.outcome.match_evaluation.tolerance_rule})
+            </div>
+          )}
+          {result.standard.outcome?.match_type === "SEMANTIC_MISMATCH" && (
+            <div className="mt-0.5 font-mono text-[10px] text-rose-300 break-words">Semantic / population mismatch</div>
+          )}
         </div>
         <div className="rounded-lg border border-qdrant/30 bg-canvas/60 p-3">
           <div className="text-[11px] uppercase tracking-wider text-slate-500">MetricMind</div>
-          <div className="mt-1 font-mono text-lg font-semibold text-white">{w.metricmind_answer ?? "—"}</div>
-          <div className="text-[11px] text-slate-400">{result.metricmind.outcome?.status ?? ""}</div>
+          <div className="mt-1 font-mono text-lg font-semibold text-white">{w.metricmind_answer ?? "N/A"}</div>
+          <div className="text-[11px] text-slate-400 break-words">{result.metricmind.outcome?.status ?? "N/A"}</div>
+          {result.metricmind.outcome?.match_type === "TOLERANCE_MATCH" && result.metricmind.outcome?.match_evaluation && (
+            <div className="mt-0.5 font-mono text-[10px] text-amber-300 break-words">
+              Within tolerance (diff {String(result.metricmind.outcome.match_evaluation.absolute_diff)}, {result.metricmind.outcome.match_evaluation.tolerance_rule})
+            </div>
+          )}
+          {result.metricmind.outcome?.match_type === "SEMANTIC_MISMATCH" && (
+            <div className="mt-0.5 font-mono text-[10px] text-rose-300 break-words">Semantic / population mismatch</div>
+          )}
         </div>
         <div className="rounded-lg border border-border bg-canvas/60 p-3">
           <div className="text-[11px] uppercase tracking-wider text-slate-500">Absolute difference</div>

@@ -31,7 +31,9 @@ from metricmind.retrieval import retrieve_for_analyst, search_dense, search_hybr
 from metricmind.retrieval_queries import plan_retrieval_queries
 from metricmind.schemas import RetrievalFilter
 from metricmind.sql_executor import execute_validated_sql
-from metricmind.temporal_context import build_temporal_context_prompt, get_temporal_coverage
+from metricmind.business_rules import detect_metric
+from metricmind.formatting import detect_unit
+from metricmind.temporal_context import build_temporal_context_prompt, get_temporal_coverage, validate_reporting_period
 
 EVAL_VERSION = "v2_corrected"
 
@@ -54,6 +56,12 @@ RETRIEVAL_CONDITIONS = {"C_bm25", "D_dense", "E_hybrid", "F_hybrid_with_sql", "G
 
 def v2_dir() -> Path:
     d = get_settings().evaluation_dir / "results" / "v2_corrected"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def v2_1_dir() -> Path:
+    d = get_settings().evaluation_dir / "results" / "v2_1"
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -142,15 +150,19 @@ def call_llm_with_retries(prompt: str, max_attempts: int = 3) -> tuple[Any | Non
     return None, last_err, max_attempts, round((time.perf_counter() - t0) * 1000.0, 2)
 
 
-def run_arm_once(cond: str, question: str, physical_schema: str, temporal_context: str,
-                 ground_truth_available: bool, ground_truth_value: Any, full_docs: list[Any] | None = None) -> dict[str, Any]:
+def run_arm_once(cond: str, question: str, physical_schema: str, temporal_context: str | None,
+                 ground_truth_available: bool, ground_truth_value: Any, full_docs: list[Any] | None = None,
+                 *, metric: dict[str, Any] | None = None, unit: str | None = None) -> dict[str, Any]:
     hits, ret_ms, plan, retrieval_error = retrieve_for_condition(cond, question)
     qu = normalize_query(question)
+    tv = validate_reporting_period(question)
+    per_q_temporal_context = build_temporal_context_prompt(validation=tv)
     exec_ms = 0.0
     row: dict[str, Any] = {
         "condition": cond,
         "question": question,
         "reporting_period": qu.get("reporting_period"),
+        "temporal_validation": tv,
         "metric_retrieval_query": plan["metric_query"] if plan else None,
         "retrieved_ids": [h.document_id for h in hits],
         "retrieved_documents": [
@@ -159,8 +171,30 @@ def run_arm_once(cond: str, question: str, physical_schema: str, temporal_contex
         ],
         "retrieval_latency_ms": ret_ms,
     }
+    if tv.get("requested_period_supported") is False:
+        req_p = tv.get("requested_period") or "the requested period"
+        cq = (
+            f"The requested reporting period ({req_p}) is outside the available dataset "
+            f"coverage ({tv['dataset_start']} through {tv['dataset_end']}). Please specify a reporting period within that range."
+        )
+        outcome = classify_outcome(
+            needs_clarification=True,
+            clarification_question=cq,
+            ground_truth_available=ground_truth_available,
+            ground_truth_value=ground_truth_value,
+            unit=unit,
+            metric=metric,
+        )
+        row.update(
+            outcome=outcome, sql="", explanation=tv.get("reason", cq), assumptions=[],
+            needs_clarification=True, clarification_question=cq,
+            input_tokens=0, output_tokens=0, generation_latency_ms=0.0, sql_execution_latency_ms=0.0,
+            total_latency_ms=ret_ms, attempts=0, cited_document_ids=[], validated_citations=[], invalid_citations=[],
+            execution=None,
+        )
+        return row
     if retrieval_error:
-        outcome = classify_outcome(retrieval_error=retrieval_error, ground_truth_available=ground_truth_available, ground_truth_value=ground_truth_value)
+        outcome = classify_outcome(retrieval_error=retrieval_error, ground_truth_available=ground_truth_available, ground_truth_value=ground_truth_value, unit=unit, metric=metric)
         row.update(outcome=outcome, sql="", input_tokens=0, output_tokens=0, generation_latency_ms=0.0, sql_execution_latency_ms=0.0,
                    total_latency_ms=ret_ms, attempts=0, cited_document_ids=[], validated_citations=[])
         return row
@@ -170,7 +204,7 @@ def run_arm_once(cond: str, question: str, physical_schema: str, temporal_contex
         physical_schema=physical_schema,
         retrieved_hits=hits if hits else None,
         full_context_docs=full_docs if CONDITIONS[cond]["retrieval"] == "full" else None,
-        temporal_context=temporal_context,
+        temporal_context=per_q_temporal_context,
         reporting_period=qu.get("reporting_period"),
     )
     res, err, attempts, gen_ms = call_llm_with_retries(prompt)
@@ -198,6 +232,8 @@ def run_arm_once(cond: str, question: str, physical_schema: str, temporal_contex
         execution=execution,
         ground_truth_available=ground_truth_available,
         ground_truth_value=ground_truth_value,
+        unit=unit,
+        metric=metric,
     )
     retrieved_ids = {h.document_id for h in hits}
     if CONDITIONS[cond]["retrieval"] == "full" and full_docs:
@@ -230,7 +266,11 @@ def run_arm_once(cond: str, question: str, physical_schema: str, temporal_contex
 def summarize_condition(cond: str, rows: list[dict[str, Any]], questions_by_id: dict[str, dict[str, Any]]) -> dict[str, Any]:
     n = len(rows)
     st = [r["outcome"]["status"] for r in rows]
+    mt = [r["outcome"].get("match_type") for r in rows]
     correct = st.count("CORRECT")
+    exact_matches = mt.count("EXACT_MATCH")
+    tolerance_matches = mt.count("TOLERANCE_MATCH")
+    semantic_mismatches = mt.count("SEMANTIC_MISMATCH")
     incorrect = st.count("INCORRECT")
     clar = st.count("CLARIFICATION_REQUESTED")
     gen_err = st.count("GENERATION_ERROR")
@@ -263,6 +303,10 @@ def summarize_condition(cond: str, rows: list[dict[str, Any]], questions_by_id: 
         "questions": n,
         "status_counts": {s: st.count(s) for s in sorted(set(st))},
         "end_to_end_accuracy": _pct(correct, n),
+        "exact_match_accuracy": _pct(exact_matches, n),
+        "exact_match_count": exact_matches,
+        "tolerance_match_count": tolerance_matches,
+        "semantic_mismatch_count": semantic_mismatches,
         "sql_generation_rate": _pct(sql_generated, n),
         "sql_execution_coverage": _pct(executed, n),
         "conditional_execution_success": _pct(executed, attempted),
@@ -307,27 +351,38 @@ def _failure_type(row: dict[str, Any], expected: list[str]) -> str:
     return s.lower()
 
 
-def run_llm_benchmark_v2(questions: list[dict[str, Any]], conditions: list[str], tag: str, resume: bool = True) -> dict[str, Any]:
+def run_llm_benchmark_v2(questions: list[dict[str, Any]], conditions: list[str], tag: str, resume: bool = True, out_dir: Path | None = None) -> dict[str, Any]:
     settings = get_settings()
     physical_schema = get_physical_schema_prompt()
-    temporal_context = build_temporal_context_prompt()
     full_docs = _full_context_docs()
-    ckpt_path = v2_dir() / f"checkpoint_{tag}.json"
+    target_dir = out_dir or v2_dir()
+    target_dir.mkdir(parents=True, exist_ok=True)
+    ckpt_path = target_dir / f"checkpoint_{tag}.json"
     done: dict[str, dict[str, Any]] = {}
     if resume and ckpt_path.exists():
         done = json.loads(ckpt_path.read_text())
 
     gt: dict[str, Any] = {}
+    gt_units: dict[str, str] = {}
     for q in questions:
         _, _, res = execute_validated_sql(q["ground_truth_sql"])
         gt[q["eval_id"]] = res.primary_value if res.success else None
+        m = detect_metric(q["question"], 1)
+        u = detect_unit(list(res.columns) if res.success else [], m["metric_id"] if m else None)
+        if u == "number" and res.success and isinstance(res.primary_value, int):
+            u = "count"
+        gt_units[q["eval_id"]] = u
 
     for cond in conditions:
         for q in questions:
             key = f"{cond}|{q['eval_id']}"
             if key in done and done[key]["outcome"]["status"] != "GENERATION_ERROR":
                 continue
-            row = run_arm_once(cond, q["question"], physical_schema, temporal_context, True, gt[q["eval_id"]], full_docs)
+            m = detect_metric(q["question"], 1)
+            row = run_arm_once(
+                cond, q["question"], physical_schema, None, True, gt[q["eval_id"]], full_docs,
+                metric=m, unit=gt_units[q["eval_id"]],
+            )
             row["eval_id"] = q["eval_id"]
             row["category"] = q["category"]
             row["difficulty"] = q.get("difficulty")

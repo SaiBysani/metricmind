@@ -15,6 +15,8 @@ export interface HealthStatus {
   stale_docs: number;
   admin_protection_enabled?: boolean;
   read_only_public?: boolean;
+  demo_write_enabled?: boolean;
+  compare_rate_limit_per_min?: number;
   query_normalization_enabled?: boolean;
 }
 
@@ -183,6 +185,8 @@ export type OutcomeStatus =
 
 export interface Outcome {
   status: OutcomeStatus;
+  match_type?: string;
+  match_evaluation?: { absolute_diff?: number | null; accepted_tolerance?: number | null; tolerance_rule?: string; reason?: string } | null;
   sql_generated: boolean;
   validation_attempted: boolean;
   execution_attempted: boolean;

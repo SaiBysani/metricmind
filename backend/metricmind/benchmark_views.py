@@ -1,4 +1,7 @@
-"""Assemble the Benchmark Lab V2 view from saved result files (no LLM calls)."""
+"""Assemble the Benchmark Lab view from saved result files (no LLM calls).
+
+Preserves V1 original, V2 corrected, and V2.1 artifacts separately without overwriting any prior run.
+"""
 
 from __future__ import annotations
 
@@ -61,11 +64,22 @@ def _v1_view() -> dict[str, Any] | None:
 
 def build_v2_view() -> dict[str, Any]:
     settings = get_settings()
-    d = settings.evaluation_dir / "results" / "v2_corrected"
-    full, full_name = _latest(d, "benchmark_v2_full_*.json")
-    retr, retr_name = _latest(d, "retrieval_v2_*.json")
-    temporal, temporal_name = _latest(d, "temporal_robustness_*.json")
-    unsupported, unsup_name = _latest(d, "unsupported_abstention_*.json")
+    d_v2 = settings.evaluation_dir / "results" / "v2_corrected"
+    d_v2_1 = settings.evaluation_dir / "results" / "v2_1"
+    v2_1_full, v2_1_name = _latest(d_v2_1, "benchmark_v2_1_full_*.json")
+    v2_full, v2_name = _latest(d_v2, "benchmark_v2_full_*.json")
+    retr, retr_name = _latest(d_v2, "retrieval_v2_*.json")
+    temporal, temporal_name = _latest(d_v2, "temporal_robustness_*.json")
+    unsupported, unsup_name = _latest(d_v2, "unsupported_abstention_*.json")
+
+    primary = v2_1_full or v2_full
+    primary_file = (
+        f"evaluation/results/v2_1/{v2_1_name}"
+        if v2_1_full
+        else (f"evaluation/results/v2_corrected/{v2_name}" if v2_name else None)
+    )
+    latest_version = "v2.1" if v2_1_full else "v2"
+
     if temporal:
         temporal = {k: v for k, v in temporal.items() if k != "per_query"} | {
             "per_query_sample": [
@@ -77,9 +91,12 @@ def build_v2_view() -> dict[str, Any]:
     if retr:
         retr = {k: v for k, v in retr.items() if k != "per_question"}
     return {
-        "available": full is not None,
-        "v2": full,
-        "v2_file": f"evaluation/results/v2_corrected/{full_name}" if full_name else None,
+        "available": primary is not None,
+        "latest_version": latest_version,
+        "v2": primary,
+        "v2_file": primary_file,
+        "v2_archived": v2_full if v2_1_full else None,
+        "v2_archived_file": f"evaluation/results/v2_corrected/{v2_name}" if (v2_1_full and v2_name) else None,
         "v1_original": _v1_view(),
         "retrieval_v2": retr,
         "retrieval_file": retr_name,

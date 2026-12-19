@@ -70,13 +70,32 @@ class Settings(BaseModel):
 
     # Public demo safeguards
     @property
+    def is_render_deployment(self) -> bool:
+        return os.getenv("RENDER", "").strip().lower() in ("1", "true", "yes", "on")
+
+    @property
     def admin_token(self) -> str | None:
         tok = os.getenv("METRICMIND_ADMIN_TOKEN")
         return tok.strip() if tok and tok.strip() else None
 
     @property
     def read_only_public(self) -> bool:
-        return os.getenv("METRICMIND_READ_ONLY_PUBLIC", "false").strip().lower() in ("1", "true", "yes", "on")
+        raw = os.getenv("METRICMIND_READ_ONLY_PUBLIC")
+        if raw is not None and raw.strip() != "":
+            return raw.strip().lower() in ("1", "true", "yes", "on")
+        # Safe-by-default on Render public deployments unless explicitly overridden.
+        return self.is_render_deployment
+
+    @property
+    def compare_rate_limit_per_min(self) -> int:
+        raw = os.getenv("METRICMIND_COMPARE_RATE_LIMIT_PER_MIN")
+        if raw is not None and raw.strip() != "":
+            try:
+                return max(0, int(raw.strip()))
+            except ValueError:
+                return 0
+        # Default 20 req/min per IP on public/Render deployments; disabled locally.
+        return 20 if (self.is_render_deployment or self.read_only_public) else 0
 
     # Retrieval defaults
     dense_candidate_limit: int = 20

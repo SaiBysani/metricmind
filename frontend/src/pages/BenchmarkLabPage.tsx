@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { BarChart3, Play, Loader2, AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
-import { api } from "../services/api";
+import { BarChart3, Play, Loader2, AlertTriangle, CheckCircle2, XCircle, ChevronDown, ChevronRight, Lock } from "lucide-react";
+import { api, getAdminToken } from "../services/api";
 import { BenchmarkV2Panel } from "../components/BenchmarkV2Panel";
 
 export function BenchmarkLabPage() {
@@ -9,10 +9,17 @@ export function BenchmarkLabPage() {
   const [error, setError] = useState<string | null>(null);
   const [selectedArm, setSelectedArm] = useState<string>("F_hybrid_with_sql");
   const [v2View, setV2View] = useState<any>(null);
+  const [showArchivedV1, setShowArchivedV1] = useState(false);
+  const [writesLocked, setWritesLocked] = useState(false);
+  const [readOnlyPublic, setReadOnlyPublic] = useState(false);
 
   useEffect(() => {
     api.getLatestBenchmark().then(setData).catch((e) => setError(e?.message || "Failed to load benchmark."));
     api.getBenchmarkV2().then(setV2View).catch(() => setV2View(null));
+    api.getHealth().then((h: any) => {
+      setReadOnlyPublic(!!h.read_only_public);
+      setWritesLocked(!!h.read_only_public || (!!h.admin_protection_enabled && !getAdminToken()));
+    }).catch(() => {});
   }, []);
 
   const handleRun = async (mode: "retrieval" | "smoke" | "full") => {
@@ -45,29 +52,37 @@ export function BenchmarkLabPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {writesLocked && (
+            <span className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-[11px] text-slate-400">
+              <Lock className="h-3 w-3" /> {readOnlyPublic ? "Public demo (read-only)" : "Presenter token required to run"}
+            </span>
+          )}
           <button
             type="button"
-            disabled={!!running}
+            disabled={!!running || writesLocked}
+            title={writesLocked ? "Disabled in public read-only demo" : "Run local retrieval-only benchmark"}
             onClick={() => handleRun("retrieval")}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-slate-200 hover:border-qdrant/50 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-slate-200 hover:border-qdrant/50 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {running === "retrieval" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5" />}
             Run Retrieval-Only
           </button>
           <button
             type="button"
-            disabled={!!running}
+            disabled={!!running || writesLocked}
+            title={writesLocked ? "Disabled in public read-only demo" : "Run 3-question smoke benchmark"}
             onClick={() => handleRun("smoke")}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-slate-200 hover:border-qdrant/50 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium text-slate-200 hover:border-qdrant/50 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {running === "smoke" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5" />}
             Smoke LLM (3 Qs)
           </button>
           <button
             type="button"
-            disabled={!!running}
+            disabled={!!running || writesLocked}
+            title={writesLocked ? "Disabled in public read-only demo" : "Run full 18-question benchmark matrix"}
             onClick={() => handleRun("full")}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-qdrant px-3.5 py-2 text-xs font-semibold text-white hover:bg-qdrant-light disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-qdrant px-3.5 py-2 text-xs font-semibold text-white hover:bg-qdrant-light disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {running === "full" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <BarChart3 className="h-3.5 w-3.5" />}
             Run Full Matrix (18 Qs)
@@ -75,11 +90,13 @@ export function BenchmarkLabPage() {
         </div>
       </div>
 
-      {data?.disclaimer && (
+      {v2View?.v2 && (
         <div className="rounded-xl border border-border bg-surface/80 px-4 py-2.5 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
-          <span>{data.disclaimer}</span>
-          <span className="font-mono text-[11px] text-slate-500">
-            mode={data.mode} | model={data.config?.model} | seed={data.config?.dataset_seed} | {new Date(data.timestamp).toLocaleString()}
+          <span>
+            Latest verified evaluation ({v2View.latest_version === "v2.1" ? "V2.1" : "V2"}) on synthetic NovaMetrics warehouse. Regression benchmark (18 questions) — not a claim of 100% unseen generalization.
+          </span>
+          <span className="font-mono text-[11px] text-slate-300">
+            model={v2View.v2.model ?? "N/A"} | seed={v2View.v2.dataset_seed ?? "N/A"} | {v2View.v2.timestamp ? new Date(v2View.v2.timestamp).toLocaleString() : "N/A"}
           </span>
         </div>
       )}
@@ -92,7 +109,22 @@ export function BenchmarkLabPage() {
 
       {v2View && <BenchmarkV2Panel view={v2View} />}
 
-      <h2 className="pt-2 text-lg font-semibold text-white">V1 Original Benchmark (preserved)</h2>
+      <div className="rounded-xl border border-border bg-surface/60">
+        <button
+          type="button"
+          onClick={() => setShowArchivedV1((s) => !s)}
+          className="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-slate-200 hover:text-white"
+        >
+          <span className="inline-flex items-center gap-2">
+            {showArchivedV1 ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+            Archived V1 Results (preserved historical baseline)
+          </span>
+          <span className="font-mono text-[11px] font-normal text-slate-500">
+            {data?.timestamp ? new Date(data.timestamp).toLocaleString() : "N/A"} · click to {showArchivedV1 ? "collapse" : "expand"}
+          </span>
+        </button>
+      </div>
+      {showArchivedV1 && (<>
 
       {/* Retrieval Quality Table + Bars */}
       {retrievalRows.length > 0 && (
@@ -249,7 +281,7 @@ export function BenchmarkLabPage() {
                   <tr key={`${r.arm}-${r.eval_id}`}>
                     <td className="py-2 pr-3 text-slate-200">{r.question}</td>
                     <td className="py-2 px-2 font-mono text-[11px] text-slate-400">{r.category}</td>
-                    <td className="py-2 px-2 font-mono text-slate-300">{String(r.actual_value ?? "ERR")}</td>
+                    <td className="py-2 px-2 font-mono text-slate-300">{String(r.actual_value ?? "N/A")}</td>
                     <td className="py-2 px-2 font-mono text-emerald-400">{String(r.ground_truth_value)}</td>
                     <td className="py-2 px-2">
                       {r.correct ? (
@@ -265,6 +297,7 @@ export function BenchmarkLabPage() {
           </div>
         </div>
       )}
+      </>)}
     </div>
   );
 }

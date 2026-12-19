@@ -31,7 +31,7 @@ function pctDisp(p: { display?: string } | null | undefined): string {
   return p?.display ?? "N/A";
 }
 function num(v: any): string {
-  if (v === null || v === undefined) return "—";
+  if (v === null || v === undefined) return "N/A";
   if (typeof v === "number") return Number.isInteger(v) ? v.toLocaleString("en-US") : v.toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
   return String(v);
 }
@@ -166,7 +166,7 @@ export function BenchmarkV2Panel({ view }: { view: any }) {
       {/* Overview header */}
       <div className="rounded-xl border border-qdrant/30 bg-surface p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold text-white">V2 Corrected Evaluation — 8 Conditions (A–H)</h3>
+          <h3 className="text-sm font-semibold text-white">{view?.latest_version === "v2.1" ? "V2.1 Refined Evaluation" : "V2 Corrected Evaluation"} — 8 Conditions (A–H)</h3>
           <span className="font-mono text-[11px] text-slate-500">{view?.v2_file}</span>
         </div>
         <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-slate-400">
@@ -174,7 +174,7 @@ export function BenchmarkV2Panel({ view }: { view: any }) {
           <span>Model: <strong className="text-slate-200">{v2.model}</strong></span>
           <span>Dataset seed: <strong className="text-slate-200">{v2.dataset_seed}</strong></span>
           <span>Knowledge version: <strong className="text-slate-200">{v2.knowledge_state?.knowledge_version}</strong> (active_customers v{v2.knowledge_state?.active_customers_version})</span>
-          <span>Run: <strong className="text-slate-200">{new Date(v2.timestamp).toLocaleString()}</strong></span>
+          <span>Run: <strong className="text-slate-200">{v2.timestamp ? new Date(v2.timestamp).toLocaleString() : "N/A"}</strong></span>
           <span>Eval version: <strong className="text-slate-200">{v2.eval_version}</strong></span>
         </div>
       </div>

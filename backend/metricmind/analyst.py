@@ -9,68 +9,30 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from metricmind.config import get_settings
-from metricmind.database import get_physical_schema_prompt
-from metricmind.knowledge import compute_knowledge_version, load_all_knowledge
-from metricmind.llm import LLMNotConfiguredError, generate_sql_structured
 from metricmind.business_rules import (
     METRIC_DEFINITIONS,
     METRIC_SOURCES,
+    build_comparison_insight,
     check_sql_rules,
-    compare_outcomes,
     detect_metric,
 )
+from metricmind.config import get_settings
+from metricmind.database import get_physical_schema_prompt
 from metricmind.formatting import detect_unit, format_difference, format_value
-from metricmind.outcomes import classify_arm
+from metricmind.knowledge import compute_knowledge_version, load_all_knowledge
+from metricmind.llm import LLMNotConfiguredError, generate_sql_structured
+from metricmind.outcomes import _values_match, classify_arm  # noqa: F401
 from metricmind.prompts import build_user_prompt
 from metricmind.query_normalizer import normalize_query
 from metricmind.retrieval import retrieve_for_analyst
 from metricmind.retrieval_queries import plan_retrieval_queries
-from metricmind.temporal_context import build_temporal_context_prompt, get_temporal_coverage
 from metricmind.schemas import AnalystArmResult, CompareResponse, RetrievalHit
 from metricmind.sql_executor import execute_validated_sql
-
-
-from metricmind.outcomes import _values_match  # noqa: F401  (shared matcher, moved to avoid circular import)
-
-
-def _status_phrase(arm: AnalystArmResult) -> str:
-    o = arm.outcome or {}
-    st = o.get("status", "UNKNOWN")
-    if st == "CLARIFICATION_REQUESTED":
-        cq = o.get("clarification_question")
-        return "requested clarification" + (f' ("{cq}")' if cq else "")
-    if st in ("CORRECT", "INCORRECT", "EXECUTED_UNVERIFIED"):
-        return f"returned {arm.formatted_answer or (arm.execution.formatted_answer if arm.execution else 'a result')}"
-    return f"ended with {st}: {o.get('failure_reason') or o.get('reason') or 'unknown reason'}"
-
-
-def _build_truthful_difference_summary(
-    std: AnalystArmResult,
-    mm: AnalystArmResult,
-    numeric_diff: float | None,
-) -> str | None:
-    if not std.llm_available or not mm.llm_available:
-        return "LLM API key is not configured. Retrieval-only context was fetched from Qdrant."
-    std_ok = bool(std.execution and std.execution.success)
-    mm_ok = bool(mm.execution and mm.execution.success)
-    if std_ok and mm_ok:
-        if numeric_diff is not None and abs(numeric_diff) < 0.005:
-            return (
-                "Both approaches returned the same numerical answer. "
-                f"Standard used tables ({', '.join(std.referenced_tables) or 'n/a'}); "
-                f"MetricMind grounded its query in {len(mm.validated_citations)} cited Qdrant knowledge documents."
-            )
-        std_tables = ", ".join(std.referenced_tables) if std.referenced_tables else "unspecified tables"
-        mm_tables = ", ".join(mm.referenced_tables) if mm.referenced_tables else "unspecified tables"
-        return (
-            f"Both queries executed cleanly against DuckDB, but returned different answers. "
-            f"Standard schema-only SQL queried [{std_tables}], whereas MetricMind queried [{mm_tables}] "
-            f"using retrieved definitions ({', '.join(mm.validated_citations[:3]) or 'Qdrant context'})."
-        )
-    return (
-        f"The schema-only analyst {_status_phrase(std)}; MetricMind {_status_phrase(mm)}."
-    )
+from metricmind.temporal_context import (
+    build_temporal_context_prompt,
+    get_temporal_coverage,
+    validate_reporting_period,
+)
 
 
 def active_customers_version() -> int:
@@ -104,10 +66,48 @@ def _run_single_arm(
     ground_truth_available: bool = False,
     reporting_period: str | None = None,
     temporal_context: str | None = None,
+    temporal_validation: dict[str, Any] | None = None,
     metric: dict[str, Any] | None = None,
     retrieval_error: str | None = None,
 ) -> AnalystArmResult:
     t_total = time.perf_counter()
+
+    # Deterministic rejection when the requested reporting period is outside DuckDB coverage.
+    if temporal_validation and temporal_validation.get("requested_period_supported") is False:
+        req_p = temporal_validation.get("requested_period") or "the requested period"
+        ds_start = temporal_validation.get("dataset_start")
+        ds_end = temporal_validation.get("dataset_end")
+        cq = (
+            f"The requested reporting period ({req_p}) is outside the available dataset "
+            f"coverage ({ds_start} through {ds_end}). Please specify a reporting period within that range."
+        )
+        return AnalystArmResult(
+            arm=arm,  # type: ignore[arg-type]
+            label=label,
+            llm_available=True,
+            sql="",
+            explanation=temporal_validation.get("reason") or cq,
+            assumptions=[
+                f"Deterministic reporting-period validation checked {req_p} against warehouse coverage ({ds_start}..{ds_end})."
+            ],
+            referenced_tables=[],
+            cited_document_ids=[],
+            validated_citations=[],
+            needs_clarification=True,
+            clarification_question=cq,
+            safety_passed=False,
+            retrieval_method=retrieval_method,
+            retrieval_latency_ms=retrieval_latency_ms,
+            generation_latency_ms=0.0,
+            total_latency_ms=round(retrieval_latency_ms, 2),
+            input_tokens=0,
+            output_tokens=0,
+            retrieved_documents=retrieved_hits,
+            verified_sql_count=sum(1 for h in retrieved_hits if h.document_type == "verified_sql"),
+            ground_truth_match=None,
+            ground_truth_value=ground_truth_val,
+        )
+
     prompt = build_user_prompt(
         question=question,
         physical_schema=physical_schema,
@@ -150,12 +150,9 @@ def _run_single_arm(
     safety_passed = False
     safety_error = None
     exec_result = None
-    gt_match = None
 
     if not out.needs_clarification and out.sql:
         safety_passed, safety_error, exec_result = execute_validated_sql(out.sql)
-        if exec_result.success and ground_truth_val is not None or (exec_result.success and ground_truth_val == 0):
-            gt_match = _values_match(exec_result.primary_value, ground_truth_val)
 
     total_ms = round((time.perf_counter() - t_total) * 1000.0 + retrieval_latency_ms, 2)
     return AnalystArmResult(
@@ -181,7 +178,7 @@ def _run_single_arm(
         output_tokens=llm_res.output_tokens,
         retrieved_documents=retrieved_hits,
         verified_sql_count=sum(1 for h in retrieved_hits if h.document_type == "verified_sql"),
-        ground_truth_match=gt_match,
+        ground_truth_match=None,
         ground_truth_value=ground_truth_val,
     )
 
@@ -193,9 +190,6 @@ def annotate_arm(
     metric: dict[str, Any] | None,
     unit_hint: str | None = None,
 ) -> AnalystArmResult:
-    data = arm.model_dump()
-    outcome = classify_arm(data, ground_truth_available, ground_truth_val)
-    arm.outcome = outcome
     ex = arm.execution
     cols = list(ex.columns) if ex else []
     unit = unit_hint or detect_unit(cols, metric["metric_id"] if metric else None)
@@ -203,6 +197,12 @@ def annotate_arm(
         unit = "count"
     arm.value_unit = unit
     arm.formatted_answer = _format_arm_answer(ex, unit)
+
+    data = arm.model_dump()
+    outcome = classify_arm(data, ground_truth_available, ground_truth_val, unit=unit, metric=metric)
+    arm.outcome = outcome
+    arm.ground_truth_match = outcome.get("answer_correct")
+
     retrieved_ids = {h.document_id for h in arm.retrieved_documents}
     by_id = {h.document_id: h for h in arm.retrieved_documents}
     arm.cited_documents = [
@@ -212,7 +212,12 @@ def annotate_arm(
     arm.invalid_cited_document_ids = [cid for cid in arm.cited_document_ids if cid not in retrieved_ids]
     arm.validated_citations = [c["document_id"] for c in arm.cited_documents]
     if arm.needs_clarification or not (arm.sql or "").strip():
-        arm.business_rules = {"metric_id": metric["metric_id"] if metric else None, "version": metric["version"] if metric else None, "rules": [], "note": "No SQL was generated." if arm.llm_available else "LLM not configured."}
+        arm.business_rules = {
+            "metric_id": metric["metric_id"] if metric else None,
+            "version": metric["version"] if metric else None,
+            "rules": [],
+            "note": "No SQL was generated." if arm.llm_available else "LLM not configured.",
+        }
     else:
         arm.business_rules = check_sql_rules(arm.sql, metric)
     return arm
@@ -231,15 +236,36 @@ def _unit_for_question(std: AnalystArmResult, mm: AnalystArmResult, metric: dict
     return unit
 
 
-def build_why_answers_differ(question: str, std: AnalystArmResult, mm: AnalystArmResult, gt_available: bool, gt_val: Any, metric: dict[str, Any] | None) -> dict[str, Any]:
-    case = compare_outcomes(std.outcome, mm.outcome, gt_available)
+def build_why_answers_differ(
+    question: str,
+    std: AnalystArmResult,
+    mm: AnalystArmResult,
+    gt_available: bool,
+    gt_val: Any,
+    metric: dict[str, Any] | None,
+) -> dict[str, Any]:
     unit = _unit_for_question(std, mm, metric)
     std_ok = bool(std.execution and std.execution.success and not std.needs_clarification)
     mm_ok = bool(mm.execution and mm.execution.success and not mm.needs_clarification)
+    gt_formatted = format_value(gt_val, unit) if gt_available and gt_val is not None else ("NULL" if gt_available else None)
+
+    insight = build_comparison_insight(
+        std.outcome,
+        mm.outcome,
+        gt_available,
+        std_formatted=std.formatted_answer if std_ok else None,
+        mm_formatted=mm.formatted_answer if mm_ok else None,
+        gt_formatted=gt_formatted,
+        std_tables=std.referenced_tables,
+        mm_tables=mm.referenced_tables,
+        mm_citations=mm.validated_citations,
+    )
+
     diff = None
     if std_ok and mm_ok:
         diff = format_difference(std.execution.primary_value, mm.execution.primary_value, unit)
         diff["reference"] = "relative to the MetricMind answer"
+
     std_rules = {r["rule_id"]: r for r in (std.business_rules or {}).get("rules", [])}
     mm_rules = {r["rule_id"]: r for r in (mm.business_rules or {}).get("rules", [])}
     order: list[str] = []
@@ -271,15 +297,17 @@ def build_why_answers_differ(question: str, std: AnalystArmResult, mm: AnalystAr
         support_note = "The LLM did not cite any of the retrieved candidate documents as support for its SQL."
     if mm.needs_clarification and mm.retrieved_documents:
         support_note = "MetricMind requested clarification; none of the retrieved candidates was cited as establishing the requested metric."
+
     return {
-        "case": case["case"],
-        "headline": case["headline"],
-        "summary": _build_truthful_difference_summary(std, mm, None),
+        "case": insight["case"],
+        "outcome_kind": insight["outcome_kind"],
+        "headline": insight["headline"],
+        "summary": insight["summary"],
         "unit": unit,
         "standard_answer": std.formatted_answer if std_ok else None,
         "metricmind_answer": mm.formatted_answer if mm_ok else None,
         "difference": diff,
-        "ground_truth_formatted": format_value(gt_val, unit) if gt_available and gt_val is not None else ("NULL" if gt_available else None),
+        "ground_truth_formatted": gt_formatted,
         "metric": metric,
         "official_definition": definition,
         "definition_source": source,
@@ -313,7 +341,6 @@ def compare_analysts(
         if norm_q in ground_truth_lookup:
             gt_val, gt_expl = ground_truth_lookup[norm_q]
 
-    # Allocate type-balanced context budget
     k_metrics = max(1, top_k // 3)
     k_schemas = max(1, top_k // 3)
     k_sql = max(1, top_k - k_metrics - k_schemas)
@@ -321,7 +348,10 @@ def compare_analysts(
     plan = plan_retrieval_queries(question, normalize=normalize)
     qu = plan["query_understanding"]
     reporting_period = qu.get("reporting_period")
-    temporal_context = build_temporal_context_prompt()
+    cov = get_temporal_coverage()
+    temporal_validation = validate_reporting_period(question, cov)
+    temporal_context = build_temporal_context_prompt(validation=temporal_validation)
+
     retrieval_error = None
     mm_hits: list[RetrievalHit] = []
     mm_ret_ms = 0.0
@@ -336,7 +366,7 @@ def compare_analysts(
             schema_query=plan["schema_query"],
             sql_query=plan["sql_query"],
         )
-    except Exception as exc:  # Qdrant unavailable etc.
+    except Exception as exc:
         retrieval_error = f"Retrieval failed: {exc}"
     metric = detect_metric(question, active_customers_version())
 
@@ -351,6 +381,8 @@ def compare_analysts(
         ground_truth_val=gt_val,
         reporting_period=reporting_period,
         temporal_context=temporal_context,
+        temporal_validation=temporal_validation,
+        metric=metric,
     )
 
     mm_arm = _run_single_arm(
@@ -364,6 +396,8 @@ def compare_analysts(
         ground_truth_val=gt_val,
         reporting_period=reporting_period,
         temporal_context=temporal_context,
+        temporal_validation=temporal_validation,
+        metric=metric,
     )
     if retrieval_error:
         mm_arm.error = retrieval_error
@@ -387,7 +421,7 @@ def compare_analysts(
         except (TypeError, ValueError):
             numeric_diff = None
 
-    diff_summary = _build_truthful_difference_summary(std_arm, mm_arm, numeric_diff)
+    why = build_why_answers_differ(question, std_arm, mm_arm, gt_available, gt_val, metric)
 
     resp = CompareResponse(
         question=question,
@@ -398,14 +432,15 @@ def compare_analysts(
         standard=std_arm,
         metricmind=mm_arm,
         numeric_difference=numeric_diff,
-        difference_summary=diff_summary,
+        difference_summary=why["summary"],
         ground_truth_available=gt_val is not None,
         ground_truth_value=gt_val,
         ground_truth_explanation=gt_expl,
         query_understanding=qu,
         retrieval_queries={k: plan[k] for k in ("normalization_enabled", "scope", "metric_query", "schema_query", "sql_query", "applied")},
-        temporal_coverage=get_temporal_coverage(),
-        why_answers_differ=build_why_answers_differ(question, std_arm, mm_arm, gt_available, gt_val, metric),
+        temporal_coverage=cov,
+        temporal_validation=temporal_validation,
+        why_answers_differ=why,
     )
 
     if save_replay and std_arm.llm_available:
@@ -461,15 +496,17 @@ def load_replay_run(filename: str) -> CompareResponse:
     resp = CompareResponse.model_validate(data)
     resp.is_replay = True
     resp.replay_recorded_at = data.get("timestamp")
-    if resp.why_answers_differ is None:
-        gt_available = resp.ground_truth_available
-        metric = detect_metric(resp.question, 1)
-        unit = _unit_for_question(resp.standard, resp.metricmind, metric)
-        annotate_arm(resp.standard, gt_available, resp.ground_truth_value, metric, unit)
-        annotate_arm(resp.metricmind, gt_available, resp.ground_truth_value, metric, unit)
+    gt_available = resp.ground_truth_available
+    metric = detect_metric(resp.question, 1)
+    unit = _unit_for_question(resp.standard, resp.metricmind, metric)
+    annotate_arm(resp.standard, gt_available, resp.ground_truth_value, metric, unit)
+    annotate_arm(resp.metricmind, gt_available, resp.ground_truth_value, metric, unit)
+    if resp.query_understanding is None:
         resp.query_understanding = normalize_query(resp.question)
-        resp.why_answers_differ = build_why_answers_differ(resp.question, resp.standard, resp.metricmind, gt_available, resp.ground_truth_value, metric)
-    resp.difference_summary = _build_truthful_difference_summary(resp.standard, resp.metricmind, resp.numeric_difference)
+    resp.temporal_validation = validate_reporting_period(resp.question)
+    why = build_why_answers_differ(resp.question, resp.standard, resp.metricmind, gt_available, resp.ground_truth_value, metric)
+    resp.why_answers_differ = why
+    resp.difference_summary = why["summary"]
     if resp.knowledge_version != current_ver:
         resp.replay_warning = (
             f"Recorded under knowledge version {resp.knowledge_version}, "

@@ -106,24 +106,27 @@ results = client.query_points(
 
 ---
 
-## V2 Review Improvements (Corrected Evaluation)
+## V2.1 Evaluation & Refinements
 
-Live deployment: https://metricmind-os0m.onrender.com/ (runs the previously deployed version until a new deploy is approved).
+Live deployment: https://metricmind-os0m.onrender.com/
 
-V2 adds deterministic reporting-period normalization for metric-definition retrieval, a shared dataset temporal context in every arm's prompt, explicit outcome statuses, a deterministic sqlglot "Why the Answers Differ" rule checklist, separation of retrieved / cited / SQL-verified documents, a 7-question unsupported set, and optional presenter protection (`METRICMIND_ADMIN_TOKEN`, `METRICMIND_READ_ONLY_PUBLIC`).
+V2.1 builds on V2 with deterministic DuckDB reporting-period validation across every arm, transparent metric-specific evaluation tolerances (exact integer counts, `$0.01` currency precision, `0.005 pp` percentage precision, and semantic-mismatch rejection), unified 10-case comparison insights, strict `sqlglot` AST business-rule verification (operator, `AND`/`OR`, negation, `IS NULL`/`IS NOT NULL`, and numerator vs denominator context), and safe-by-default public demo read-only & rate-limiting safeguards.
 
-| Condition (V2, gpt-4o-mini, 18 questions) | Accuracy | Silent wrong | Avg input tokens |
-| :--- | :---: | :---: | :---: |
-| A. Physical Schema Only | 3/18 (16.7%) | 10 | 1,626 |
-| B. Full Curated Catalog | 18/18 (100.0%) | 0 | 10,461 |
-| C. BM25 | 9/18 (50.0%) | 8 | 2,245 |
-| D. Dense | 7/18 (38.9%) | 9 | 2,258 |
-| E. Raw Hybrid RRF | 10/18 (55.6%) | 7 | 2,256 |
-| F. Raw Hybrid RRF + Verified SQL | 18/18 (100.0%) | 0 | 2,589 |
-| G. Normalized Hybrid RRF | 10/18 (55.6%) | 7 | 2,258 |
-| H. Normalized Hybrid RRF + Verified SQL | 18/18 (100.0%) | 0 | 2,591 |
+| Condition (V2.1, gpt-4o-mini, 18 questions) | Accuracy | Exact Matches | Tolerance (IEEE-754) | Avg Input Tokens |
+| :--- | :---: | :---: | :---: | :---: |
+| A. Physical Schema Only | 2/18 (11.1%) | 2 | 0 | 1,860 |
+| B. Full Curated Catalog | 16/18 (88.9%) | 15 | 1 | 10,695 |
+| C. BM25 Sparse Retrieval | 8/18 (44.4%) | 6 | 2 | 2,479 |
+| D. Dense Retrieval | 7/18 (38.9%) | 5 | 2 | 2,492 |
+| E. Raw Hybrid RRF (Metrics + Schemas) | 8/18 (44.4%) | 6 | 2 | 2,490 |
+| **F. Raw Hybrid RRF + Verified SQL** | **18/18 (100.0%)** | **18** | **0** | **2,826** |
+| G. Normalized Hybrid RRF (Metrics + Schemas) | 8/18 (44.4%) | 6 | 2 | 2,490 |
+| **H. Normalized Hybrid RRF + Verified SQL** | **18/18 (100.0%)** | **18** | **0** | **2,828** |
 
-V1 → V2 for F: 16/18 (88.9%) → 18/18 (100.0%), after adding the shared temporal context. Normalization (F vs H, E vs G) did not change end-to-end accuracy, but improved retrieval stability across reporting periods. Unsupported questions: 6/7 appropriate clarifications; the ambiguous "What was our revenue?" is still answered. Details: [docs/benchmark-report-v2.md](docs/benchmark-report-v2.md), [docs/interview-findings.md](docs/interview-findings.md), [docs/demo-script.md](docs/demo-script.md).
+- **Exact vs tolerance transparency:** All 9 tolerance matches across the 144 V2.1 runs are pure IEEE-754 floating-point noise (`<= 4.66e-10`). Tightening tolerances from V2's loose `0.5%`/`0.05` rules removed 6 semantic mismatches that previously slipped through (4 ARPPC internal-account omissions and 2 trial-conversion `2026-12-14` cutoff mismatches).
+- **Temporal normalization trade-off (preserved V2 finding):** Across 260 queries, reporting-period normalization boosted BM25 Top-1 (`66.2% → 81.2%`) and Hybrid cross-period rank consistency (`62.5% → 93.8%`), while reducing Dense Top-1 (`72.5% → 62.5%`) and Hybrid Top-1 (`80.0% → 76.9%`). Normalization is therefore scoped to metric-definition retrieval (`QUERY_NORMALIZATION_SCOPE=metrics`) and kept toggleable in Retrieval Explorer.
+- **Benchmark integrity note:** 17 of the 18 evaluation questions have a verified SQL example in `knowledge/queries/` for the same metric in an earlier reporting period (16 in Sep 2026, 1 in Q3 2026). This suite is a **regression and temporal-transfer benchmark**, not an unseen-metric generalization benchmark; 18/18 on F/H does not prove 100% accuracy on arbitrary unseen business questions.
+- Full details: [docs/benchmark-report-v2.1.md](docs/benchmark-report-v2.1.md) and archived [docs/benchmark-report-v2.md](docs/benchmark-report-v2.md).
 
 V2 evaluation commands (results in `evaluation/results/v2_corrected/`):
 ```bash
@@ -258,7 +261,8 @@ The included multi-stage `Dockerfile` builds the React frontend, installs the Py
 | `ENABLE_QUERY_NORMALIZATION` | Optional | Defaults to `true`; separates reporting periods for metric-definition retrieval |
 | `QUERY_NORMALIZATION_SCOPE` | Optional | `metrics` (default) or `all` |
 | `METRICMIND_ADMIN_TOKEN` | Optional | When set, Knowledge Studio writes and paid smoke/full benchmark runs require the `X-Admin-Token` header |
-| `METRICMIND_READ_ONLY_PUBLIC` | Optional | `true` disables writes when no admin token is configured |
+| `METRICMIND_READ_ONLY_PUBLIC` | Optional | `true` disables writes when no admin token is configured (defaults to `true` on Render) |
+| `METRICMIND_COMPARE_RATE_LIMIT_PER_MIN` | Optional | Per-IP `/api/compare` sliding-window limit per minute (defaults to `20` on public/Render, `0` locally) |
 
 `PORT` is injected by Railway / Render; the container binds `0.0.0.0:${PORT:-8000}`.
 
@@ -280,8 +284,8 @@ metricmind/
 ├── frontend/               # React + TypeScript + Vite + Tailwind + Lucide UI (5 views)
 ├── knowledge/              # Git-versioned YAML metrics, schemas/guides, and verified SQL
 ├── evaluation/             # Held-out 18-question benchmark suite & timestamped JSON/CSV results
-├── tests/                  # 91 automated pytest verification tests
-├── docs/                   # Architecture, 10-min demo script, 30 interview Q&As, distribution, reset
+├── tests/                  # 107 automated pytest verification tests
+├── docs/                   # Architecture, V2 & V2.1 benchmark reports, distribution, reset
 ├── docker-compose.yml      # Local Qdrant container with persistent volume
 └── Makefile                # setup, seed, index, dev, test, smoke, benchmark, reset
 ```

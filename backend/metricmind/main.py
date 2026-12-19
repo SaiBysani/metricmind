@@ -7,7 +7,9 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 import hmac
-from fastapi import Depends, FastAPI, Header, HTTPException
+import time
+from collections import defaultdict, deque
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -105,6 +107,39 @@ def require_admin(x_admin_token: str | None = Header(default=None, alias="X-Admi
         raise HTTPException(status_code=403, detail="This public demo is read-only; write actions are disabled.")
 
 
+_COMPARE_RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+
+
+def reset_rate_limiter() -> None:
+    """Clear in-memory rate-limit state (used by automated tests)."""
+    _COMPARE_RATE_BUCKETS.clear()
+
+
+def _enforce_compare_rate_limit(request: Request, x_admin_token: str | None) -> None:
+    settings = get_settings()
+    limit = settings.compare_rate_limit_per_min
+    if limit <= 0:
+        return
+    # Presenter with valid admin token bypasses public rate limit.
+    if settings.admin_token and x_admin_token and hmac.compare_digest(x_admin_token, settings.admin_token):
+        return
+    forwarded = request.headers.get("x-forwarded-for", "")
+    client_ip = (forwarded.split(",")[0].strip() if forwarded else None) or (request.client.host if request.client else "unknown")
+    now = time.monotonic()
+    bucket = _COMPARE_RATE_BUCKETS[client_ip]
+    cutoff = now - 60.0
+    while bucket and bucket[0] < cutoff:
+        bucket.popleft()
+    if len(bucket) >= limit:
+        retry_after = max(1, int(60 - (now - bucket[0])))
+        raise HTTPException(
+            status_code=429,
+            detail=f"Public demo rate limit reached ({limit} comparisons/minute). Please retry in {retry_after}s.",
+            headers={"Retry-After": str(retry_after)},
+        )
+    bucket.append(now)
+
+
 @app.get("/api/health")
 def health_check() -> dict[str, Any]:
     """Verify real connectivity across Qdrant, DuckDB, FastEmbed, and LLM config."""
@@ -150,6 +185,8 @@ def health_check() -> dict[str, Any]:
         "stale_docs": len(invalidated),
         "admin_protection_enabled": _admin_required(),
         "read_only_public": settings.read_only_public and not settings.admin_token,
+        "demo_write_enabled": not _admin_required(),
+        "compare_rate_limit_per_min": settings.compare_rate_limit_per_min,
         "query_normalization_enabled": settings.enable_query_normalization,
         "query_normalization_scope": settings.normalization_scope,
         "dataset_temporal_coverage": _temporal_coverage_safe(),
@@ -165,9 +202,14 @@ def _temporal_coverage_safe() -> dict[str, Any] | None:
 
 
 @app.post("/api/compare", response_model=CompareResponse)
-def api_compare(req: CompareRequest) -> CompareResponse:
+def api_compare(
+    req: CompareRequest,
+    request: Request,
+    x_admin_token: str | None = Header(default=None, alias="X-Admin-Token"),
+) -> CompareResponse:
     if not req.question.strip():
         raise HTTPException(status_code=400, detail="Question cannot be empty.")
+    _enforce_compare_rate_limit(request, x_admin_token)
     return compare_analysts(
         question=req.question.strip(),
         top_k=req.top_k,
@@ -317,11 +359,9 @@ def api_benchmarks_latest() -> dict[str, Any]:
 
 
 @app.post("/api/benchmarks/run")
-def api_benchmarks_run(mode: str = "retrieval", x_admin_token: str | None = Header(default=None, alias="X-Admin-Token")) -> dict[str, Any]:
+def api_benchmarks_run(mode: str = "retrieval", _: None = Depends(require_admin)) -> dict[str, Any]:
     if mode not in ("retrieval", "smoke", "full"):
         raise HTTPException(status_code=400, detail="mode must be 'retrieval', 'smoke', or 'full'")
-    if mode in ("smoke", "full"):
-        require_admin(x_admin_token)  # paid LLM runs
     return execute_and_save_benchmark(mode=mode)
 
 

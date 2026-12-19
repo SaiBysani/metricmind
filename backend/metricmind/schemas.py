@@ -172,6 +172,7 @@ class CompareResponse(BaseModel):
     query_understanding: dict[str, Any] | None = None
     retrieval_queries: dict[str, Any] | None = None
     temporal_coverage: dict[str, Any] | None = None
+    temporal_validation: dict[str, Any] | None = None
     why_answers_differ: dict[str, Any] | None = None
     replay_recorded_at: str | None = None
 

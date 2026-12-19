@@ -28,12 +28,13 @@ export function KnowledgeStudioPage({
   const [syncReport, setSyncReport] = useState<SyncReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [protection, setProtection] = useState(false);
+  const [readOnlyPublic, setReadOnlyPublic] = useState(false);
   const [unlocked, setUnlocked] = useState<boolean>(!!getAdminToken());
   const [tokenInput, setTokenInput] = useState("");
   const [unlockMsg, setUnlockMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    api.getHealth().then((h) => setProtection(!!h.admin_protection_enabled)).catch(() => {});
+    api.getHealth().then((h: any) => { setProtection(!!h.admin_protection_enabled); setReadOnlyPublic(!!h.read_only_public); }).catch(() => {});
   }, []);
 
   const handleUnlock = async () => {
@@ -121,7 +122,7 @@ export function KnowledgeStudioPage({
             </>
           ) : (
             <>
-              <span>Public demo: saving, syncing and restoring knowledge requires the presenter token.</span>
+              <span>{readOnlyPublic ? "Public demo is read-only: saving, syncing and restoring knowledge are disabled for public visitors." : "Public demo: saving, syncing and restoring knowledge requires the presenter token."}</span>
               <input
                 type="password"
                 value={tokenInput}
@@ -181,7 +182,7 @@ export function KnowledgeStudioPage({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                disabled={syncing}
+                disabled={syncing || readOnlyPublic || (protection && !unlocked)}
                 onClick={handleSaveAndSync}
                 className="inline-flex items-center gap-2 rounded-lg bg-qdrant px-4 py-2 text-xs font-semibold text-white hover:bg-qdrant-light disabled:opacity-60"
               >
@@ -190,7 +191,7 @@ export function KnowledgeStudioPage({
               </button>
               <button
                 type="button"
-                disabled={syncing}
+                disabled={syncing || readOnlyPublic || (protection && !unlocked)}
                 onClick={handleRestore}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-canvas px-3 py-2 text-xs text-slate-300 hover:text-white"
               >

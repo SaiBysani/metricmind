@@ -15,3 +15,7 @@ services:
         sync: false
       - key: LLM_MODEL
         value: gpt-4o-mini
+      - key: METRICMIND_READ_ONLY_PUBLIC
+        value: "true"
+      - key: METRICMIND_COMPARE_RATE_LIMIT_PER_MIN
+        value: "20"
