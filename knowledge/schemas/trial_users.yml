@@ -1,0 +1,23 @@
+schema_id: schema_trial_users
+table_name: trial_users
+title: 'Table Schema: trial_users'
+team: growth
+domain: acquisition
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Free trial cohort tracking table. Used for official 30-day Trial Conversion
+  Rate (filtering is_internal = FALSE and trial_end_date <= reporting cutoff).
+columns:
+- trial_id (BIGINT)
+- customer_id (BIGINT)
+- trial_start_date (DATE)
+- trial_end_date (DATE)
+- converted_to_paid (BOOLEAN)
+- conversion_date (DATE)
+- converted_plan_id (BIGINT)
+- is_internal (BOOLEAN)
+- trial_source (VARCHAR)
+referenced_tables:
+- trial_users

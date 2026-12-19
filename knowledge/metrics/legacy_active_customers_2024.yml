@@ -1,0 +1,25 @@
+metric_id: legacy_active_customers_2024
+name: Active Customers (DEPRECATED 2024 Definition)
+owner: Product
+team: product
+domain: subscriptions
+description: 'DEPRECATED: Counted any customer in customers with status = ''active''
+  OR any customer with a login event in customer_activity, including free plans, trials,
+  and internal accounts. Superseded by Finance''s customer_snapshot definition in
+  2025.'
+business_rules:
+- 'DEPRECATED: Do not use for executive reporting.'
+source_table: customers
+referenced_tables:
+- customers
+- customer_activity
+date_column: signup_date
+grain: customer
+verified: false
+version: 1
+status: deprecated
+updated_at: '2024-11-01'
+aliases:
+- old active customers
+- legacy active users
+- active customers

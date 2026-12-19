@@ -1,0 +1,19 @@
+schema_id: glossary_is_internal
+table_name: customers
+title: 'Data Governance Rule: Excluding Internal Accounts (is_internal = FALSE)'
+team: data
+domain: governance
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: NovaMetrics maintains ~350 internal QA, demo, and employee test accounts
+  flagged with is_internal = TRUE across customers, customer_snapshot, finance_revenue,
+  trial_users, and plan_changes. Every external KPI must filter is_internal = FALSE.
+columns: []
+referenced_tables:
+- customers
+- customer_snapshot
+- finance_revenue
+- trial_users
+- plan_changes

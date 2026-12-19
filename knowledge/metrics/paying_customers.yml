@@ -1,0 +1,28 @@
+metric_id: paying_customers
+name: Paying Customers (Transacting in Month)
+owner: Finance
+team: finance
+domain: billing
+description: Distinct external customers who had at least one succeeded payment with
+  gross_amount > 0 during the calendar month. Differs from Active Customers because
+  annual subscribers only transact on their renewal month.
+business_rules:
+- Query payments joined to customers ON payments.customer_id = customers.customer_id.
+- Filter payments.payment_status = 'succeeded' AND payments.gross_amount > 0.
+- Filter customers.is_internal = FALSE.
+- Filter payments.payment_date within the reporting month and count COUNT(DISTINCT
+  payments.customer_id).
+source_table: payments
+referenced_tables:
+- payments
+- customers
+date_column: payment_date
+grain: customer_month
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+- billed customers
+- transacting customers
+- customers who paid in month

@@ -1,0 +1,23 @@
+metric_id: unpaid_invoice_balance
+name: Open Invoice Balance
+owner: Finance
+team: finance
+domain: billing
+description: Sum of amount_due from invoices joined to customers where invoice_status
+  = 'open' and is_internal = FALSE.
+business_rules:
+- Use invoices filtered by invoice_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: invoices
+referenced_tables:
+- invoices
+- customers
+date_column: invoice_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- accounts receivable
+- open AR

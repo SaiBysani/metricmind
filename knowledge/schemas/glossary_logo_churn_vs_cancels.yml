@@ -1,0 +1,16 @@
+schema_id: glossary_logo_churn_vs_cancels
+table_name: customer_snapshot
+title: 'Retention Guide: Logo Churn vs Canceled Subscriptions'
+team: finance
+domain: retention
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: Official Customer Churn compares consecutive month-end active paid cohorts
+  in customer_snapshot rather than counting subscriptions.canceled_at, avoiding double
+  counting and trial expirations.
+columns: []
+referenced_tables:
+- customer_snapshot
+- subscriptions

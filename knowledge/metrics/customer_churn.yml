@@ -1,0 +1,32 @@
+metric_id: customer_churn
+name: Customer Churn (Logo Churn)
+owner: Finance
+team: finance
+domain: retention
+description: Number of external customers who were active paid subscribers at the
+  prior month-end snapshot and are no longer active paid subscribers at the target
+  month-end snapshot.
+business_rules:
+- Compare two consecutive month-end snapshots in customer_snapshot.
+- 'Prior cohort: snapshot_date = prior month-end (e.g. DATE ''2026-09-30'' for October
+  2026 churn), subscription_status = ''active'', is_paid_plan = TRUE, is_internal
+  = FALSE.'
+- 'Target cohort: snapshot_date = target month-end (e.g. DATE ''2026-10-31''), subscription_status
+  = ''active'', is_paid_plan = TRUE, is_internal = FALSE.'
+- Count distinct customer_ids present in prior cohort and NOT in target cohort.
+- Do NOT count subscriptions.canceled_at directly because it includes trials, internal
+  accounts, and non-paid plans.
+source_table: customer_snapshot
+referenced_tables:
+- customer_snapshot
+date_column: snapshot_date
+grain: customer_month
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+- churned customers
+- logo churn
+- customers who stopped paying
+- monthly customer churn

@@ -1,0 +1,22 @@
+metric_id: new_signups
+name: New External Customer Signups
+owner: Growth
+team: growth
+domain: acquisition
+description: Count of external customers (is_internal = FALSE) whose signup_date falls
+  within the reporting period.
+business_rules:
+- Use customers filtered by signup_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: customers
+referenced_tables:
+- customers
+date_column: signup_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- new accounts
+- customer acquisitions

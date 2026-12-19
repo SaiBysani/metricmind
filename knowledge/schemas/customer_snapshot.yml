@@ -1,0 +1,23 @@
+schema_id: schema_customer_snapshot
+table_name: customer_snapshot
+title: 'Table Schema: customer_snapshot'
+team: finance
+domain: subscriptions
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Authoritative monthly month-end snapshot of every customer's subscription
+  state from 2025-01-31 through 2026-12-31. Primary source of truth for Active Customers,
+  MRR, ARR, ARPPC, Customer Churn, and Customer Retention.
+columns:
+- 'snapshot_date (DATE): Month-end date (e.g. 2026-11-30)'
+- 'customer_id (BIGINT): Foreign key to customers'
+- 'plan_id (BIGINT): Foreign key to customer_plans'
+- 'subscription_status (VARCHAR): ''active'', ''trialing'', ''canceled'', ''past_due'''
+- 'is_paid_plan (BOOLEAN): TRUE for Starter/Growth/Enterprise, FALSE for Free/Trials'
+- 'is_internal (BOOLEAN): TRUE for internal QA/employee accounts; always filter FALSE
+  for external KPIs'
+- 'mrr_usd (DOUBLE): Normalized monthly recurring revenue in USD'
+referenced_tables:
+- customer_snapshot

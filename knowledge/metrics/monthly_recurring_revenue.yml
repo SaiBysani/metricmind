@@ -1,0 +1,28 @@
+metric_id: monthly_recurring_revenue
+name: Monthly Recurring Revenue (MRR)
+owner: Finance
+team: finance
+domain: revenue
+description: Total normalized monthly recurring revenue in USD across all external
+  customers with an active paid subscription at month-end. Excludes free plans, trials,
+  past_due accounts, and internal accounts.
+business_rules:
+- Query customer_snapshot at the month-end snapshot_date.
+- Filter subscription_status = 'active', is_paid_plan = TRUE, is_internal = FALSE.
+- Compute ROUND(SUM(mrr_usd), 2).
+- Do NOT sum legacy_customers.deprecated_mrr or subscriptions.mrr_usd without snapshot
+  date filtering.
+source_table: customer_snapshot
+referenced_tables:
+- customer_snapshot
+date_column: snapshot_date
+grain: customer_month
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+- MRR
+- recurring revenue
+- monthly subscription revenue
+- active MRR

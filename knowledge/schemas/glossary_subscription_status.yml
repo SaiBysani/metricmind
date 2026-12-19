@@ -1,0 +1,18 @@
+schema_id: glossary_subscription_status
+table_name: customer_snapshot
+title: 'Column Guide: subscription_status vs customers.status'
+team: finance
+domain: subscriptions
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: Explains the critical difference between customer_snapshot.subscription_status,
+  subscriptions.status, and customers.status. Always use customer_snapshot.subscription_status
+  = 'active' with is_paid_plan = TRUE and is_internal = FALSE for historical Active
+  Customers.
+columns: []
+referenced_tables:
+- customer_snapshot
+- subscriptions
+- customers

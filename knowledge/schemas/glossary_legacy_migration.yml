@@ -1,0 +1,14 @@
+schema_id: glossary_legacy_migration
+table_name: legacy_customers
+title: 'Deprecation Notice: legacy_customers Table'
+team: data
+domain: legacy
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: legacy_customers contains archived pre-2025 accounts with deprecated_mrr.
+  Never join or sum legacy_customers for 2025-2026 metrics.
+columns: []
+referenced_tables:
+- legacy_customers

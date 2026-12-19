@@ -1,0 +1,15 @@
+schema_id: note_subscription_history_grain
+table_name: subscription_history
+title: 'Data Guide: subscription_history Grain'
+team: data
+domain: subscriptions
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: subscription_history records state transitions with effective_from and
+  effective_to dates; for point-in-time month-end counts prefer customer_snapshot.
+columns: []
+referenced_tables:
+- subscription_history
+- customer_snapshot

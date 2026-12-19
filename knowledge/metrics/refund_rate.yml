@@ -1,0 +1,31 @@
+metric_id: refund_rate
+name: Refund Rate
+owner: Finance
+team: finance
+domain: billing
+description: Percentage of succeeded external gross payment volume refunded via completed
+  refunds during the same calendar month. Excludes pending or rejected refunds and
+  internal accounts.
+business_rules:
+- 'Numerator: SUM(refunds.refund_amount) joined to customers where refunds.refund_status
+  = ''completed'' AND customers.is_internal = FALSE AND refunds.refund_date in reporting
+  month.'
+- 'Denominator: SUM(payments.gross_amount) joined to customers where payments.payment_status
+  = ''succeeded'' AND customers.is_internal = FALSE AND payments.payment_date in reporting
+  month.'
+- Compute ROUND(100.0 * numerator / denominator, 2).
+source_table: refunds
+referenced_tables:
+- refunds
+- payments
+- customers
+date_column: refund_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+- monthly refund rate
+- refund percentage
+- chargeback and refund ratio

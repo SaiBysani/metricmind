@@ -1,0 +1,14 @@
+schema_id: glossary_country_codes
+table_name: customers
+title: 'Warehouse Guide: Geographic Country Codes'
+team: sales
+domain: core
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: 'customers.country stores ISO-2 country codes: US, CA, UK, DE, FR, AU,
+  IN, SG.'
+columns: []
+referenced_tables:
+- customers

@@ -1,0 +1,14 @@
+schema_id: note_arppc_vs_arpa
+table_name: customer_snapshot
+title: 'Finance Guide: ARPPC Terminology'
+team: finance
+domain: revenue
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: At NovaMetrics, ARPPC (Average Revenue Per Paying Customer) and ARPU
+  both refer to month-end MRR divided by Active Paid External Customers in customer_snapshot.
+columns: []
+referenced_tables:
+- customer_snapshot

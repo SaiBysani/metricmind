@@ -1,0 +1,14 @@
+schema_id: note_past_due_treatment
+table_name: customer_snapshot
+title: 'Business Rule: Past Due Subscriptions Excluded from Active Customers'
+team: finance
+domain: billing
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: Customers with subscription_status = 'past_due' in customer_snapshot
+  have mrr_usd = 0 and are excluded from Active Customers and MRR until payment succeeds.
+columns: []
+referenced_tables:
+- customer_snapshot

@@ -1,0 +1,26 @@
+metric_id: customer_retention
+name: Customer Retention Rate
+owner: Finance
+team: finance
+domain: retention
+description: Percentage of prior month-end active paid external customers who remain
+  active paid external customers at the current month-end snapshot.
+business_rules:
+- 'Prior cohort: distinct customer_id in customer_snapshot at prior month-end with
+  subscription_status = ''active'', is_paid_plan = TRUE, is_internal = FALSE.'
+- 'Retained cohort: customers from prior cohort also active paid external at target
+  month-end.'
+- Compute ROUND(100.0 * COUNT(retained) / COUNT(prior), 2).
+source_table: customer_snapshot
+referenced_tables:
+- customer_snapshot
+date_column: snapshot_date
+grain: customer_month
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+- logo retention rate
+- monthly retention
+- paid customer retention

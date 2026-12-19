@@ -1,0 +1,15 @@
+schema_id: glossary_trial_window
+table_name: trial_users
+title: 'Growth Guide: 30-Day Trial Conversion Attribution Window'
+team: growth
+domain: acquisition
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: In trial_users, a trial counts as converted for official Trial Conversion
+  Rate only when converted_to_paid = TRUE, conversion_date IS NOT NULL, and conversion_date
+  <= trial_start_date + INTERVAL 30 DAY.
+columns: []
+referenced_tables:
+- trial_users

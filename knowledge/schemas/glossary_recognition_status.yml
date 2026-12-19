@@ -1,0 +1,15 @@
+schema_id: glossary_recognition_status
+table_name: finance_revenue
+title: 'Finance Guide: recognition_status in finance_revenue'
+team: finance
+domain: revenue
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: finance_revenue.recognition_status takes values 'recognized', 'deferred',
+  and 'reversed'. Official Net Revenue sums net_recognized_amount only where recognition_status
+  = 'recognized'.
+columns: []
+referenced_tables:
+- finance_revenue

@@ -1,0 +1,21 @@
+schema_id: schema_refunds
+table_name: refunds
+title: 'Table Schema: refunds'
+team: finance
+domain: billing
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Refund transactions linked to payments. Only refund_status = 'completed'
+  counts toward official Refund Rate and Total Completed Refunds.
+columns:
+- refund_id (BIGINT)
+- payment_id (BIGINT)
+- customer_id (BIGINT)
+- refund_date (DATE)
+- refund_amount (DOUBLE)
+- 'refund_status (VARCHAR): ''completed'', ''pending'', ''rejected'''
+- reason (VARCHAR)
+referenced_tables:
+- refunds

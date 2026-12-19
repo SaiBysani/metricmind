@@ -1,0 +1,26 @@
+schema_id: schema_payments
+table_name: payments
+title: 'Table Schema: payments'
+team: finance
+domain: billing
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: 'Cash payment transactions linked to invoices. Primary source for Gross
+  Revenue (Cash Collected) and Paying Customers. Note: annual plans are billed once
+  per year, and payments include failed/pending/disputed rows.'
+columns:
+- payment_id (BIGINT)
+- invoice_id (BIGINT)
+- customer_id (BIGINT)
+- subscription_id (BIGINT)
+- payment_date (DATE)
+- gross_amount (DOUBLE)
+- tax_amount (DOUBLE)
+- net_collected_amount (DOUBLE)
+- currency (VARCHAR)
+- 'payment_status (VARCHAR): ''succeeded'', ''failed'', ''pending'', ''disputed'''
+- payment_method (VARCHAR)
+referenced_tables:
+- payments

@@ -1,0 +1,24 @@
+schema_id: schema_subscriptions
+table_name: subscriptions
+title: 'Table Schema: subscriptions'
+team: finance
+domain: subscriptions
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Current subscription state table. Reflects latest status only (not historical
+  month-end snapshots). Includes Free tier subscriptions with mrr_usd = 0.0 and trialing
+  subscriptions.
+columns:
+- subscription_id (BIGINT)
+- customer_id (BIGINT)
+- plan_id (BIGINT)
+- 'status (VARCHAR): ''active'', ''trialing'', ''canceled'', ''past_due'', ''paused'''
+- 'billing_cycle (VARCHAR): ''monthly'', ''annual'''
+- mrr_usd (DOUBLE)
+- start_date (DATE)
+- end_date (DATE)
+- canceled_at (DATE)
+referenced_tables:
+- subscriptions

@@ -1,0 +1,15 @@
+schema_id: note_internal_qa_accounts
+table_name: customers
+title: 'Data Quality: Internal QA Accounts'
+team: data
+domain: governance
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: Internal accounts have email ending in @novametrics.io and is_internal
+  = TRUE. Always filter is_internal = FALSE when computing customer-facing metrics.
+columns: []
+referenced_tables:
+- customers
+- customer_snapshot

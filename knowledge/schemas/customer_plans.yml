@@ -1,0 +1,20 @@
+schema_id: schema_customer_plans
+table_name: customer_plans
+title: 'Table Schema: customer_plans'
+team: finance
+domain: subscriptions
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: 'Reference catalog of NovaMetrics pricing tiers: Free ($0), Starter ($49/mo),
+  Growth ($199/mo), Enterprise ($799/mo).'
+columns:
+- plan_id (BIGINT)
+- plan_name (VARCHAR)
+- plan_tier (VARCHAR)
+- monthly_price_usd (DOUBLE)
+- annual_price_usd (DOUBLE)
+- is_paid (BOOLEAN)
+referenced_tables:
+- customer_plans

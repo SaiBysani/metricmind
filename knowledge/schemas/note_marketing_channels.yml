@@ -1,0 +1,14 @@
+schema_id: note_marketing_channels
+table_name: marketing_leads
+title: 'Marketing Guide: Lead Channels'
+team: marketing
+domain: acquisition
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: marketing_leads.channel tracks organic, paid_search, linkedin, conference,
+  and referral leads.
+columns: []
+referenced_tables:
+- marketing_leads

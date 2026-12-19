@@ -1,0 +1,22 @@
+metric_id: expansion_mrr
+name: Expansion MRR
+owner: Finance
+team: finance
+domain: expansion
+description: Sum of positive mrr_delta_usd from external subscription upgrades in
+  plan_changes.
+business_rules:
+- Use plan_changes filtered by change_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: plan_changes
+referenced_tables:
+- plan_changes
+date_column: change_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- upgrade MRR
+- upsell MRR

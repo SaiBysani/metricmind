@@ -1,0 +1,22 @@
+metric_id: annual_recurring_revenue
+name: Annual Recurring Revenue (ARR)
+owner: Finance
+team: finance
+domain: revenue
+description: Monthly Recurring Revenue (MRR) at month-end multiplied by 12 for external
+  active paid customers.
+business_rules:
+- Use customer_snapshot filtered by snapshot_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: customer_snapshot
+referenced_tables:
+- customer_snapshot
+date_column: snapshot_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- ARR
+- annualized recurring revenue

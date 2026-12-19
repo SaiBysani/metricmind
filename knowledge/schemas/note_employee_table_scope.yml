@@ -1,0 +1,14 @@
+schema_id: note_employee_table_scope
+table_name: employees
+title: 'Governance: employees Table Scope'
+team: people
+domain: internal
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: The employees table lists NovaMetrics staff only and does not map 1:1
+  to customer_id.
+columns: []
+referenced_tables:
+- employees

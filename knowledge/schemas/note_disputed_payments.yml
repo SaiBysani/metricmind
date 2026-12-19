@@ -1,0 +1,14 @@
+schema_id: note_disputed_payments
+table_name: payments
+title: 'Billing Rule: Disputed Payments'
+team: finance
+domain: billing
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: Payments with payment_status = 'disputed' are excluded from Gross Revenue
+  and Paying Customers.
+columns: []
+referenced_tables:
+- payments

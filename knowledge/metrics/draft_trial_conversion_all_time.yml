@@ -1,0 +1,20 @@
+metric_id: draft_trial_conversion_all_time
+name: Unbounded Trial Conversion (Unverified Draft)
+owner: Marketing
+team: marketing
+domain: acquisition
+description: 'UNVERIFIED DRAFT: Percentage of all trial_users rows where converted_to_paid
+  = TRUE regardless of 30-day window or internal flag.'
+business_rules:
+- 'UNVERIFIED: Does not enforce 30-day conversion window.'
+source_table: trial_users
+referenced_tables:
+- trial_users
+date_column: trial_start_date
+grain: trial
+verified: false
+version: 1
+status: draft
+updated_at: '2026-03-10'
+aliases:
+- raw trial conversion

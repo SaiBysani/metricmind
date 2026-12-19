@@ -1,0 +1,21 @@
+schema_id: schema_marketing_leads
+table_name: marketing_leads
+title: 'Table Schema: marketing_leads'
+team: marketing
+domain: acquisition
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Inbound and outbound marketing prospect leads with channel attribution
+  and conversion linkage.
+columns:
+- lead_id (BIGINT)
+- email (VARCHAR)
+- company_name (VARCHAR)
+- channel (VARCHAR)
+- lead_status (VARCHAR)
+- created_date (DATE)
+- converted_customer_id (BIGINT)
+referenced_tables:
+- marketing_leads

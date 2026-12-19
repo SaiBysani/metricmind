@@ -1,0 +1,23 @@
+schema_id: schema_customers
+table_name: customers
+title: 'Table Schema: customers'
+team: data
+domain: core
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: 'Master customer account directory (15,000 rows). WARNING: customers.status
+  is a coarse CRM flag that marks Free and some Trial accounts as ''active''; do NOT
+  use customers.status alone to count Active Paid Customers.'
+columns:
+- 'customer_id (BIGINT): Primary key'
+- company_name (VARCHAR)
+- email (VARCHAR)
+- 'segment (VARCHAR): ''SMB'', ''Mid-Market'', ''Enterprise'''
+- country (VARCHAR)
+- 'status (VARCHAR): ''active'', ''inactive'', ''churned'', ''trial'', ''suspended'''
+- 'is_internal (BOOLEAN): TRUE for internal NovaMetrics test/employee accounts'
+- signup_date (DATE)
+referenced_tables:
+- customers

@@ -1,0 +1,22 @@
+schema_id: schema_invoices
+table_name: invoices
+title: 'Table Schema: invoices'
+team: finance
+domain: billing
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Customer billing invoices with amount_due, amount_paid, and invoice_status
+  ('paid', 'open', 'void', 'uncollectible').
+columns:
+- invoice_id (BIGINT)
+- customer_id (BIGINT)
+- subscription_id (BIGINT)
+- invoice_date (DATE)
+- due_date (DATE)
+- amount_due (DOUBLE)
+- amount_paid (DOUBLE)
+- invoice_status (VARCHAR)
+referenced_tables:
+- invoices

@@ -1,0 +1,14 @@
+schema_id: note_unverified_churn_shortcut
+table_name: customers
+title: UNVERIFIED Churn Shortcut Note
+team: sales
+domain: retention
+verified: false
+status: draft
+version: 1
+updated_at: '2024-10-01'
+description: 'UNVERIFIED: Proposed counting customers where customers.status = ''churned''
+  as monthly churn without date bounds.'
+columns: []
+referenced_tables:
+- customers

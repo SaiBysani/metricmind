@@ -1,0 +1,15 @@
+schema_id: note_product_events_vs_activity
+table_name: customer_activity
+title: 'Product Guide: product_events vs customer_activity'
+team: product
+domain: engagement
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: customer_activity is the curated table for MAU and engagement metrics.
+  product_events is a sampled telemetry table with feature_area and platform dimensions.
+columns: []
+referenced_tables:
+- customer_activity
+- product_events

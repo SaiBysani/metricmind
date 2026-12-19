@@ -1,0 +1,26 @@
+metric_id: average_revenue_per_paying_customer
+name: Average Revenue Per Paying Customer (ARPPC / ARPU)
+owner: Finance
+team: finance
+domain: revenue
+description: Average monthly recurring revenue per active paid external customer at
+  month-end (MRR divided by Active Customers). Excludes Free tier, trials, past_due,
+  and internal accounts.
+business_rules:
+- Query customer_snapshot at the month-end snapshot_date.
+- Filter subscription_status = 'active', is_paid_plan = TRUE, is_internal = FALSE.
+- Compute ROUND(SUM(mrr_usd) / COUNT(DISTINCT customer_id), 2).
+source_table: customer_snapshot
+referenced_tables:
+- customer_snapshot
+date_column: snapshot_date
+grain: customer_month
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+- ARPPC
+- ARPU
+- average MRR per customer
+- revenue per active customer

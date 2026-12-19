@@ -1,0 +1,22 @@
+metric_id: free_tier_users
+name: Active Free Tier Accounts
+owner: Product
+team: product
+domain: subscriptions
+description: Distinct external customers at month-end in customer_snapshot with subscription_status
+  = 'active' and is_paid_plan = FALSE.
+business_rules:
+- Use customer_snapshot filtered by snapshot_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: customer_snapshot
+referenced_tables:
+- customer_snapshot
+date_column: snapshot_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- freemium users
+- free accounts

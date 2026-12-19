@@ -1,0 +1,22 @@
+metric_id: annual_plan_share
+name: Annual Billing Plan Share
+owner: Finance
+team: finance
+domain: subscriptions
+description: Percentage of active paid external subscriptions on annual billing_cycle
+  in subscriptions.
+business_rules:
+- Use subscriptions filtered by start_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: subscriptions
+referenced_tables:
+- subscriptions
+- customers
+date_column: start_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- annual contract share

@@ -1,0 +1,23 @@
+schema_id: schema_subscription_history
+table_name: subscription_history
+title: 'Table Schema: subscription_history'
+team: finance
+domain: subscriptions
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Slowly changing subscription lifecycle history tracking new subscriptions,
+  upgrades, downgrades, cancellations, and reactivations.
+columns:
+- history_id (BIGINT)
+- subscription_id (BIGINT)
+- customer_id (BIGINT)
+- plan_id (BIGINT)
+- status (VARCHAR)
+- mrr_usd (DOUBLE)
+- effective_from (DATE)
+- effective_to (DATE)
+- change_reason (VARCHAR)
+referenced_tables:
+- subscription_history

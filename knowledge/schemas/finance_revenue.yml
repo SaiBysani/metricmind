@@ -1,0 +1,25 @@
+schema_id: schema_finance_revenue
+table_name: finance_revenue
+title: 'Table Schema: finance_revenue'
+team: finance
+domain: revenue
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Authoritative GAAP monthly revenue recognition ledger. Primary source
+  for Net Revenue (net_recognized_amount where recognition_status = 'recognized' and
+  is_internal = FALSE).
+columns:
+- revenue_id (BIGINT)
+- customer_id (BIGINT)
+- subscription_id (BIGINT)
+- 'revenue_month (DATE): First day of month (e.g. 2026-11-01)'
+- gross_booked_amount (DOUBLE)
+- recognized_amount (DOUBLE)
+- refund_deduction_amount (DOUBLE)
+- net_recognized_amount (DOUBLE)
+- is_internal (BOOLEAN)
+- 'recognition_status (VARCHAR): ''recognized'', ''deferred'', ''reversed'''
+referenced_tables:
+- finance_revenue

@@ -1,0 +1,21 @@
+metric_id: marketing_lead_conversion_rate
+name: Marketing Lead Conversion Rate
+owner: Marketing
+team: marketing
+domain: acquisition
+description: Percentage of marketing_leads with lead_status = 'converted' and converted_customer_id
+  IS NOT NULL.
+business_rules:
+- Use marketing_leads filtered by created_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: marketing_leads
+referenced_tables:
+- marketing_leads
+date_column: created_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- lead to customer rate

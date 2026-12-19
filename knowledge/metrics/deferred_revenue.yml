@@ -1,0 +1,21 @@
+metric_id: deferred_revenue
+name: Deferred Revenue
+owner: Finance
+team: finance
+domain: revenue
+description: Sum of recognized_amount in finance_revenue where recognition_status
+  = 'deferred' and is_internal = FALSE.
+business_rules:
+- Use finance_revenue filtered by revenue_month and exclude internal accounts (is_internal
+  = FALSE).
+source_table: finance_revenue
+referenced_tables:
+- finance_revenue
+date_column: revenue_month
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- unearned revenue

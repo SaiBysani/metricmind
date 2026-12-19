@@ -1,0 +1,14 @@
+schema_id: glossary_payment_status
+table_name: payments
+title: 'Billing Guide: payment_status Values'
+team: finance
+domain: billing
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: In payments, payment_status can be 'succeeded', 'failed', 'pending',
+  or 'disputed'. Only 'succeeded' payments count toward Gross Revenue and Paying Customers.
+columns: []
+referenced_tables:
+- payments

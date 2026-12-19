@@ -1,0 +1,15 @@
+schema_id: glossary_refund_status
+table_name: refunds
+title: 'Billing Guide: refund_status and Refund Deductions'
+team: finance
+domain: billing
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: In refunds, refund_status can be 'completed', 'pending', or 'rejected'.
+  Only 'completed' refunds reduce net revenue and count in Refund Rate.
+columns: []
+referenced_tables:
+- refunds
+- finance_revenue

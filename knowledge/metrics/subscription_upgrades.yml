@@ -1,0 +1,24 @@
+metric_id: subscription_upgrades
+name: Subscription Upgrades
+owner: Growth
+team: growth
+domain: expansion
+description: Count of external subscription plan upgrades with positive MRR expansion
+  (mrr_delta_usd > 0) during the reporting period.
+business_rules:
+- Query plan_changes.
+- Filter change_type = 'upgrade', mrr_delta_usd > 0, and is_internal = FALSE.
+- Filter change_date within the reporting period and count COUNT(*).
+source_table: plan_changes
+referenced_tables:
+- plan_changes
+date_column: change_date
+grain: plan_change_event
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+- plan upgrades
+- expansion upgrades
+- tier upgrades

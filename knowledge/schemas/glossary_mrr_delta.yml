@@ -1,0 +1,14 @@
+schema_id: glossary_mrr_delta
+table_name: plan_changes
+title: 'Expansion Guide: mrr_delta_usd in plan_changes'
+team: growth
+domain: expansion
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: In plan_changes, upgrades have change_type = 'upgrade' and mrr_delta_usd
+  > 0; downgrades have change_type = 'downgrade' and mrr_delta_usd < 0.
+columns: []
+referenced_tables:
+- plan_changes

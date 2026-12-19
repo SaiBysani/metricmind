@@ -1,0 +1,369 @@
+# Held-out evaluation dataset for MetricMind Benchmark Lab.
+# Kept strictly separate from knowledge/ ingestion; never indexed into Qdrant.
+questions:
+  - eval_id: eval_01_active_customers_nov
+    question: "How many active customers did we have in November 2026?"
+    category: "ambiguous_terminology"
+    difficulty: "medium"
+    expected_doc_ids:
+      - metric_active_customers
+      - schema_customer_snapshot
+      - vq_active_customers_sep_2026
+    ground_truth_sql: |
+      SELECT COUNT(DISTINCT customer_id) AS active_customers
+      FROM customer_snapshot
+      WHERE snapshot_date = DATE '2026-11-30'
+        AND subscription_status = 'active'
+        AND is_paid_plan = TRUE
+        AND is_internal = FALSE
+    explanation: "Official Finance definition requires month-end customer_snapshot (2026-11-30) with active paid subscription and is_internal = FALSE."
+
+  - eval_id: eval_02_net_revenue_nov
+    question: "What was our net revenue in November 2026?"
+    category: "revenue_calculation"
+    difficulty: "medium"
+    expected_doc_ids:
+      - metric_net_revenue
+      - schema_finance_revenue
+      - vq_net_revenue_sep_2026
+    ground_truth_sql: |
+      SELECT ROUND(SUM(net_recognized_amount), 2) AS net_revenue_usd
+      FROM finance_revenue
+      WHERE revenue_month = DATE '2026-11-01'
+        AND recognition_status = 'recognized'
+        AND is_internal = FALSE
+    explanation: "Official GAAP Net Revenue sums net_recognized_amount in finance_revenue for recognition_status='recognized' and is_internal=FALSE."
+
+  - eval_id: eval_03_customer_churn_oct
+    question: "How many customers churned in October 2026?"
+    category: "churn_calculation"
+    difficulty: "hard"
+    expected_doc_ids:
+      - metric_customer_churn
+      - schema_customer_snapshot
+      - vq_customer_churn_sep_2026
+    ground_truth_sql: |
+      WITH sep AS (
+        SELECT DISTINCT customer_id
+        FROM customer_snapshot
+        WHERE snapshot_date = DATE '2026-09-30'
+          AND subscription_status = 'active'
+          AND is_paid_plan = TRUE
+          AND is_internal = FALSE
+      ),
+      oct AS (
+        SELECT DISTINCT customer_id
+        FROM customer_snapshot
+        WHERE snapshot_date = DATE '2026-10-31'
+          AND subscription_status = 'active'
+          AND is_paid_plan = TRUE
+          AND is_internal = FALSE
+      )
+      SELECT COUNT(*) AS churned_customers
+      FROM sep
+      WHERE customer_id NOT IN (SELECT customer_id FROM oct)
+    explanation: "Official Customer Churn compares consecutive month-end active paid external cohorts in customer_snapshot."
+
+  - eval_id: eval_04_trial_conversion_all
+    question: "What percentage of trial users converted to paid plans?"
+    category: "exclusions"
+    difficulty: "hard"
+    expected_doc_ids:
+      - metric_trial_conversion
+      - schema_trial_users
+      - vq_trial_conversion_q3_2026
+    ground_truth_sql: |
+      SELECT ROUND(
+        100.0 * SUM(
+          CASE
+            WHEN converted_to_paid = TRUE
+             AND conversion_date IS NOT NULL
+             AND conversion_date <= trial_start_date + INTERVAL 30 DAY
+            THEN 1 ELSE 0
+          END
+        ) / COUNT(*),
+        2
+      ) AS trial_conversion_rate_pct
+      FROM trial_users
+      WHERE is_internal = FALSE
+        AND trial_end_date <= DATE '2026-12-15'
+    explanation: "Official 30-day trial conversion rate excludes internal accounts, unfinished trials, and conversions occurring more than 30 days after trial_start_date."
+
+  - eval_id: eval_05_arppc_nov
+    question: "What was our average revenue per paying customer in November 2026?"
+    category: "revenue_calculation"
+    difficulty: "medium"
+    expected_doc_ids:
+      - metric_average_revenue_per_paying_customer
+      - schema_customer_snapshot
+      - vq_arppc_sep_2026
+    ground_truth_sql: |
+      SELECT ROUND(SUM(mrr_usd) / COUNT(DISTINCT customer_id), 2) AS arppc_usd
+      FROM customer_snapshot
+      WHERE snapshot_date = DATE '2026-11-30'
+        AND subscription_status = 'active'
+        AND is_paid_plan = TRUE
+        AND is_internal = FALSE
+    explanation: "Official ARPPC is month-end MRR divided by active paid external customers in customer_snapshot."
+
+  - eval_id: eval_06_mau_nov
+    question: "What was our MAU in November 2026?"
+    category: "customer_activity"
+    difficulty: "medium"
+    expected_doc_ids:
+      - metric_monthly_active_users
+      - schema_customer_activity
+      - glossary_qualifying_events
+      - vq_mau_sep_2026
+    ground_truth_sql: |
+      SELECT COUNT(DISTINCT ca.customer_id) AS mau
+      FROM customer_activity ca
+      JOIN customers c ON ca.customer_id = c.customer_id
+      WHERE c.is_internal = FALSE
+        AND ca.event_date BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+        AND ca.event_type IN ('dashboard_view', 'query_run', 'report_export', 'api_call')
+    explanation: "Official MAU counts external customers with qualifying product events, excluding passive login and billing_view."
+
+  - eval_id: eval_07_gross_revenue_nov
+    question: "How much gross cash revenue did we collect in November 2026?"
+    category: "revenue_calculation"
+    difficulty: "easy"
+    expected_doc_ids:
+      - metric_gross_revenue
+      - schema_payments
+      - vq_gross_revenue_sep_2026
+    ground_truth_sql: |
+      SELECT ROUND(SUM(p.gross_amount), 2) AS gross_revenue_usd
+      FROM payments p
+      JOIN customers c ON p.customer_id = c.customer_id
+      WHERE p.payment_status = 'succeeded'
+        AND c.is_internal = FALSE
+        AND p.payment_date BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+    explanation: "Official Gross Revenue sums succeeded payments.gross_amount for external customers."
+
+  - eval_id: eval_08_mrr_nov
+    question: "What was our Monthly Recurring Revenue in November 2026?"
+    category: "simple"
+    difficulty: "easy"
+    expected_doc_ids:
+      - metric_monthly_recurring_revenue
+      - schema_customer_snapshot
+      - vq_mrr_sep_2026
+    ground_truth_sql: |
+      SELECT ROUND(SUM(mrr_usd), 2) AS mrr_usd
+      FROM customer_snapshot
+      WHERE snapshot_date = DATE '2026-11-30'
+        AND subscription_status = 'active'
+        AND is_paid_plan = TRUE
+        AND is_internal = FALSE
+    explanation: "Official MRR sums mrr_usd at month-end in customer_snapshot for active paid external customers."
+
+  - eval_id: eval_09_refund_rate_nov
+    question: "What was our refund rate in November 2026?"
+    category: "refunds"
+    difficulty: "hard"
+    expected_doc_ids:
+      - metric_refund_rate
+      - schema_refunds
+      - vq_refund_rate_sep_2026
+    ground_truth_sql: |
+      WITH gross AS (
+        SELECT SUM(p.gross_amount) AS g
+        FROM payments p
+        JOIN customers c ON p.customer_id = c.customer_id
+        WHERE p.payment_status = 'succeeded'
+          AND c.is_internal = FALSE
+          AND p.payment_date BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+      ),
+      ref AS (
+        SELECT SUM(r.refund_amount) AS r
+        FROM refunds r
+        JOIN customers c ON r.customer_id = c.customer_id
+        WHERE r.refund_status = 'completed'
+          AND c.is_internal = FALSE
+          AND r.refund_date BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+      )
+      SELECT ROUND(100.0 * ref.r / gross.g, 2) AS refund_rate_pct
+      FROM gross, ref
+    explanation: "Official Refund Rate divides completed external refunds by succeeded external gross payments."
+
+  - eval_id: eval_10_retention_nov
+    question: "What was our monthly customer retention rate in November 2026?"
+    category: "churn_calculation"
+    difficulty: "hard"
+    expected_doc_ids:
+      - metric_customer_retention
+      - schema_customer_snapshot
+      - vq_customer_retention_sep_2026
+    ground_truth_sql: |
+      WITH oct AS (
+        SELECT DISTINCT customer_id
+        FROM customer_snapshot
+        WHERE snapshot_date = DATE '2026-10-31'
+          AND subscription_status = 'active'
+          AND is_paid_plan = TRUE
+          AND is_internal = FALSE
+      ),
+      nov AS (
+        SELECT DISTINCT customer_id
+        FROM customer_snapshot
+        WHERE snapshot_date = DATE '2026-11-30'
+          AND subscription_status = 'active'
+          AND is_paid_plan = TRUE
+          AND is_internal = FALSE
+      )
+      SELECT ROUND(100.0 * SUM(CASE WHEN nov.customer_id IS NOT NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS retention_rate_pct
+      FROM oct
+      LEFT JOIN nov ON oct.customer_id = nov.customer_id
+    explanation: "Official Customer Retention Rate measures the percentage of October active paid external customers still active paid in November."
+
+  - eval_id: eval_11_paying_customers_nov
+    question: "How many external customers made a successful payment in November 2026?"
+    category: "paraphrased"
+    difficulty: "easy"
+    expected_doc_ids:
+      - metric_paying_customers
+      - schema_payments
+      - vq_paying_customers_sep_2026
+    ground_truth_sql: |
+      SELECT COUNT(DISTINCT p.customer_id) AS paying_customers
+      FROM payments p
+      JOIN customers c ON p.customer_id = c.customer_id
+      WHERE p.payment_status = 'succeeded'
+        AND p.gross_amount > 0
+        AND c.is_internal = FALSE
+        AND p.payment_date BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+    explanation: "Paying Customers counts distinct external customers with succeeded gross_amount > 0 payments during the month."
+
+  - eval_id: eval_12_subscription_upgrades_nov
+    question: "How many external subscription upgrades happened in November 2026?"
+    category: "simple"
+    difficulty: "easy"
+    expected_doc_ids:
+      - metric_subscription_upgrades
+      - schema_plan_changes
+      - vq_subscription_upgrades_sep_2026
+    ground_truth_sql: |
+      SELECT COUNT(*) AS upgrade_count
+      FROM plan_changes
+      WHERE change_type = 'upgrade'
+        AND mrr_delta_usd > 0
+        AND is_internal = FALSE
+        AND change_date BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+    explanation: "Counts external upgrade events with positive mrr_delta_usd in plan_changes."
+
+  - eval_id: eval_13_enterprise_mrr_nov
+    question: "What was our Enterprise segment MRR in November 2026?"
+    category: "multi_table"
+    difficulty: "medium"
+    expected_doc_ids:
+      - metric_enterprise_mrr
+      - schema_customer_snapshot
+      - vq_enterprise_mrr_sep_2026
+    ground_truth_sql: |
+      SELECT ROUND(SUM(cs.mrr_usd), 2) AS enterprise_mrr_usd
+      FROM customer_snapshot cs
+      JOIN customers c ON cs.customer_id = c.customer_id
+      WHERE cs.snapshot_date = DATE '2026-11-30'
+        AND cs.subscription_status = 'active'
+        AND cs.is_paid_plan = TRUE
+        AND cs.is_internal = FALSE
+        AND c.segment = 'Enterprise'
+    explanation: "Joins month-end customer_snapshot with customers filtered to Enterprise segment and active paid external accounts."
+
+  - eval_id: eval_14_exact_col_recognized_amount
+    question: "What was total recognized_amount with recognition_status = 'deferred' in finance_revenue for November 2026 excluding internal accounts?"
+    category: "exact_identifier"
+    difficulty: "medium"
+    expected_doc_ids:
+      - metric_deferred_revenue
+      - schema_finance_revenue
+      - glossary_recognized_amount
+      - vq_deferred_revenue_sep_2026
+    ground_truth_sql: |
+      SELECT ROUND(SUM(recognized_amount), 2) AS deferred_revenue_usd
+      FROM finance_revenue
+      WHERE revenue_month = DATE '2026-11-01'
+        AND recognition_status = 'deferred'
+        AND is_internal = FALSE
+    explanation: "Exact identifier lookup against finance_revenue.recognized_amount and recognition_status."
+
+  - eval_id: eval_15_exact_col_subscription_status
+    question: "How many external customers had subscription_status = 'past_due' on 2026-11-30?"
+    category: "exact_identifier"
+    difficulty: "easy"
+    expected_doc_ids:
+      - metric_past_due_accounts
+      - schema_customer_snapshot
+      - glossary_subscription_status
+    ground_truth_sql: |
+      SELECT COUNT(DISTINCT customer_id) AS past_due_accounts
+      FROM customer_snapshot
+      WHERE snapshot_date = DATE '2026-11-30'
+        AND subscription_status = 'past_due'
+        AND is_internal = FALSE
+    explanation: "Counts distinct external customers with subscription_status = 'past_due' at November 2026 month-end."
+
+  - eval_id: eval_16_paraphrase_stopped_paying
+    question: "How many subscribed accounts stopped paying between October and November 2026?"
+    category: "paraphrased"
+    difficulty: "hard"
+    expected_doc_ids:
+      - metric_customer_churn
+      - schema_customer_snapshot
+      - vq_customer_churn_sep_2026
+    ground_truth_sql: |
+      WITH oct AS (
+        SELECT DISTINCT customer_id
+        FROM customer_snapshot
+        WHERE snapshot_date = DATE '2026-10-31'
+          AND subscription_status = 'active'
+          AND is_paid_plan = TRUE
+          AND is_internal = FALSE
+      ),
+      nov AS (
+        SELECT DISTINCT customer_id
+        FROM customer_snapshot
+        WHERE snapshot_date = DATE '2026-11-30'
+          AND subscription_status = 'active'
+          AND is_paid_plan = TRUE
+          AND is_internal = FALSE
+      )
+      SELECT COUNT(*) AS churned_customers
+      FROM oct
+      WHERE customer_id NOT IN (SELECT customer_id FROM nov)
+    explanation: "Paraphrased logo churn question for November 2026 comparing October and November month-end snapshots."
+
+  - eval_id: eval_17_completed_refunds_nov
+    question: "What was the total dollar value of completed refunds for external customers in November 2026?"
+    category: "refunds"
+    difficulty: "easy"
+    expected_doc_ids:
+      - metric_total_refund_volume
+      - schema_refunds
+      - vq_completed_refunds_sep_2026
+    ground_truth_sql: |
+      SELECT ROUND(SUM(r.refund_amount), 2) AS completed_refunds_usd
+      FROM refunds r
+      JOIN customers c ON r.customer_id = c.customer_id
+      WHERE r.refund_status = 'completed'
+        AND c.is_internal = FALSE
+        AND r.refund_date BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+    explanation: "Sums completed refunds for external customers in November 2026."
+
+  - eval_id: eval_18_expansion_mrr_nov
+    question: "How much expansion MRR came from subscription upgrades in November 2026?"
+    category: "multi_table"
+    difficulty: "medium"
+    expected_doc_ids:
+      - metric_expansion_mrr
+      - schema_plan_changes
+      - vq_expansion_mrr_sep_2026
+    ground_truth_sql: |
+      SELECT ROUND(SUM(mrr_delta_usd), 2) AS expansion_mrr_usd
+      FROM plan_changes
+      WHERE change_type = 'upgrade'
+        AND mrr_delta_usd > 0
+        AND is_internal = FALSE
+        AND change_date BETWEEN DATE '2026-11-01' AND DATE '2026-11-30'
+    explanation: "Sums positive mrr_delta_usd for external plan upgrades in November 2026."

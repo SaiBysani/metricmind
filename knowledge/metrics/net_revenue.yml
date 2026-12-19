@@ -1,0 +1,29 @@
+metric_id: net_revenue
+name: Net Revenue
+owner: Finance
+team: finance
+domain: revenue
+description: Recognized monthly revenue net of completed refund deductions for external
+  customers from the finance_revenue ledger. Excludes deferred, reversed, and internal
+  revenue entries.
+business_rules:
+- Query finance_revenue filtered by revenue_month = first day of reporting month (e.g.
+  DATE '2026-11-01').
+- Filter recognition_status = 'recognized'.
+- Filter is_internal = FALSE.
+- Compute ROUND(SUM(net_recognized_amount), 2) (which equals recognized_amount - refund_deduction_amount).
+- Do NOT use payments.net_collected_amount or payments.gross_amount for GAAP Net Revenue.
+source_table: finance_revenue
+referenced_tables:
+- finance_revenue
+date_column: revenue_month
+grain: customer_month
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+- net recognized revenue
+- revenue after refunds
+- GAAP net revenue
+- net monthly revenue

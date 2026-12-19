@@ -1,0 +1,31 @@
+# Environments & secrets
+.env
+.env.local
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local runtime data & binaries
+bin/
+data/qdrant_storage/
+data/qdrant.log
+data/*.duckdb
+data/*.duckdb.wal
+data/replays/*.json
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+data/api.log

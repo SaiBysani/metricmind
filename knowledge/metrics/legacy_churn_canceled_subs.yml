@@ -1,0 +1,21 @@
+metric_id: legacy_churn_canceled_subs
+name: Simple Canceled Subscriptions Churn (DEPRECATED)
+owner: Growth
+team: growth
+domain: retention
+description: 'DEPRECATED: Count of subscriptions where status = ''canceled'' and canceled_at
+  in month. Included expired free trials and internal test accounts.'
+business_rules:
+- 'DEPRECATED: Use customer_snapshot logo churn instead.'
+source_table: subscriptions
+referenced_tables:
+- subscriptions
+date_column: canceled_at
+grain: subscription
+verified: false
+version: 1
+status: deprecated
+updated_at: '2025-02-01'
+aliases:
+- canceled subscriptions
+- old churn

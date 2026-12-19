@@ -1,0 +1,15 @@
+schema_id: note_refund_timing
+table_name: refunds
+title: 'Finance Rule: Refund Date vs Payment Date'
+team: finance
+domain: billing
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: Refund Rate for a month divides completed refunds with refund_date in
+  that month by succeeded payments with payment_date in that month.
+columns: []
+referenced_tables:
+- refunds
+- payments

@@ -1,0 +1,15 @@
+schema_id: note_churn_timing
+table_name: customer_snapshot
+title: 'Retention Rule: Churn Timing Attribution'
+team: finance
+domain: retention
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: A customer who cancels on October 12, 2026 is active in the 2026-09-30
+  snapshot and canceled in the 2026-10-31 snapshot, so they count as October 2026
+  Customer Churn.
+columns: []
+referenced_tables:
+- customer_snapshot

@@ -1,0 +1,20 @@
+metric_id: legacy_refund_rate_all_statuses
+name: Refund Rate Including Pending (DEPRECATED)
+owner: Support
+team: support
+domain: billing
+description: 'DEPRECATED: Included pending and rejected refunds in numerator.'
+business_rules:
+- 'DEPRECATED: Overstates actual refund rate.'
+source_table: refunds
+referenced_tables:
+- refunds
+- payments
+date_column: refund_date
+grain: month
+verified: false
+version: 1
+status: deprecated
+updated_at: '2025-05-01'
+aliases:
+- old refund rate

@@ -1,0 +1,30 @@
+metric_id: monthly_active_users
+name: Monthly Active Users (MAU)
+owner: Product
+team: product
+domain: engagement
+description: Distinct external customer accounts (across all plan tiers including
+  Free and Paid) that performed at least one qualifying product engagement event during
+  the calendar month. Excludes passive login and billing_view events and excludes
+  internal accounts.
+business_rules:
+- Query customer_activity joined to customers ON customer_activity.customer_id = customers.customer_id.
+- Filter customers.is_internal = FALSE.
+- Filter event_type IN ('dashboard_view', 'query_run', 'report_export', 'api_call').
+- Exclude 'login' and 'billing_view' events.
+- Filter event_date within the reporting month and count COUNT(DISTINCT customer_activity.customer_id).
+source_table: customer_activity
+referenced_tables:
+- customer_activity
+- customers
+date_column: event_date
+grain: customer_month
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+- MAU
+- monthly active accounts
+- product active customers
+- engaged customers

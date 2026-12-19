@@ -1,0 +1,21 @@
+schema_id: schema_legacy_customers
+table_name: legacy_customers
+title: 'Table Schema: legacy_customers'
+team: data
+domain: legacy
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: 'WARNING - DEPRECATED TABLE: Frozen pre-2025 customer migration table.
+  Contains outdated deprecated_mrr and legacy_status columns. Do NOT use for 2025
+  or 2026 KPI reporting.'
+columns:
+- legacy_id (BIGINT)
+- customer_id (BIGINT)
+- account_name (VARCHAR)
+- legacy_status (VARCHAR)
+- migrated_at (DATE)
+- deprecated_mrr (DOUBLE)
+referenced_tables:
+- legacy_customers

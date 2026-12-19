@@ -1,0 +1,16 @@
+schema_id: glossary_recognized_amount
+table_name: finance_revenue
+title: 'Column Guide: recognized_amount vs net_recognized_amount vs gross_amount'
+team: finance
+domain: revenue
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: In finance_revenue, recognized_amount is monthly recognized revenue before
+  refund deductions, while net_recognized_amount = recognized_amount - refund_deduction_amount.
+  In payments, gross_amount is cash billed before tax and refunds.
+columns: []
+referenced_tables:
+- finance_revenue
+- payments

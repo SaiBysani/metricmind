@@ -1,0 +1,21 @@
+metric_id: legacy_mrr_deprecated
+name: Legacy MRR (DEPRECATED)
+owner: Finance
+team: finance
+domain: revenue
+description: 'DEPRECATED: Sum of deprecated_mrr from legacy_customers table prior
+  to 2025 billing migration.'
+business_rules:
+- 'DEPRECATED: legacy_customers is frozen and incomplete.'
+source_table: legacy_customers
+referenced_tables:
+- legacy_customers
+date_column: migrated_at
+grain: customer
+verified: false
+version: 1
+status: deprecated
+updated_at: '2024-12-20'
+aliases:
+- old MRR
+- migrated MRR

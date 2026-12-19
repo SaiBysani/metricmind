@@ -1,0 +1,21 @@
+metric_id: draft_net_revenue_cash_basis
+name: Draft Net Revenue (Cash Basis - Unverified)
+owner: Sales
+team: sales
+domain: revenue
+description: 'UNVERIFIED DRAFT: Sum of payments.net_collected_amount without GAAP
+  recognition or refund adjustments.'
+business_rules:
+- 'UNVERIFIED: Pending Finance review.'
+source_table: payments
+referenced_tables:
+- payments
+date_column: payment_date
+grain: payment
+verified: false
+version: 1
+status: draft
+updated_at: '2026-06-01'
+aliases:
+- cash net revenue
+- net revenue

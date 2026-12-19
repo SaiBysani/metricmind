@@ -1,0 +1,16 @@
+schema_id: note_currency_standard
+table_name: payments
+title: 'Finance Guide: Currency Standardization'
+team: finance
+domain: billing
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: All monetary columns in payments, refunds, invoices, finance_revenue,
+  and customer_snapshot are denominated in USD.
+columns: []
+referenced_tables:
+- payments
+- finance_revenue
+- customer_snapshot

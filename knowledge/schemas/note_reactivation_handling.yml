@@ -1,0 +1,14 @@
+schema_id: note_reactivation_handling
+table_name: customer_snapshot
+title: 'Retention Rule: Same-Month Reactivations'
+team: finance
+domain: retention
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: Using month-end snapshots in customer_snapshot naturally prevents customers
+  who cancel and reactivate within the same month from inflating logo churn.
+columns: []
+referenced_tables:
+- customer_snapshot

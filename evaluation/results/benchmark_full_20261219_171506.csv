@@ -1,0 +1,7 @@
+arm,label,questions_evaluated,accuracy_pct,exec_success_pct,silent_wrong_count,clarifications,recall_at_5,mrr,avg_retrieval_ms,avg_generation_ms,avg_total_ms,avg_input_tokens,avg_output_tokens
+A_schema_only,A. Schema Only (No Retrieval),18,11.1,61.1,9,4,,,0.0,3036.1,3036.1,1067.1,171.2
+B_full_context,B. Full Curated Catalog (No Retrieval),18,94.4,100.0,1,0,,,0.0,3924.0,3924.0,9902.1,236.0
+C_bm25,C. BM25 Sparse Retrieval,18,61.1,94.4,6,0,0.5556,0.8167,5.66,3390.2,3395.9,1686.2,221.9
+D_dense,D. Dense Retrieval (MiniLM),18,44.4,88.9,8,0,0.4815,0.8611,24.77,3438.7,3463.5,1699.3,219.2
+E_hybrid,E. Hybrid RRF (Metrics + Schemas),18,55.6,94.4,7,0,0.5741,0.9074,21.19,3475.2,3496.4,1700.1,226.3
+F_hybrid_with_sql,F. Hybrid RRF + Verified SQL,18,88.9,94.4,1,1,0.787,0.875,28.87,3411.3,3440.2,2033.7,233.8

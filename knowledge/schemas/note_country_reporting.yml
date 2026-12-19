@@ -1,0 +1,16 @@
+schema_id: note_country_reporting
+table_name: customers
+title: 'Sales Guide: Regional Breakdowns'
+team: sales
+domain: core
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: Join customers.country to customer_snapshot or finance_revenue on customer_id
+  for country-level KPIs.
+columns: []
+referenced_tables:
+- customers
+- customer_snapshot
+- finance_revenue

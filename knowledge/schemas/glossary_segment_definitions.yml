@@ -1,0 +1,16 @@
+schema_id: glossary_segment_definitions
+table_name: customers
+title: 'Sales Guide: Customer Segments (SMB, Mid-Market, Enterprise)'
+team: sales
+domain: core
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: customers.segment classifies accounts into 'SMB', 'Mid-Market', and 'Enterprise'.
+  Join customer_snapshot to customers on customer_id for segment-level MRR or Active
+  Customers.
+columns: []
+referenced_tables:
+- customers
+- customer_snapshot

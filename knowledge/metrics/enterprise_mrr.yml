@@ -1,0 +1,23 @@
+metric_id: enterprise_mrr
+name: Enterprise Segment MRR
+owner: Sales
+team: sales
+domain: revenue
+description: Sum of mrr_usd at month-end from customer_snapshot joined to customers
+  where segment = 'Enterprise', subscription_status = 'active', is_paid_plan = TRUE,
+  is_internal = FALSE.
+business_rules:
+- Use customer_snapshot filtered by snapshot_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: customer_snapshot
+referenced_tables:
+- customer_snapshot
+- customers
+date_column: snapshot_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- enterprise recurring revenue

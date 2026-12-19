@@ -1,0 +1,15 @@
+schema_id: glossary_qualifying_events
+table_name: customer_activity
+title: 'Product Guide: Qualifying Product Events vs Passive Logins'
+team: product
+domain: engagement
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: In customer_activity, qualifying product events are ('dashboard_view',
+  'query_run', 'report_export', 'api_call'). Passive events ('login', 'billing_view')
+  do not count toward MAU or active product usage.
+columns: []
+referenced_tables:
+- customer_activity

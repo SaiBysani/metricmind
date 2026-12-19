@@ -1,0 +1,19 @@
+metric_id: draft_arppc_gross_cash
+name: Cash ARPU (Unverified)
+owner: Sales
+team: sales
+domain: revenue
+description: 'UNVERIFIED: Average payment gross_amount per customer in payments table.'
+business_rules:
+- 'UNVERIFIED: Distorted by annual prepayments.'
+source_table: payments
+referenced_tables:
+- payments
+date_column: payment_date
+grain: customer
+verified: false
+version: 1
+status: draft
+updated_at: '2026-01-15'
+aliases:
+- cash ARPU

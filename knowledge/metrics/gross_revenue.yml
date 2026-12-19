@@ -1,0 +1,28 @@
+metric_id: gross_revenue
+name: Gross Revenue (Cash Collected)
+owner: Finance
+team: finance
+domain: revenue
+description: Total gross cash payments successfully collected from external customers
+  during the reporting period, before taxes and before refund deductions.
+business_rules:
+- Query payments joined to customers ON payments.customer_id = customers.customer_id.
+- Filter payments.payment_status = 'succeeded'.
+- Filter customers.is_internal = FALSE.
+- Filter payments.payment_date within the reporting month.
+- Compute ROUND(SUM(payments.gross_amount), 2).
+source_table: payments
+referenced_tables:
+- payments
+- customers
+date_column: payment_date
+grain: payment_transaction
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+- gross cash revenue
+- gross billings
+- total gross payments
+- collected gross revenue

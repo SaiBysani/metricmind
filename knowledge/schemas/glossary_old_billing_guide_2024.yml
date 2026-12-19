@@ -1,0 +1,15 @@
+schema_id: glossary_old_billing_guide_2024
+table_name: legacy_customers
+title: OLD Billing Guide (DEPRECATED 2024)
+team: finance
+domain: billing
+verified: false
+status: deprecated
+version: 1
+updated_at: '2024-11-15'
+description: 'DEPRECATED: Instructed analysts to compute revenue from legacy_customers.deprecated_mrr
+  and unfiltered payments.gross_amount.'
+columns: []
+referenced_tables:
+- legacy_customers
+- payments

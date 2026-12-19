@@ -1,0 +1,22 @@
+metric_id: past_due_accounts
+name: Past Due Accounts
+owner: Finance
+team: finance
+domain: billing
+description: Distinct external customers at month-end in customer_snapshot with subscription_status
+  = 'past_due'.
+business_rules:
+- Use customer_snapshot filtered by snapshot_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: customer_snapshot
+referenced_tables:
+- customer_snapshot
+date_column: snapshot_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- delinquent accounts
+- dunning accounts

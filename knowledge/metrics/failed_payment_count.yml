@@ -1,0 +1,23 @@
+metric_id: failed_payment_count
+name: Failed Payment Count
+owner: Finance
+team: finance
+domain: billing
+description: Count of external payments with payment_status = 'failed' in the reporting
+  period.
+business_rules:
+- Use payments filtered by payment_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: payments
+referenced_tables:
+- payments
+- customers
+date_column: payment_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- declined payments
+- payment failures

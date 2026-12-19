@@ -1,0 +1,17 @@
+schema_id: note_free_vs_trial_distinction
+table_name: customer_snapshot
+title: 'Business Rule: Free Plan vs Free Trial'
+team: growth
+domain: subscriptions
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: Free plan users have plan_id = 1, is_paid_plan = FALSE, subscription_status
+  = 'active'. Trial users have subscription_status = 'trialing' and records in trial_users.
+  Neither group counts as Active Customers.
+columns: []
+referenced_tables:
+- customer_snapshot
+- trial_users
+- customer_plans

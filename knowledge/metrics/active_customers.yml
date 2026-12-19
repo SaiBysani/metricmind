@@ -1,0 +1,33 @@
+metric_id: active_customers
+name: Active Customers
+owner: Finance
+team: finance
+domain: subscriptions
+description: >
+  Distinct external customers with an active paid subscription on the final day
+  of the reporting month. Excludes free plan users, active free trials, past_due
+  subscriptions, and internal NovaMetrics QA/employee accounts.
+business_rules:
+  - Query customer_snapshot at the month-end snapshot_date (e.g. DATE '2026-11-30' for November 2026).
+  - Filter subscription_status = 'active'.
+  - Filter is_paid_plan = TRUE to exclude Free tier and free trials.
+  - Filter is_internal = FALSE to exclude internal QA/employee accounts.
+  - Count COUNT(DISTINCT customer_id).
+  - Do NOT use customers.status or customer_activity for Active Customers.
+exclude_trials: true
+exclude_internal_accounts: true
+source_table: customer_snapshot
+referenced_tables:
+  - customer_snapshot
+date_column: snapshot_date
+grain: customer_month
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+  - active paying customers
+  - subscribed customers
+  - current paid users
+  - active paid accounts
+  - active subscribers

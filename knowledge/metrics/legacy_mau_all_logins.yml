@@ -1,0 +1,21 @@
+metric_id: legacy_mau_all_logins
+name: MAU Including Logins (DEPRECATED)
+owner: Product
+team: product
+domain: engagement
+description: 'DEPRECATED: Counted any row in customer_activity including passive login
+  and billing_view events and internal QA accounts.'
+business_rules:
+- 'DEPRECATED: Replaced by qualifying product event MAU.'
+source_table: customer_activity
+referenced_tables:
+- customer_activity
+date_column: event_date
+grain: customer_month
+verified: false
+version: 1
+status: deprecated
+updated_at: '2025-04-01'
+aliases:
+- raw MAU
+- login MAU

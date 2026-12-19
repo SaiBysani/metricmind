@@ -1,0 +1,16 @@
+schema_id: note_annual_prepayment_recognition
+table_name: payments
+title: 'Finance Rule: Annual Contract Revenue Recognition'
+team: finance
+domain: revenue
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: Annual subscriptions are billed 10x monthly price upfront in payments,
+  while finance_revenue recognizes 1/12th (mrr_usd) each month.
+columns: []
+referenced_tables:
+- payments
+- finance_revenue
+- subscriptions

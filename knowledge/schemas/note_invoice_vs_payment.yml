@@ -1,0 +1,15 @@
+schema_id: note_invoice_vs_payment
+table_name: invoices
+title: 'Billing Guide: invoices vs payments'
+team: finance
+domain: billing
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: invoices tracks billing obligations (amount_due, invoice_status); payments
+  tracks actual payment attempts (gross_amount, payment_status).
+columns: []
+referenced_tables:
+- invoices
+- payments

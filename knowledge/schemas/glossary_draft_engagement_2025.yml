@@ -1,0 +1,14 @@
+schema_id: glossary_draft_engagement_2025
+table_name: customer_activity
+title: DRAFT Engagement Spec (Unverified)
+team: product
+domain: engagement
+verified: false
+status: draft
+version: 1
+updated_at: '2024-11-15'
+description: 'UNVERIFIED DRAFT: Proposed counting every login row in customer_activity
+  as an active paying customer.'
+columns: []
+referenced_tables:
+- customer_activity

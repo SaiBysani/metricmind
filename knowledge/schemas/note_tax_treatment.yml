@@ -1,0 +1,15 @@
+schema_id: note_tax_treatment
+table_name: payments
+title: 'Finance Rule: Sales Tax Excluded from Net Revenue'
+team: finance
+domain: revenue
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: payments.tax_amount is pass-through sales tax. finance_revenue.recognized_amount
+  and net_recognized_amount exclude sales tax.
+columns: []
+referenced_tables:
+- payments
+- finance_revenue

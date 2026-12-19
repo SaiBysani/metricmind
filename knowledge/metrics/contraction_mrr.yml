@@ -1,0 +1,22 @@
+metric_id: contraction_mrr
+name: Contraction MRR
+owner: Finance
+team: finance
+domain: retention
+description: Absolute sum of negative mrr_delta_usd from external subscription downgrades
+  in plan_changes.
+business_rules:
+- Use plan_changes filtered by change_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: plan_changes
+referenced_tables:
+- plan_changes
+date_column: change_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- downgrade MRR
+- churned plan MRR

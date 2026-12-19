@@ -1,0 +1,21 @@
+schema_id: schema_product_events
+table_name: product_events
+title: 'Table Schema: product_events'
+team: product
+domain: engagement
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Granular feature-area telemetry sampled from product usage across web,
+  api, and cli platforms.
+columns:
+- event_id (BIGINT)
+- customer_id (BIGINT)
+- user_email (VARCHAR)
+- event_timestamp (DATE)
+- event_name (VARCHAR)
+- feature_area (VARCHAR)
+- platform (VARCHAR)
+referenced_tables:
+- product_events

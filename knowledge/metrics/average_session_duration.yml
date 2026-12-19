@@ -1,0 +1,22 @@
+metric_id: average_session_duration
+name: Average Product Session Duration
+owner: Product
+team: product
+domain: engagement
+description: Average session_duration_sec for qualifying product events of external
+  customers in customer_activity.
+business_rules:
+- Use customer_activity filtered by event_date and exclude internal accounts (is_internal
+  = FALSE).
+source_table: customer_activity
+referenced_tables:
+- customer_activity
+- customers
+date_column: event_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- mean session length

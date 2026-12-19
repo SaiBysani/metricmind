@@ -1,0 +1,14 @@
+schema_id: note_upgrade_vs_lateral
+table_name: plan_changes
+title: 'Expansion Guide: plan_changes Types'
+team: growth
+domain: expansion
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: plan_changes.change_type distinguishes 'upgrade' (mrr_delta_usd > 0),
+  'downgrade' (mrr_delta_usd < 0), and 'lateral' (mrr_delta_usd = 0).
+columns: []
+referenced_tables:
+- plan_changes

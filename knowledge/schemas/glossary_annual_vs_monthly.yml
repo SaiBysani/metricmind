@@ -1,0 +1,18 @@
+schema_id: glossary_annual_vs_monthly
+table_name: subscriptions
+title: 'Billing Guide: Annual vs Monthly Billing Cycles'
+team: finance
+domain: billing
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-20'
+description: Annual subscribers are billed 10x monthly price once per year in payments,
+  but their monthly MRR is recognized smoothly every month in customer_snapshot.mrr_usd
+  and finance_revenue.recognized_amount.
+columns: []
+referenced_tables:
+- subscriptions
+- payments
+- finance_revenue
+- customer_snapshot

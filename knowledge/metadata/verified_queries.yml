@@ -1,0 +1,417 @@
+verified_queries:
+- query_id: vq_active_customers_sep_2026
+  title: Active Customers for September 2026
+  question: How many active customers did NovaMetrics have at the end of September
+    2026?
+  description: Official Finance active paid external customer count using month-end
+    customer_snapshot.
+  owner: Finance
+  team: finance
+  domain: subscriptions
+  referenced_metrics:
+  - active_customers
+  metric_versions:
+    active_customers: 1
+  referenced_tables:
+  - customer_snapshot
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/active_customers_sep_2026.sql
+- query_id: vq_active_customers_by_segment_sep_2026
+  title: Active Customers by Segment (September 2026)
+  question: Break down active customers by customer segment for September 2026.
+  description: Joins month-end customer_snapshot to customers to segment active paid
+    external accounts.
+  owner: Finance
+  team: finance
+  domain: subscriptions
+  referenced_metrics:
+  - active_customers
+  metric_versions:
+    active_customers: 1
+  referenced_tables:
+  - customer_snapshot
+  - customers
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/active_customers_by_segment.sql
+- query_id: vq_mrr_sep_2026
+  title: Monthly Recurring Revenue (MRR) for September 2026
+  question: What was our total MRR in September 2026?
+  description: Official month-end MRR for external active paid customers from customer_snapshot.
+  owner: Finance
+  team: finance
+  domain: revenue
+  referenced_metrics:
+  - monthly_recurring_revenue
+  metric_versions:
+    monthly_recurring_revenue: 1
+  referenced_tables:
+  - customer_snapshot
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/mrr_sep_2026.sql
+- query_id: vq_net_revenue_sep_2026
+  title: Net Revenue for September 2026
+  question: What was our GAAP net revenue in September 2026?
+  description: Recognized net revenue after refund deductions for external customers
+    in finance_revenue.
+  owner: Finance
+  team: finance
+  domain: revenue
+  referenced_metrics:
+  - net_revenue
+  metric_versions:
+    net_revenue: 1
+  referenced_tables:
+  - finance_revenue
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/net_revenue_sep_2026.sql
+- query_id: vq_gross_revenue_sep_2026
+  title: Gross Cash Revenue for September 2026
+  question: How much gross cash revenue did we collect in September 2026?
+  description: Succeeded external gross payments from payments joined to customers.
+  owner: Finance
+  team: finance
+  domain: revenue
+  referenced_metrics:
+  - gross_revenue
+  metric_versions:
+    gross_revenue: 1
+  referenced_tables:
+  - payments
+  - customers
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/gross_revenue_sep_2026.sql
+- query_id: vq_customer_churn_sep_2026
+  title: Customer Logo Churn for September 2026
+  question: How many paid customers churned in September 2026?
+  description: External active paid customers in August 2026 snapshot who were no
+    longer active paid in September 2026 snapshot.
+  owner: Finance
+  team: finance
+  domain: retention
+  referenced_metrics:
+  - customer_churn
+  metric_versions:
+    customer_churn: 1
+  referenced_tables:
+  - customer_snapshot
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/customer_churn_sep_2026.sql
+- query_id: vq_customer_retention_sep_2026
+  title: Customer Retention Rate for September 2026
+  question: What was our monthly customer retention rate in September 2026?
+  description: Percentage of August 2026 active paid external customers retained in
+    September 2026.
+  owner: Finance
+  team: finance
+  domain: retention
+  referenced_metrics:
+  - customer_retention
+  metric_versions:
+    customer_retention: 1
+  referenced_tables:
+  - customer_snapshot
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/customer_retention_sep_2026.sql
+- query_id: vq_trial_conversion_q3_2026
+  title: 30-Day Trial Conversion Rate (Q3 2026 Cohort)
+  question: What was the 30-day trial conversion rate for trials started in Q3 2026?
+  description: Official Growth 30-day trial-to-paid conversion rate for external trials.
+  owner: Growth
+  team: growth
+  domain: acquisition
+  referenced_metrics:
+  - trial_conversion
+  metric_versions:
+    trial_conversion: 1
+  referenced_tables:
+  - trial_users
+  verified: true
+  status: active
+  verified_at: '2026-10-10'
+  sql_file: knowledge/queries/trial_conversion_q3_2026.sql
+- query_id: vq_mau_sep_2026
+  title: Monthly Active Users (MAU) for September 2026
+  question: What was our official MAU in September 2026?
+  description: Distinct external customers with qualifying product events (excluding
+    login and billing_view).
+  owner: Product
+  team: product
+  domain: engagement
+  referenced_metrics:
+  - monthly_active_users
+  metric_versions:
+    monthly_active_users: 1
+  referenced_tables:
+  - customer_activity
+  - customers
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/mau_sep_2026.sql
+- query_id: vq_paying_customers_sep_2026
+  title: Paying Customers Transacting in September 2026
+  question: How many external customers had a succeeded payment in September 2026?
+  description: Distinct external customers with succeeded gross_amount > 0 payments.
+  owner: Finance
+  team: finance
+  domain: billing
+  referenced_metrics:
+  - paying_customers
+  metric_versions:
+    paying_customers: 1
+  referenced_tables:
+  - payments
+  - customers
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/paying_customers_sep_2026.sql
+- query_id: vq_arppc_sep_2026
+  title: Average Revenue Per Paying Customer (ARPPC) for September 2026
+  question: What was our average revenue per paying customer in September 2026?
+  description: Month-end MRR divided by Active Paid External Customers in customer_snapshot.
+  owner: Finance
+  team: finance
+  domain: revenue
+  referenced_metrics:
+  - average_revenue_per_paying_customer
+  metric_versions:
+    average_revenue_per_paying_customer: 1
+  referenced_tables:
+  - customer_snapshot
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/arppc_sep_2026.sql
+- query_id: vq_refund_rate_sep_2026
+  title: Monthly Refund Rate for September 2026
+  question: What was our refund rate in September 2026?
+  description: Completed external refunds divided by succeeded external gross payments.
+  owner: Finance
+  team: finance
+  domain: billing
+  referenced_metrics:
+  - refund_rate
+  metric_versions:
+    refund_rate: 1
+  referenced_tables:
+  - refunds
+  - payments
+  - customers
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/refund_rate_sep_2026.sql
+- query_id: vq_subscription_upgrades_sep_2026
+  title: Subscription Upgrades in September 2026
+  question: How many external subscription upgrades occurred in September 2026?
+  description: Count of external plan upgrades with positive MRR expansion.
+  owner: Growth
+  team: growth
+  domain: expansion
+  referenced_metrics:
+  - subscription_upgrades
+  metric_versions:
+    subscription_upgrades: 1
+  referenced_tables:
+  - plan_changes
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/subscription_upgrades_sep_2026.sql
+- query_id: vq_expansion_mrr_sep_2026
+  title: Expansion MRR in September 2026
+  question: How much expansion MRR came from upgrades in September 2026?
+  description: Sum of positive mrr_delta_usd for external plan upgrades.
+  owner: Finance
+  team: finance
+  domain: expansion
+  referenced_metrics:
+  - expansion_mrr
+  metric_versions:
+    expansion_mrr: 1
+  referenced_tables:
+  - plan_changes
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/expansion_mrr_sep_2026.sql
+- query_id: vq_mrr_by_plan_sep_2026
+  title: MRR Breakdown by Plan Tier (September 2026)
+  question: Show MRR by pricing plan tier for September 2026.
+  description: Joins customer_snapshot to customer_plans for external active paid
+    customers.
+  owner: Finance
+  team: finance
+  domain: revenue
+  referenced_metrics:
+  - monthly_recurring_revenue
+  metric_versions:
+    monthly_recurring_revenue: 1
+  referenced_tables:
+  - customer_snapshot
+  - customer_plans
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/mrr_by_plan_sep_2026.sql
+- query_id: vq_enterprise_mrr_sep_2026
+  title: Enterprise Segment MRR (September 2026)
+  question: What was Enterprise segment MRR in September 2026?
+  description: Month-end MRR for Enterprise segment external active paid customers.
+  owner: Sales
+  team: sales
+  domain: revenue
+  referenced_metrics:
+  - enterprise_mrr
+  metric_versions:
+    enterprise_mrr: 1
+  referenced_tables:
+  - customer_snapshot
+  - customers
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/enterprise_mrr_sep_2026.sql
+- query_id: vq_failed_payments_sep_2026
+  title: Failed Payments Summary (September 2026)
+  question: How many external payments failed in September 2026 and what was their
+    total amount?
+  description: Counts and sums failed payments for external customers.
+  owner: Finance
+  team: finance
+  domain: billing
+  referenced_metrics:
+  - failed_payment_count
+  - failed_payment_volume
+  metric_versions:
+    failed_payment_count: 1
+    failed_payment_volume: 1
+  referenced_tables:
+  - payments
+  - customers
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/failed_payments_sep_2026.sql
+- query_id: vq_deferred_revenue_sep_2026
+  title: Deferred Revenue (September 2026)
+  question: What was deferred revenue in September 2026?
+  description: Sums recognized_amount where recognition_status = 'deferred' and is_internal
+    = FALSE.
+  owner: Finance
+  team: finance
+  domain: revenue
+  referenced_metrics:
+  - deferred_revenue
+  metric_versions:
+    deferred_revenue: 1
+  referenced_tables:
+  - finance_revenue
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/deferred_revenue_sep_2026.sql
+- query_id: vq_completed_refunds_sep_2026
+  title: Total Completed Refunds (September 2026)
+  question: What was the total dollar value of completed external refunds in September
+    2026?
+  description: Sums completed external refunds in September 2026.
+  owner: Finance
+  team: finance
+  domain: billing
+  referenced_metrics:
+  - total_refund_volume
+  metric_versions:
+    total_refund_volume: 1
+  referenced_tables:
+  - refunds
+  - customers
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/completed_refunds_sep_2026.sql
+- query_id: vq_api_active_customers_sep_2026
+  title: API Active Customers (September 2026)
+  question: How many external customers made API calls in September 2026?
+  description: Distinct external customers with event_type = 'api_call' in customer_activity.
+  owner: Product
+  team: product
+  domain: engagement
+  referenced_metrics:
+  - api_active_customers
+  metric_versions:
+    api_active_customers: 1
+  referenced_tables:
+  - customer_activity
+  - customers
+  verified: true
+  status: active
+  verified_at: '2026-10-05'
+  sql_file: knowledge/queries/api_active_customers_sep_2026.sql
+- query_id: vq_legacy_active_customers_deprecated
+  title: DEPRECATED Active Customers from customers.status
+  question: How many active customers do we have? (Old 2024 query)
+  description: 'DEPRECATED: Uses customers.status = ''active'' without excluding Free
+    tier or internal accounts.'
+  owner: Product
+  team: product
+  domain: subscriptions
+  referenced_metrics:
+  - legacy_active_customers_2024
+  metric_versions:
+    legacy_active_customers_2024: 1
+  referenced_tables:
+  - customers
+  verified: false
+  status: deprecated
+  verified_at: '2024-11-01'
+  sql_file: knowledge/queries/legacy_active_customers_deprecated.sql
+- query_id: vq_unverified_net_revenue_payments
+  title: UNVERIFIED Net Revenue from payments.net_collected_amount
+  question: What was net revenue in September 2026? (Draft query)
+  description: 'UNVERIFIED DRAFT: Uses payments.net_collected_amount instead of finance_revenue.'
+  owner: Sales
+  team: sales
+  domain: revenue
+  referenced_metrics:
+  - draft_net_revenue_cash_basis
+  metric_versions:
+    draft_net_revenue_cash_basis: 1
+  referenced_tables:
+  - payments
+  verified: false
+  status: draft
+  verified_at: '2026-06-01'
+  sql_file: knowledge/queries/unverified_net_revenue_payments.sql
+- query_id: vq_deprecated_legacy_mrr
+  title: DEPRECATED MRR from legacy_customers
+  question: What is our MRR from legacy_customers?
+  description: 'DEPRECATED: Queries frozen legacy_customers table.'
+  owner: Finance
+  team: finance
+  domain: revenue
+  referenced_metrics:
+  - legacy_mrr_deprecated
+  metric_versions:
+    legacy_mrr_deprecated: 1
+  referenced_tables:
+  - legacy_customers
+  verified: false
+  status: deprecated
+  verified_at: '2024-12-20'
+  sql_file: knowledge/queries/deprecated_legacy_mrr.sql

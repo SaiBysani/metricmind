@@ -1,0 +1,14 @@
+schema_id: note_legacy_revenue_warning
+table_name: invoices
+title: DEPRECATED 2024 Revenue Note
+team: finance
+domain: revenue
+verified: false
+status: deprecated
+version: 1
+updated_at: '2024-10-01'
+description: 'DEPRECATED: Before 2025, revenue was estimated by summing invoices.amount_due
+  regardless of invoice_status.'
+columns: []
+referenced_tables:
+- invoices

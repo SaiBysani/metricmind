@@ -1,0 +1,23 @@
+schema_id: schema_plan_changes
+table_name: plan_changes
+title: 'Table Schema: plan_changes'
+team: growth
+domain: expansion
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Tracks subscription tier upgrades, downgrades, and lateral moves with
+  mrr_delta_usd.
+columns:
+- change_id (BIGINT)
+- customer_id (BIGINT)
+- subscription_id (BIGINT)
+- change_date (DATE)
+- from_plan_id (BIGINT)
+- to_plan_id (BIGINT)
+- 'change_type (VARCHAR): ''upgrade'', ''downgrade'', ''lateral'''
+- mrr_delta_usd (DOUBLE)
+- is_internal (BOOLEAN)
+referenced_tables:
+- plan_changes

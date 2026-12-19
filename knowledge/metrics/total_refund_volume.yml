@@ -1,0 +1,23 @@
+metric_id: total_refund_volume
+name: Total Completed Refunds
+owner: Finance
+team: finance
+domain: billing
+description: Sum of refund_amount from refunds joined to customers where refund_status
+  = 'completed' and is_internal = FALSE.
+business_rules:
+- Use refunds filtered by refund_date and exclude internal accounts (is_internal =
+  FALSE).
+source_table: refunds
+referenced_tables:
+- refunds
+- customers
+date_column: refund_date
+grain: month
+verified: true
+version: 1
+status: active
+updated_at: '2026-10-15'
+aliases:
+- refund dollars
+- completed refunds

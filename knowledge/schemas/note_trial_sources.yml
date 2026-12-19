@@ -1,0 +1,14 @@
+schema_id: note_trial_sources
+table_name: trial_users
+title: 'Growth Guide: trial_source Channels'
+team: growth
+domain: acquisition
+verified: true
+status: active
+version: 1
+updated_at: '2026-10-15'
+description: 'trial_users.trial_source records acquisition channel: organic, paid_search,
+  referral, partner, product_hunt.'
+columns: []
+referenced_tables:
+- trial_users

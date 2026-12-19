@@ -1,0 +1,29 @@
+metric_id: trial_conversion
+name: Trial Conversion Rate (30-Day Window)
+owner: Growth
+team: growth
+domain: acquisition
+description: Percentage of completed external product trials that converted to a paid
+  plan within 30 days of trial_start_date. Excludes internal accounts and in-flight
+  trials whose trial_end_date has not yet elapsed.
+business_rules:
+- Query trial_users.
+- Filter is_internal = FALSE and trial_end_date <= DATE '2026-12-15' (or reporting
+  cutoff date).
+- 'Numerator: rows where converted_to_paid = TRUE AND conversion_date IS NOT NULL
+  AND conversion_date <= trial_start_date + INTERVAL 30 DAY.'
+- 'Denominator: all eligible external completed trials.'
+- Compute ROUND(100.0 * numerator / denominator, 2).
+source_table: trial_users
+referenced_tables:
+- trial_users
+date_column: trial_start_date
+grain: trial_cohort
+verified: true
+version: 1
+status: active
+updated_at: '2026-11-01'
+aliases:
+- trial to paid conversion
+- free trial conversion rate
+- 30-day trial conversion

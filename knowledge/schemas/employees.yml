@@ -1,0 +1,19 @@
+schema_id: schema_employees
+table_name: employees
+title: 'Table Schema: employees'
+team: people
+domain: internal
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Internal NovaMetrics employee directory. Not customer accounts.
+columns:
+- employee_id (BIGINT)
+- email (VARCHAR)
+- department (VARCHAR)
+- role (VARCHAR)
+- is_active (BOOLEAN)
+- hire_date (DATE)
+referenced_tables:
+- employees

@@ -1,0 +1,21 @@
+schema_id: schema_customer_activity
+table_name: customer_activity
+title: 'Table Schema: customer_activity'
+team: product
+domain: engagement
+verified: true
+status: active
+version: 1
+updated_at: '2026-11-01'
+description: Customer engagement event table used for MAU and product engagement metrics.
+  Qualifying product events are dashboard_view, query_run, report_export, and api_call.
+  Passive events (login, billing_view) are excluded from official MAU.
+columns:
+- activity_id (BIGINT)
+- customer_id (BIGINT)
+- event_date (DATE)
+- 'event_type (VARCHAR): ''dashboard_view'', ''query_run'', ''report_export'', ''api_call'',
+  ''login'', ''billing_view'''
+- session_duration_sec (BIGINT)
+referenced_tables:
+- customer_activity
