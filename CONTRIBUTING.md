@@ -17,6 +17,12 @@ Thank you for your interest in contributing to MetricMind! Whether you want to a
    ```bash
    make setup
    ```
+   `make setup` requires [`uv`](https://docs.astral.sh/uv/). Without `uv`, use the pip alternative:
+   ```bash
+   python3 -m venv backend/.venv
+   backend/.venv/bin/pip install -e "./backend[dev]"
+   cd frontend && npm install && cd ..
+   ```
 4. **Seed DuckDB and index Qdrant**:
    ```bash
    make seed

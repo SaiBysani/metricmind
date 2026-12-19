@@ -2,14 +2,18 @@
 benchmark with raw vs normalized queries, temporal robustness experiment, and the
 separate unsupported/abstention check.
 
-All results are written under evaluation/results/v2_corrected/. The preserved V1
-artifacts in evaluation/results/v1_original/ are never modified.
+Current (V2.1) runs write to a fresh timestamped directory under
+evaluation/results/runs/ (see new_run_dir). The preserved historical artifacts in
+evaluation/results/v1_original/, evaluation/results/v2_corrected/, and
+evaluation/results/v2_1/ are never written to, resumed from by default, or modified.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import inspect
 import json
 import statistics
 import time
@@ -35,7 +39,14 @@ from metricmind.business_rules import detect_metric
 from metricmind.formatting import detect_unit
 from metricmind.temporal_context import build_temporal_context_prompt, get_temporal_coverage, validate_reporting_period
 
-EVAL_VERSION = "v2_corrected"
+EVAL_VERSION = "v2_1"
+
+# Directories holding preserved historical research artifacts. Fresh runs never write here.
+HISTORICAL_RESULT_DIRS = ("v1_original", "v2_corrected", "v2_1")
+
+# Generation parameters used by metricmind.llm.generate_sql_structured.
+LLM_TEMPERATURE = 0.0
+LLM_RESPONSE_FORMAT = "json_object"
 
 # gpt-4o-mini list prices (USD per 1M tokens). Used only for cost estimates.
 PRICE_INPUT_PER_M = 0.15
@@ -61,9 +72,122 @@ def v2_dir() -> Path:
 
 
 def v2_1_dir() -> Path:
-    d = get_settings().evaluation_dir / "results" / "v2_1"
-    d.mkdir(parents=True, exist_ok=True)
-    return d
+    """Preserved V2.1 historical artifacts (read-only for fresh runs)."""
+    return get_settings().evaluation_dir / "results" / "v2_1"
+
+
+def runs_dir() -> Path:
+    """Parent directory for fresh benchmark runs (not tracked as a historical artifact)."""
+    return get_settings().evaluation_dir / "results" / "runs"
+
+
+def is_historical_path(path: Path) -> bool:
+    results = (get_settings().evaluation_dir / "results").resolve()
+    resolved = Path(path).resolve()
+    for name in HISTORICAL_RESULT_DIRS:
+        hist = results / name
+        if resolved == hist or hist in resolved.parents:
+            return True
+    return False
+
+
+def new_run_dir(mode: str, stamp: str) -> Path:
+    """Create a fresh, never-before-used output directory for one run_v2 invocation."""
+    base = runs_dir()
+    candidate = base / f"{mode}_{stamp}"
+    n = 1
+    while candidate.exists():
+        n += 1
+        candidate = base / f"{mode}_{stamp}_{n}"
+    candidate.mkdir(parents=True)
+    return candidate
+
+
+class CheckpointError(RuntimeError):
+    """Raised when an explicitly requested --resume checkpoint is missing or incompatible."""
+
+
+# ---------------------------------------------------------------------------
+# Checkpoint metadata & compatibility
+# ---------------------------------------------------------------------------
+
+def _sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def prompt_config() -> dict[str, Any]:
+    """Deterministic fingerprint of the prompt and normalization configuration used by the benchmark."""
+    from metricmind import prompts, temporal_context
+    from metricmind.query_normalizer import normalize_query
+
+    settings = get_settings()
+    sample_temporal = temporal_context.build_temporal_context_prompt(
+        validation=temporal_context.validate_reporting_period("How many active customers did we have in November 2026?")
+    )
+    return {
+        "system_prompt_sha256": _sha256_text(prompts.SHARED_SYSTEM_PROMPT),
+        "user_prompt_builder_sha256": _sha256_text(inspect.getsource(prompts.build_user_prompt)),
+        "temporal_context_sample_sha256": _sha256_text(sample_temporal),
+        "query_normalization_enabled": bool(settings.enable_query_normalization),
+        "query_normalization_scope": settings.normalization_scope,
+        "normalizer_sample": normalize_query("How many active customers did we have in November 2026?")["normalized_query"],
+        "conditions": {c: {"retrieval": cfg["retrieval"], "normalize": cfg["normalize"]} for c, cfg in CONDITIONS.items()},
+    }
+
+
+def checkpoint_metadata(tag: str, question_ids: list[str], conditions: list[str]) -> dict[str, Any]:
+    settings = get_settings()
+    pc = prompt_config()
+    return {
+        "eval_version": EVAL_VERSION,
+        "knowledge_version": knowledge_state()["knowledge_version"],
+        "model_config": {
+            "model": settings.llm_model,
+            "temperature": LLM_TEMPERATURE,
+            "response_format": LLM_RESPONSE_FORMAT,
+        },
+        "dataset_seed": settings.dataset_seed,
+        "prompt_config": pc,
+        "prompt_config_sha256": _sha256_text(json.dumps(pc, sort_keys=True, default=str)),
+        "tag": tag,
+        "question_ids": list(question_ids),
+        "conditions": list(conditions),
+    }
+
+
+CHECKPOINT_REQUIRED_FIELDS = ("eval_version", "knowledge_version", "model_config", "dataset_seed", "prompt_config_sha256")
+
+
+def checkpoint_mismatches(saved: dict[str, Any] | None, current: dict[str, Any]) -> list[str]:
+    """Return human-readable mismatches between saved checkpoint metadata and the current run.
+
+    A checkpoint is compatible only if all five fields are present and equal:
+    eval_version, knowledge_version, model_config, dataset_seed, prompt_config_sha256.
+    """
+    if not isinstance(saved, dict):
+        return ["checkpoint has no metadata (legacy format)"]
+    problems = []
+    for field in CHECKPOINT_REQUIRED_FIELDS:
+        if field not in saved:
+            problems.append(f"{field} missing in checkpoint")
+        elif saved[field] != current[field]:
+            problems.append(f"{field} differs: checkpoint={json.dumps(saved[field], sort_keys=True)} current={json.dumps(current[field], sort_keys=True)}")
+    return problems
+
+
+def load_checkpoint(ckpt_path: Path, current_meta: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    """Load checkpoint rows only if metadata matches. Returns (rows, mismatches)."""
+    try:
+        raw = json.loads(ckpt_path.read_text())
+    except Exception as exc:
+        return {}, [f"checkpoint unreadable: {exc}"]
+    if not isinstance(raw, dict) or "metadata" not in raw or "rows" not in raw:
+        return {}, ["checkpoint has no metadata (legacy format)"]
+    problems = checkpoint_mismatches(raw.get("metadata"), current_meta)
+    if problems:
+        return {}, problems
+    rows = raw.get("rows")
+    return (rows if isinstance(rows, dict) else {}), []
 
 
 def _pct(num: int, den: int) -> dict[str, Any]:
@@ -351,16 +475,44 @@ def _failure_type(row: dict[str, Any], expected: list[str]) -> str:
     return s.lower()
 
 
-def run_llm_benchmark_v2(questions: list[dict[str, Any]], conditions: list[str], tag: str, resume: bool = True, out_dir: Path | None = None) -> dict[str, Any]:
+def run_llm_benchmark_v2(questions: list[dict[str, Any]], conditions: list[str], tag: str, resume: bool = False,
+                         out_dir: Path | None = None, resume_from: Path | None = None) -> dict[str, Any]:
+    """Run the 8-condition LLM benchmark.
+
+    Fresh by default: completed rows are reused only when ``resume=True`` (explicit ``--resume``)
+    and the checkpoint's metadata matches the current eval version, knowledge version, model
+    configuration, dataset seed, and prompt configuration. ``out_dir`` defaults to a new
+    timestamped directory under evaluation/results/runs/ and may never be a historical directory.
+    """
     settings = get_settings()
     physical_schema = get_physical_schema_prompt()
     full_docs = _full_context_docs()
-    target_dir = out_dir or v2_dir()
+    if out_dir is None:
+        out_dir = new_run_dir(tag, datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S"))
+    target_dir = Path(out_dir)
+    if is_historical_path(target_dir):
+        raise CheckpointError(f"Refusing to write benchmark output into preserved historical directory: {target_dir}")
     target_dir.mkdir(parents=True, exist_ok=True)
     ckpt_path = target_dir / f"checkpoint_{tag}.json"
+    meta = checkpoint_metadata(tag, [q["eval_id"] for q in questions], conditions)
     done: dict[str, dict[str, Any]] = {}
-    if resume and ckpt_path.exists():
-        done = json.loads(ckpt_path.read_text())
+    if resume:
+        source = Path(resume_from) if resume_from is not None else ckpt_path
+        if source.is_dir():
+            source = source / f"checkpoint_{tag}.json"
+        if not source.exists():
+            raise CheckpointError(f"--resume requested but no checkpoint found at {source}")
+        if is_historical_path(source):
+            raise CheckpointError(f"Refusing to resume from preserved historical artifact: {source}")
+        done, problems = load_checkpoint(source, meta)
+        if problems:
+            raise CheckpointError(f"Refusing to resume incompatible checkpoint {source}: " + "; ".join(problems))
+        print(f"resuming {len(done)} completed rows from compatible checkpoint {source}")
+    elif ckpt_path.exists():
+        print(f"note: existing checkpoint {ckpt_path} ignored (fresh run; pass --resume to reuse a compatible checkpoint)")
+
+    def write_checkpoint() -> None:
+        ckpt_path.write_text(json.dumps({"metadata": meta, "rows": done}, indent=1, default=str))
 
     gt: dict[str, Any] = {}
     gt_units: dict[str, str] = {}
@@ -390,7 +542,7 @@ def run_llm_benchmark_v2(questions: list[dict[str, Any]], conditions: list[str],
             row["expected_doc_ids"] = q["expected_doc_ids"]
             row["ground_truth_sql"] = q["ground_truth_sql"].strip()
             done[key] = row
-            ckpt_path.write_text(json.dumps(done, indent=1, default=str))
+            write_checkpoint()
             print(f"  {cond:30s} {q['eval_id']:38s} {row['outcome']['status']:24s} gt={gt[q['eval_id']]} got={row['outcome'].get('actual_value')}", flush=True)
 
     by_id = {q["eval_id"]: q for q in questions}
@@ -549,7 +701,13 @@ def run_retrieval_benchmark_v2(top_k: int = 5) -> dict[str, Any]:
     return {"top_k": top_k, "summary": summary, "per_document_type": per_type, "per_question": per_question}
 
 
-def save_json(name: str, payload: dict[str, Any]) -> Path:
-    path = v2_dir() / name
+def save_json(name: str, payload: dict[str, Any], out_dir: Path | None = None) -> Path:
+    """Write a result file into ``out_dir``. Without ``out_dir`` a fresh directory under
+    evaluation/results/runs/ is created, so preserved historical directories are never written."""
+    target = Path(out_dir) if out_dir is not None else new_run_dir("adhoc", datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S"))
+    if is_historical_path(target):
+        raise CheckpointError(f"Refusing to write benchmark output into preserved historical directory: {target}")
+    target.mkdir(parents=True, exist_ok=True)
+    path = target / name
     path.write_text(json.dumps(payload, indent=2, default=str))
     return path

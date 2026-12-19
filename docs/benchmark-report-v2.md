@@ -7,7 +7,7 @@ All numbers below come from saved result files. Nothing is estimated except cost
 | Model | gpt-4o-mini (temperature 0, JSON output) |
 | Dataset | NovaMetrics synthetic DuckDB warehouse, seed 42, coverage 2023-06-04 → 2026-12-31 |
 | Knowledge version | e8f15abcabac (active_customers v1, 0 stale docs, 117 points) |
-| Questions | 18 unchanged held-out answerable questions + separate 7-question unsupported set |
+| Questions | 18 unchanged answerable evaluation questions + separate 7-question unsupported set |
 | V1 artifacts | evaluation/results/v1_original/ (read-only, SHA-256 recorded in metadata.json) |
 | V2 artifacts | evaluation/results/v2_corrected/ |
 
@@ -128,7 +128,7 @@ Every condition answered the ambiguous "What was our revenue?" instead of asking
 
 - **trial_conversion (V1 F: 53.66, used trial_end_date <= '2023-10-31')**: retrieval was fine (metric_trial_conversion and vq_trial_conversion_q3_2026 were retrieved). The failure was generation: the model copied a wrong cutoff date, plausibly because it treated late-2026 dates as future. In V2, with the temporal context, F and H produced trial_end_date <= '2026-12-14' and got 54.16, which is correct within the 0.5% tolerance of 54.18. Conditions without verified SQL (C, D, E, G) still missed the 30-day conversion window or the completed-trial rule (e.g. G returned 100.0). That is a generation failure, not a retrieval failure.
 - **past_due (V1 F: clarification, reported as "SQL execution/validation failed: None")**: in V1 F the retrieved set did not include metric_past_due_accounts at rank positions for metrics, but note_past_due_treatment and schema_customer_snapshot were present. In V2, F answered correctly (708) with raw retrieval, so the V1 clarification looks like a generation/temporal refusal rather than a retrieval miss. Normalization moves metric_past_due_accounts to rank 1 of metrics. The V1 label was a classification bug, now fixed: clarifications are CLARIFICATION_REQUESTED.
-- **customer_churn**: F and H were correct (215) thanks to vq_customer_churn_sep_2026. Without verified SQL, C, D, E and G failed: they used a non-existent column is_paid (execution error) or counted canceled status instead of comparing cohorts. Retrieval found metric_customer_churn, so this is a generation failure caused by missing SQL examples.
+- **customer_churn**: F and H were correct (215) thanks to vq_customer_churn_sep_2026. Without verified SQL, C, D, E and G failed: they used a non-existent column is_paid (execution error) or counted canceled status instead of comparing cohorts. Retrieval found metric_customer_churn, so this is a generation failure; the missing SQL examples are a plausible contributing factor.
 
 ## Token usage and cost
 

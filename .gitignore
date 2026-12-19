@@ -29,3 +29,6 @@ data/*.duckdb.wal
 .vscode/
 .idea/
 data/api.log
+
+# Fresh local benchmark runs (historical artifacts under evaluation/results/ stay tracked)
+evaluation/results/runs/

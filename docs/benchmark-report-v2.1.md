@@ -28,7 +28,7 @@
 | V2 Generated SQL | `is_internal = FALSE AND trial_end_date <= DATE '2026-12-14'` | 3,388 | 6,255 | 54.16% (-0.02 pp) |
 | Schema-Only Naive | All rows in `trial_users` (includes internal, unfinished, >30d) | 4,124 | 6,500 | 63.45% |
 
-- **Root cause:** `trial_users` has 0 NULLs and 0 duplicate `trial_id`/`customer_id` rows. On `trial_end_date = 2026-12-15`, there are **9 external trials (6 converted within 30 days, 3 not converted)**. V2's temporal context listed `trial_users.trial_start_date .. 2026-12-14`, which caused `gpt-4o-mini` to use `2026-12-14` instead of the official `2026-12-15` cutoff in `trial_conversion.yml`. V2's permissive tolerance (`abs_tol = 0.05`, `rel_tol = 0.005`) then masked the `-0.02 pp` population mismatch as `CORRECT`.
+- **Root cause:** `trial_users` has 0 NULLs and 0 duplicate `trial_id`/`customer_id` rows. On `trial_end_date = 2026-12-15`, there are **9 external trials (6 converted within 30 days, 3 not converted)**. V2's temporal context listed `trial_users.trial_start_date .. 2026-12-14`; a plausible explanation, not verified by a separate ablation, is that this led `gpt-4o-mini` to use `2026-12-14` instead of the official `2026-12-15` cutoff in `trial_conversion.yml`. V2's permissive tolerance (`abs_tol = 0.05`, `rel_tol = 0.005`) then masked the `-0.02 pp` population mismatch as `CORRECT`.
 - **V2.1 fix:** Both `trial_start_date` and `trial_end_date` coverage are shown accurately, the prompt instructs models to preserve explicit official cutoffs, and percentage tolerance is tightened to `0.005 pp` with semantic-mismatch checking. In V2.1, both F and H produced **54.18% (`EXACT_MATCH`)**.
 
 ---
@@ -61,7 +61,7 @@ Single clean run (`144` LLM calls, `506,897` input tokens, `31,975` output token
 
 - **Zero false clarifications** across all 144 runs (down from 5 in V2 Condition A).
 - **Zero semantic mismatches passed on tolerance:** all 9 `TOLERANCE_MATCH` rows are pure IEEE-754 float representation noise (`<= 4.66e-10`).
-- **Honest decline on Condition B (Full Catalog):** dropped from 18/18 in V2 to 16/18 in V2.1 (`eval_09_refund_rate_nov` returned `65.59` vs `2.14`; `eval_16_paraphrase_stopped_paying` returned `215` vs `276`) at `10,695` input tokens/query — illustrating long-context distraction vs focused retrieval (`2,826` tokens/query, **73.6% fewer tokens**).
+- **Honest decline on Condition B (Full Catalog):** dropped from 18/18 in V2 to 16/18 in V2.1 (`eval_09_refund_rate_nov` returned `65.59` vs `2.14`; `eval_16_paraphrase_stopped_paying` returned `215` vs `276`) at `10,695` input tokens/query, compared with focused retrieval (`2,826` tokens/query, **73.6% fewer tokens**). Long-context distraction is a *possible* explanation for these two errors, but this single run does not isolate context length from other prompt differences or from run-to-run model variance (Condition B scored 18/18 in V2), so it is not an established cause.
 
 ---
 

@@ -178,7 +178,8 @@ MetricMind uses four Qdrant capabilities that directly solve enterprise Text-to-
 ## Quick Start & Reproducibility
 
 ### Prerequisites
-- **Python 3.11+** (with `uv` or `pip`)
+- **Python 3.11+**
+- **[`uv`](https://docs.astral.sh/uv/)** (used by `make setup`) **or** standard-library `venv` + `pip` (see the pip alternative below)
 - **Node.js 18+** & `npm`
 - **Docker** (for local Qdrant — or a free [Qdrant Cloud](https://cloud.qdrant.io/) cluster)
 
@@ -204,10 +205,25 @@ curl http://127.0.0.1:6333/readyz
 ### 3. Install Dependencies, Generate Data, and Index Knowledge
 
 ```bash
-make setup    # Creates backend/.venv + installs Python & frontend packages
+make setup    # Requires uv: creates backend/.venv + installs Python & frontend packages
 make seed     # Deterministically generates data/novametrics.duckdb (seed=42, 840,523 rows)
 make index    # Embeds and indexes all 117 Git knowledge docs into Qdrant
 ```
+
+<details>
+<summary><strong>pip alternative (no <code>uv</code> required)</strong></summary>
+
+```bash
+python3 -m venv backend/.venv
+backend/.venv/bin/pip install -e "./backend[dev]"
+cd frontend && npm install && cd ..
+make seed
+make index
+```
+
+The remaining `make` targets (`seed`, `index`, `dev`, `test`, `reset`) only call `backend/.venv/bin/python`, so they work the same after either install path.
+
+</details>
 
 ### 4. Start Backend & Frontend
 
@@ -229,7 +245,9 @@ make test
 backend/.venv/bin/python -m metricmind.run_v2 retrieval
 backend/.venv/bin/python -m metricmind.run_v2 temporal
 
-# Full 8-condition end-to-end benchmark (requires LLM_API_KEY, ~$0.10 on gpt-4o-mini)
+# Fresh full V2.1 8-condition end-to-end benchmark (requires LLM_API_KEY, ~$0.10 on gpt-4o-mini)
+# Fresh by default; writes to a new evaluation/results/runs/full_<timestamp>/ directory and
+# never reads or modifies the preserved v1_original/, v2_corrected/, or v2_1/ artifacts.
 backend/.venv/bin/python -m metricmind.run_v2 full
 
 # Restore default V1 knowledge, DuckDB seed=42, and clean Qdrant index
@@ -268,12 +286,12 @@ All supported variables live in [`.env.example`](./.env.example) and are loaded 
 MetricMind embeds every knowledge document twice via FastEmbed: a 384-dim `all-MiniLM-L6-v2` dense vector for semantic intent and a `Qdrant/bm25` sparse vector over snake_case-preserved identifiers. In the AI Analyst, `retrieve_for_analyst` runs type-balanced filtered hybrid RRF per `document_type` (`metric`, `schema`, `verified_sql`) under a tight context budget so verified SQL examples never crowd out metric definitions or vice versa.
 
 ### Metadata Filtering & Verified SQL Examples
-The catalog intentionally includes **15 deprecated/draft distractors** alongside **102 active verified docs**. Qdrant pre-filtering (`status = "active"`, `verified = true`) keeps untrusted leakage at **0.0%** (vs **33.3% of queries** unfiltered). Adding verified SQL examples (Condition E → F) drove end-to-end accuracy from **44.4% → 100.0%** and eliminated all 10 silent wrong answers.
+The catalog intentionally includes **15 deprecated/draft distractors** alongside **102 active verified docs**. Qdrant pre-filtering (`status = "active"`, `verified = true`) keeps untrusted leakage at **0.0%** (vs **33.3% of queries** unfiltered). In the V2.1 run, adding verified SQL examples (Condition E → F) coincided with end-to-end accuracy rising from **44.4% → 100.0%** and all 10 silent wrong answers disappearing.
 
 ### Query Normalization & 260-Query Temporal Robustness
 Stripping reporting periods (e.g., *"in November 2026"*) while preserving definitional terms (*"30-day"*, *"monthly"*, *"annual"*) revealed an instructive retrieval trade-off across 260 queries:
 - **BM25 Top-1 jumped +15.0 pts** on business intents (`66.2% → 81.2%`) and **+18.4 pts** overall (`66.2% → 84.6%`), raising cross-period rank consistency from **25.0% → 100.0%**.
-- **Dense Top-1 dipped -10.0 pts** on intents (`72.5% → 62.5%`), primarily because month names implicitly helped `all-MiniLM-L6-v2` disambiguate **MRR vs ARR**.
+- **Dense Top-1 dipped -10.0 pts** on intents (`72.5% → 62.5%`), possibly because month names implicitly helped `all-MiniLM-L6-v2` disambiguate **MRR vs ARR** (a hypothesis consistent with the per-metric MRR results, not separately ablated).
 - **Hybrid RRF stayed resilient:** overall Top-1 rose `80.0% → 82.3%` and cross-period rank consistency jumped from **62.5% → 93.8%**. That is why MetricMind defaults to `QUERY_NORMALIZATION_SCOPE=metrics`.
 
 ---
